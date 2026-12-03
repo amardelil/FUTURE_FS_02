@@ -38,7 +38,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
       body: body !== undefined ? JSON.stringify(body) : undefined,
     })
   } catch {
-    throw new ApiError(0, 'Can’t reach the server. Check that the API is running.')
+    throw new ApiError(0, 'Can not reach the server. Check that the API is running.')
   }
 
   if (res.status === 204) return undefined as T

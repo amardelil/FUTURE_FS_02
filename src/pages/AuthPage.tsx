@@ -70,7 +70,7 @@ export function AuthPage() {
           {input('password', 'Password', 'password', isRegister ? 'new-password' : 'current-password')}
           {isRegister && <p className="-mt-2 text-xs text-slate-500">Use at least 8 characters.</p>}
           <Button type="submit" variant="primary" className="h-10 w-full" disabled={busy}>
-            {busy ? 'One moment…' : isRegister ? 'Create my account' : 'Sign in'}
+            {busy ? 'One moment..' : isRegister ? 'Create my account' : 'Sign in'}
           </Button>
         </form>
         <p className="mt-4 text-center text-sm text-slate-500">
