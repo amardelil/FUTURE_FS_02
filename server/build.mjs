@@ -1,12 +1,22 @@
-﻿import * as esbuild from 'esbuild';
+﻿import { build } from 'esbuild'
 
-await esbuild.build({
+await build({
   entryPoints: ['src/app.ts'],
   bundle: true,
   platform: 'node',
   target: 'node20',
-  outfile: 'dist/index.js',
-  format: 'cjs', // Compiles to CommonJS, which Vercel loves
-  packages: 'external', // Keeps node_modules external
-});
-console.log('Server bundled successfully for Vercel!');
+  format: 'cjs',
+  outfile: 'dist/app.js',
+  external: [
+    'kerberos',
+    '@mongodb-js/zstd',
+    '@aws-sdk/credential-providers',
+    'gcp-metadata',
+    'snappy',
+    'socks',
+    'aws4',
+    'mongodb-client-encryption',
+  ],
+  footer: { js: 'module.exports = Object.assign(module.exports.default, { default: module.exports.default });' },
+  logLevel: 'info',
+})
