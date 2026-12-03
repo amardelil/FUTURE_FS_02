@@ -1,20 +1,23 @@
-import { BarChart3, CheckSquare, CreditCard, HelpCircle, LayoutDashboard, Settings, Users } from 'lucide-react'
+﻿import { BarChart3, CheckSquare, CreditCard, HelpCircle, LayoutDashboard, Settings, Users } from 'lucide-react'
 import { useUi } from '@/context/UiContext'
+import { useLanguage } from '@/context/LanguageContext'
+import { LanguageToggle } from '@/components/ui/LanguageToggle'
 import { BRAND } from '@/lib/copy'
 import type { RouteId } from '@/types'
 
-export const NAV_ITEMS: { id: RouteId; label: string; icon: any }[] = [
-  { id: 'summary', label: 'Summary', icon: LayoutDashboard },
-  { id: 'customers', label: 'Customers', icon: Users },
-  { id: 'reminders', label: 'Reminders', icon: CheckSquare },
-  { id: 'reports', label: 'Reports', icon: BarChart3 },
-  { id: 'plan', label: 'My Plan', icon: CreditCard },
-  { id: 'guide', label: 'Help & Guide', icon: HelpCircle },
-  { id: 'settings', label: 'Settings', icon: Settings },
-]
-
 export function Sidebar() {
   const { route, navigate, sidebarCollapsed, toggleSidebar, mobileNavOpen, setMobileNavOpen } = useUi()
+  const { t } = useLanguage()
+
+  const NAV_ITEMS: { id: RouteId; label: string; icon: any }[] = [
+    { id: 'summary', label: t.nav.summary, icon: LayoutDashboard },
+    { id: 'customers', label: t.nav.customers, icon: Users },
+    { id: 'reminders', label: t.nav.reminders, icon: CheckSquare },
+    { id: 'reports', label: t.nav.reports, icon: BarChart3 },
+    { id: 'plan', label: t.nav.plan, icon: CreditCard },
+    { id: 'guide', label: t.nav.help, icon: HelpCircle },
+    { id: 'settings', label: t.nav.settings, icon: Settings },
+  ]
 
   return (
     <>
@@ -46,8 +49,11 @@ export function Sidebar() {
           })}
         </nav>
         <div className="border-t border-slate-100 p-3">
-          <button type="button" onClick={toggleSidebar} className="hidden w-full items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 lg:flex">
-            <span className="sr-only">Toggle sidebar</span>
+          <div className="mb-2 px-1">
+            <LanguageToggle compact={sidebarCollapsed} />
+          </div>
+          <button type="button" onClick={toggleSidebar} className="hidden w-full items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 lg:flex" title={sidebarCollapsed ? t.nav.showSidebar : t.nav.hideSidebar}>
+            <span className="sr-only">{sidebarCollapsed ? t.nav.showSidebar : t.nav.hideSidebar}</span>
             <svg className={`size-5 transition-transform ${sidebarCollapsed ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" /></svg>
           </button>
         </div>
