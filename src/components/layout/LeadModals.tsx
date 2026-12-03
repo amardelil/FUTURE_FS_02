@@ -1,7 +1,8 @@
-import { useState } from 'react'
+ï»¿import { useState } from 'react'
 import { AlertCircle, CheckCircle2 } from 'lucide-react'
 import { useCrm } from '@/context/CrmContext'
 import { useUi } from '@/context/UiContext'
+import { useLanguage } from '@/context/LanguageContext'
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog'
 import { Overlay } from '@/components/ui/Overlay'
 import { Button } from '@/components/ui/Button'
@@ -9,12 +10,11 @@ import { LeadDetailsDrawer } from '@/components/leads/LeadDetailsDrawer'
 import { LeadForm } from '@/components/leads/LeadForm'
 import { activitiesForLead } from '@/lib/leads'
 import type { LeadFormValues } from '@/types'
-import { MESSAGES } from '@/lib/copy'
 
-/** Global overlays: customer form, details drawer, delete confirmation, and toast. */
 export function LeadModals() {
   const crm = useCrm()
   const ui = useUi()
+  const { t } = useLanguage()
   const { leadForm, detailsLeadId, deleteIds } = ui
   const [busy, setBusy] = useState(false)
   const detailsLead = crm.leads.find((l) => l.id === detailsLeadId) ?? null
@@ -25,7 +25,7 @@ export function LeadModals() {
     const ok = editing ? await crm.updateLead(editing.id, values) : await crm.addLead(values)
     setBusy(false)
     if (!ok) return
-    ui.showToast(editing ? MESSAGES.customerSaved : MESSAGES.customerAdded)
+    ui.showToast(editing ? t.messages.customerSaved : t.messages.customerAdded)
     ui.closeLeadForm()
   }
 
@@ -36,7 +36,7 @@ export function LeadModals() {
     setBusy(false)
     if (!ok) return
     if (detailsLeadId && deleteIds.includes(detailsLeadId)) ui.viewLead(null)
-    ui.showToast(deleteIds.length === 1 ? MESSAGES.customerRemoved : MESSAGES.customersRemoved(deleteIds.length))
+    ui.showToast(deleteIds.length === 1 ? t.messages.customerRemoved : t.messages.customersRemoved(deleteIds.length))
     ui.requestDelete(null)
   }
 
@@ -57,13 +57,13 @@ export function LeadModals() {
         open={leadForm.open}
         onClose={ui.closeLeadForm}
         title={editing ? 'Edit Customer' : 'Add New Customer'}
-        description={editing ? 'Update this customer’s details.' : 'Add a new contact to your list.'}
+        description={editing ? 'Update this customerâ€™s details.' : 'Add a new contact to your list.'}
         variant="modal"
         footer={
           <>
             <Button onClick={ui.closeLeadForm}>Cancel</Button>
             <Button variant="primary" type="submit" form="lead-form" disabled={busy}>
-              {busy ? 'Saving…' : editing ? 'Save Changes' : 'Add Customer'}
+              {busy ? 'Savingâ€¦' : editing ? 'Save Changes' : t.common.addCustomer}
             </Button>
           </>
         }
@@ -74,7 +74,7 @@ export function LeadModals() {
         open={deleteIds !== null}
         title={deleteIds && deleteIds.length > 1 ? `Remove ${deleteIds.length} customers?` : 'Remove this customer?'}
         message={`${deleteName ? `${deleteName} and their` : 'These customers and their'} reminders and activity will be removed. This cannot be undone.`}
-        confirmLabel={busy ? 'Removing…' : 'Remove'}
+        confirmLabel={busy ? 'Removingâ€¦' : 'Remove'}
         onConfirm={handleDelete}
         onCancel={() => ui.requestDelete(null)}
       />
