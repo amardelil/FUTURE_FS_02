@@ -1,4 +1,4 @@
-import cors from 'cors'
+﻿import cors from 'cors'
 import express from 'express'
 import rateLimit from 'express-rate-limit'
 import helmet from 'helmet'
@@ -12,6 +12,7 @@ import { followUpRoutes } from './routes/followUp.routes.js'
 import { leadRoutes } from './routes/lead.routes.js'
 
 export const app = express()
+app.set('trust proxy', 1)
 
 app.use(helmet())
 app.use(cors({ origin: env.CLIENT_ORIGIN }))
