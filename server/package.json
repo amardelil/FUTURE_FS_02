@@ -2,7 +2,7 @@
   "name": "leadflow-server",
   "private": true,
   "version": "0.1.0",
-  "type": "module",
+"type": "commonjs",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
