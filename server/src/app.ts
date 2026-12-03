@@ -4,9 +4,11 @@ import rateLimit from 'express-rate-limit'
 import helmet from 'helmet'
 import { connectDb } from './config/db.js'
 import { env } from './config/env.js'
+import { requireAdmin } from './middleware/admin.js'
 import { requireAuth } from './middleware/auth.js'
 import { errorHandler, notFound } from './middleware/errorHandler.js'
 import { activityRoutes } from './routes/activity.routes.js'
+import { adminRoutes } from './routes/admin.routes.js'
 import { analyticsRoutes } from './routes/analytics.routes.js'
 import { authRoutes } from './routes/auth.routes.js'
 import { followUpRoutes } from './routes/followUp.routes.js'
@@ -33,6 +35,7 @@ api.use('/leads', requireAuth, leadRoutes)
 api.use('/follow-ups', requireAuth, followUpRoutes)
 api.use('/activities', requireAuth, activityRoutes)
 api.use('/analytics', requireAuth, analyticsRoutes)
+api.use('/admin', requireAuth, requireAdmin, adminRoutes)
 
 app.use('/api', api)
 app.use(api)

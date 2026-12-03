@@ -21614,7 +21614,7 @@ var require_application = __commonJS({
   "node_modules/express/lib/application.js"(exports2, module2) {
     "use strict";
     var finalhandler = require_finalhandler();
-    var Router7 = require_router();
+    var Router8 = require_router();
     var methods = require_methods();
     var middleware = require_init();
     var query = require_query();
@@ -21679,7 +21679,7 @@ var require_application = __commonJS({
     };
     app2.lazyrouter = function lazyrouter() {
       if (!this._router) {
-        this._router = new Router7({
+        this._router = new Router8({
           caseSensitive: this.enabled("case sensitive routing"),
           strict: this.enabled("strict routing")
         });
@@ -23470,7 +23470,7 @@ var require_express = __commonJS({
     var mixin = require_merge_descriptors();
     var proto = require_application();
     var Route = require_route();
-    var Router7 = require_router();
+    var Router8 = require_router();
     var req = require_request();
     var res = require_response();
     exports2 = module2.exports = createApplication;
@@ -23493,7 +23493,7 @@ var require_express = __commonJS({
     exports2.request = req;
     exports2.response = res;
     exports2.Route = Route;
-    exports2.Router = Router7;
+    exports2.Router = Router8;
     exports2.json = bodyParser.json;
     exports2.query = require_query();
     exports2.raw = bodyParser.raw;
@@ -96006,7 +96006,7 @@ __export(app_exports, {
 });
 module.exports = __toCommonJS(app_exports);
 var import_cors = __toESM(require_lib());
-var import_express6 = __toESM(require_express2());
+var import_express7 = __toESM(require_express2());
 
 // node_modules/express-rate-limit/dist/index.mjs
 var import_node_buffer = require("node:buffer");
@@ -101407,7 +101407,8 @@ var schema = external_exports.object({
   MONGODB_URI: external_exports.string().min(1),
   JWT_SECRET: external_exports.string().min(32, "JWT_SECRET must be at least 32 characters"),
   JWT_EXPIRES_IN: external_exports.string().default("7d"),
-  CLIENT_ORIGIN: external_exports.string().default("http://localhost:5173")
+  CLIENT_ORIGIN: external_exports.string().default("http://localhost:5173"),
+  ADMIN_EMAILS: external_exports.string().default("")
 });
 var parsed = schema.safeParse(process.env);
 if (!parsed.success) {
@@ -101448,7 +101449,8 @@ var userSchema = new import_mongoose2.Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 80 },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
-    passwordHash: { type: String, required: true, select: false }
+    passwordHash: { type: String, required: true, select: false },
+    role: { type: String, enum: ["user", "admin"], default: "user" }
   },
   { timestamps: true, toJSON: jsonOptions }
 );
@@ -101495,6 +101497,13 @@ function currentUserId(req) {
   if (!req.userId) throw new AppError(401, "Sign in to continue.");
   return req.userId;
 }
+
+// src/middleware/admin.ts
+var requireAdmin = asyncHandler(async (req, _res, next) => {
+  const user = await User.findById(currentUserId(req)).select("role");
+  if (user?.role !== "admin") throw new AppError(403, "You don\u2019t have access to this page.");
+  next();
+});
 
 // src/middleware/errorHandler.ts
 var import_mongoose3 = __toESM(require_mongoose2());
@@ -101605,7 +101614,7 @@ var validate = (schema2, source = "body") => (req, res, next) => {
 var activityRoutes = (0, import_express.Router)();
 activityRoutes.get("/", validate(activityQuerySchema, "query"), asyncHandler(listActivities));
 
-// src/routes/analytics.routes.ts
+// src/routes/admin.routes.ts
 var import_express2 = __toESM(require_express2());
 
 // src/models/FollowUp.ts
@@ -101643,6 +101652,63 @@ leadSchema.index({ owner: 1, createdAt: -1 });
 leadSchema.index({ owner: 1, status: 1 });
 var Lead = (0, import_mongoose7.model)("Lead", leadSchema);
 
+// src/controllers/admin.controller.ts
+var userListQuery = external_exports.object({
+  q: external_exports.string().trim().max(100).optional(),
+  page: external_exports.coerce.number().int().min(1).default(1),
+  limit: external_exports.coerce.number().int().min(1).max(100).default(20)
+});
+async function stats(_req, res) {
+  const weekAgo = new Date(Date.now() - 7 * 864e5);
+  const [users, newUsersLast7Days, leads] = await Promise.all([
+    User.countDocuments(),
+    User.countDocuments({ createdAt: { $gte: weekAgo } }),
+    Lead.countDocuments()
+  ]);
+  res.json({ users, newUsersLast7Days, leads });
+}
+async function listUsers(_req, res) {
+  const { q, page, limit } = res.locals.query;
+  const rx = q ? new RegExp(escapeRegex(q), "i") : null;
+  const filter = rx ? { $or: [{ name: rx }, { email: rx }] } : {};
+  const [users, total] = await Promise.all([
+    User.find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit),
+    User.countDocuments(filter)
+  ]);
+  const counts = await Lead.aggregate([
+    { $match: { owner: { $in: users.map((u) => u._id) } } },
+    { $group: { _id: "$owner", count: { $sum: 1 } } }
+  ]);
+  const data = users.map((u) => ({
+    ...u.toJSON(),
+    leadCount: counts.find((c) => c._id.equals(u._id))?.count ?? 0
+  }));
+  res.json({ data, meta: { total, page, limit, totalPages: Math.max(1, Math.ceil(total / limit)) } });
+}
+async function deleteUser(req, res) {
+  const id = String(req.params.id);
+  if (id === currentUserId(req)) throw new AppError(400, "You can\u2019t remove your own account.");
+  const target = await User.findById(id).select("role");
+  if (!target) throw new AppError(404, "Account not found.");
+  if (target.role === "admin") throw new AppError(400, "Admin accounts can\u2019t be removed here.");
+  await Promise.all([
+    Lead.deleteMany({ owner: target._id }),
+    FollowUp.deleteMany({ owner: target._id }),
+    Activity.deleteMany({ owner: target._id }),
+    User.deleteOne({ _id: target._id })
+  ]);
+  res.status(204).end();
+}
+
+// src/routes/admin.routes.ts
+var adminRoutes = (0, import_express2.Router)();
+adminRoutes.get("/stats", asyncHandler(stats));
+adminRoutes.get("/users", validate(userListQuery, "query"), asyncHandler(listUsers));
+adminRoutes.delete("/users/:id", asyncHandler(deleteUser));
+
+// src/routes/analytics.routes.ts
+var import_express3 = __toESM(require_express2());
+
 // src/controllers/analytics.controller.ts
 async function summary(req, res) {
   const owner = oid(currentUserId(req));
@@ -101674,19 +101740,34 @@ async function summary(req, res) {
 }
 
 // src/routes/analytics.routes.ts
-var analyticsRoutes = (0, import_express2.Router)();
+var analyticsRoutes = (0, import_express3.Router)();
 analyticsRoutes.get("/summary", asyncHandler(summary));
 
 // src/routes/auth.routes.ts
-var import_express3 = __toESM(require_express2());
+var import_express4 = __toESM(require_express2());
 
 // src/controllers/auth.controller.ts
 var import_bcryptjs = __toESM(require_bcryptjs());
+
+// src/utils/admin.ts
+var admins = new Set(
+  env.ADMIN_EMAILS.split(",").map((e) => e.trim().toLowerCase()).filter(Boolean)
+);
+var roleFor = (email) => admins.has(email.trim().toLowerCase()) ? "admin" : "user";
+
+// src/controllers/auth.controller.ts
 var DUMMY_HASH = import_bcryptjs.default.hashSync("not-a-real-password", 12);
+async function syncRole(user) {
+  const role = roleFor(user.email);
+  if (user.role !== role) {
+    user.role = role;
+    await user.save();
+  }
+}
 async function register(req, res) {
   const { name, email, password } = req.body;
   if (await User.exists({ email })) throw new AppError(409, "An account with this email already exists.");
-  const user = await User.create({ name, email, passwordHash: await import_bcryptjs.default.hash(password, 12) });
+  const user = await User.create({ name, email, passwordHash: await import_bcryptjs.default.hash(password, 12), role: roleFor(email) });
   res.status(201).json({ token: signToken(user.id), user });
 }
 async function login(req, res) {
@@ -101694,11 +101775,13 @@ async function login(req, res) {
   const user = await User.findOne({ email }).select("+passwordHash");
   const valid = await import_bcryptjs.default.compare(password, user?.passwordHash ?? DUMMY_HASH);
   if (!user || !valid) throw new AppError(401, "Incorrect email or password.");
+  await syncRole(user);
   res.json({ token: signToken(user.id), user });
 }
 async function me(req, res) {
   const user = await User.findById(currentUserId(req));
   if (!user) throw new AppError(404, "Account not found.");
+  await syncRole(user);
   res.json({ user });
 }
 
@@ -101721,13 +101804,13 @@ var authLimiter = lib_default({
   legacyHeaders: false,
   message: { message: "Too many attempts. Try again in a few minutes." }
 });
-var authRoutes = (0, import_express3.Router)();
+var authRoutes = (0, import_express4.Router)();
 authRoutes.post("/register", authLimiter, validate(registerSchema), asyncHandler(register));
 authRoutes.post("/login", authLimiter, validate(loginSchema), asyncHandler(login));
 authRoutes.get("/me", requireAuth, asyncHandler(me));
 
 // src/routes/followUp.routes.ts
-var import_express4 = __toESM(require_express2());
+var import_express5 = __toESM(require_express2());
 
 // src/services/activity.ts
 var logActivity = (owner, leadId, type, description) => Activity.create({ owner: oid(owner), leadId, type, description });
@@ -101789,14 +101872,14 @@ var followUpQuerySchema = external_exports.object({
 });
 
 // src/routes/followUp.routes.ts
-var followUpRoutes = (0, import_express4.Router)();
+var followUpRoutes = (0, import_express5.Router)();
 followUpRoutes.get("/", validate(followUpQuerySchema, "query"), asyncHandler(listFollowUps));
 followUpRoutes.post("/", validate(followUpBodySchema), asyncHandler(createFollowUp));
 followUpRoutes.patch("/:id", validate(followUpUpdateSchema), asyncHandler(updateFollowUp));
 followUpRoutes.delete("/:id", asyncHandler(deleteFollowUp));
 
 // src/routes/lead.routes.ts
-var import_express5 = __toESM(require_express2());
+var import_express6 = __toESM(require_express2());
 
 // src/controllers/lead.controller.ts
 var notFound2 = () => new AppError(404, "Lead not found.");
@@ -101874,7 +101957,7 @@ async function bulkDelete(req, res) {
 }
 
 // src/routes/lead.routes.ts
-var leadRoutes = (0, import_express5.Router)();
+var leadRoutes = (0, import_express6.Router)();
 leadRoutes.get("/", validate(leadQuerySchema, "query"), asyncHandler(listLeads));
 leadRoutes.post("/", validate(leadBodySchema), asyncHandler(createLead));
 leadRoutes.patch("/bulk/status", validate(bulkStatusSchema), asyncHandler(bulkUpdateStatus));
@@ -101884,13 +101967,13 @@ leadRoutes.put("/:id", validate(leadBodySchema), asyncHandler(updateLead));
 leadRoutes.delete("/:id", asyncHandler(deleteLead));
 
 // src/app.ts
-var app = (0, import_express6.default)();
+var app = (0, import_express7.default)();
 app.set("trust proxy", 1);
 app.use(helmet());
 app.use((0, import_cors.default)({ origin: env.CLIENT_ORIGIN }));
-app.use(import_express6.default.json({ limit: "100kb" }));
+app.use(import_express7.default.json({ limit: "100kb" }));
 app.use(lib_default({ windowMs: 15 * 60 * 1e3, limit: 600, standardHeaders: true, legacyHeaders: false }));
-var api = (0, import_express6.Router)();
+var api = (0, import_express7.Router)();
 api.get("/health", (_req, res) => {
   res.json({ status: "ok" });
 });
@@ -101902,6 +101985,7 @@ api.use("/leads", requireAuth, leadRoutes);
 api.use("/follow-ups", requireAuth, followUpRoutes);
 api.use("/activities", requireAuth, activityRoutes);
 api.use("/analytics", requireAuth, analyticsRoutes);
+api.use("/admin", requireAuth, requireAdmin, adminRoutes);
 app.use("/api", api);
 app.use(api);
 app.use(notFound);
