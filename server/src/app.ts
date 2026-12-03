@@ -24,7 +24,6 @@ const api = Router()
 
 api.get('/health', (_req, res) => { res.json({ status: 'ok' }) })
 
-// Connects on first request and reuses the connection afterwards.
 api.use((_req: Request, _res: Response, next: NextFunction) => {
   connectDb().then(() => next(), next)
 })
@@ -36,7 +35,7 @@ api.use('/activities', requireAuth, activityRoutes)
 api.use('/analytics', requireAuth, analyticsRoutes)
 
 app.use('/api', api)
-app.use(api) // also handles requests if the platform removes the /api prefix
+app.use(api)
 
 app.use(notFound)
 app.use(errorHandler)
