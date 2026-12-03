@@ -1,7 +1,8 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { CheckCircle2, MessageSquare, SearchX, Trash2, X, Plus } from 'lucide-react'
 import { useCrm } from '@/context/CrmContext'
 import { useUi } from '@/context/UiContext'
+import { useLanguage } from '@/context/LanguageContext'
 import { useLeadTable } from '@/hooks/useLeadTable'
 import { SOURCES, STATUSES } from '@/lib/leads'
 import { Button } from '@/components/ui/Button'
@@ -10,12 +11,12 @@ import { Pagination } from '@/components/ui/Pagination'
 import { SearchBar } from '@/components/ui/SearchBar'
 import { LeadsTable } from './LeadsTable'
 import type { LeadSource, LeadStatus } from '@/types'
-import { EMPTY } from '@/lib/copy'
 
 interface Props { title?: string; pageSize: number; bulk?: boolean; initialQuery?: string }
 
 export function LeadsExplorer({ title, pageSize, bulk = false, initialQuery = '' }: Props) {
   const { leads, setStatus } = useCrm()
+  const { t } = useLanguage()
   const ui = useUi()
   const table = useLeadTable(leads, pageSize, initialQuery)
   const [selected, setSelected] = useState<string[]>([])
@@ -32,12 +33,12 @@ export function LeadsExplorer({ title, pageSize, bulk = false, initialQuery = ''
     const ok = await setStatus(live, status)
     setBusy(false)
     if (!ok) return
-    ui.showToast(`${live.length} ${live.length === 1 ? 'customer' : 'customers'} marked as ${status}.`)
+    ui.showToast(t.messages.statusUpdated(live.length, t.status[status]))
     setSelected([])
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden" aria-label={title ?? 'Customers'}>
+    <section className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden" aria-label={title ?? t.nav.customers}>
       <div className="flex flex-col gap-4 border-b border-slate-100 p-5 lg:flex-row lg:items-center bg-slate-50/50">
         {title && <h2 className="text-lg font-semibold text-slate-900 lg:mr-auto">{title}</h2>}
         <div className="flex flex-wrap items-center gap-3">
@@ -63,12 +64,12 @@ export function LeadsExplorer({ title, pageSize, bulk = false, initialQuery = ''
             <SearchX className="size-8" aria-hidden="true" />
           </div>
           <div>
-            <p className="text-lg font-semibold text-slate-900">{table.hasFilters ? 'No customers match these filters' : EMPTY.customers.title}</p>
-            <p className="mt-1 text-sm text-slate-500 max-w-sm">{table.hasFilters ? EMPTY.search.body : EMPTY.customers.body}</p>
+            <p className="text-lg font-semibold text-slate-900">{table.hasFilters ? 'No customers match these filters' : t.empty.customers.title}</p>
+            <p className="mt-1 text-sm text-slate-500 max-w-sm">{table.hasFilters ? t.empty.search.body : t.empty.customers.body}</p>
           </div>
           {table.hasFilters
-            ? <Button className="mt-2" onClick={() => table.update({ query: '', status: 'all', source: 'all' })}>Clear filters</Button>
-            : <Button variant="primary" className="mt-2 shadow-sm" onClick={() => ui.openLeadForm()}><Plus className="size-4 mr-2" />{EMPTY.customers.action}</Button>}
+            ? <Button className="mt-2" onClick={() => table.update({ query: '', status: 'all', source: 'all' })}>{t.empty.search.action}</Button>
+            : <Button variant="primary" className="mt-2 shadow-sm" onClick={() => ui.openLeadForm()}><Plus className="size-4 mr-2" />{t.empty.customers.action}</Button>}
         </div>
       ) : (
         <>
