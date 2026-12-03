@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Lead, RouteId } from '@/types'
 
-const ROUTES: RouteId[] = ['summary', 'customers', 'reminders', 'reports', 'plan', 'guide', 'settings']
+const ROUTES: RouteId[] = ['summary', 'customers', 'reminders', 'reports', 'plan', 'guide', 'settings','admin']
 const readRoute = (): RouteId => {
   const id = window.location.hash.replace('#/', '') as RouteId
   return ROUTES.includes(id) ? id : 'summary'

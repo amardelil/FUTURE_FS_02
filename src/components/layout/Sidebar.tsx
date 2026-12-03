@@ -1,6 +1,7 @@
-﻿import { BarChart3, CheckSquare, CreditCard, HelpCircle, LayoutDashboard, Settings, Users } from 'lucide-react'
+﻿import { BarChart3, CheckSquare, CreditCard, HelpCircle, LayoutDashboard, Settings, Users, ShieldCheck } from 'lucide-react'
 import { useUi } from '@/context/UiContext'
 import { useLanguage } from '@/context/LanguageContext'
+import { useAuth } from '@/context/AuthContext'
 import { LanguageToggle } from '@/components/ui/LanguageToggle'
 import { BRAND } from '@/lib/copy'
 import type { RouteId } from '@/types'
@@ -8,14 +9,17 @@ import type { RouteId } from '@/types'
 export function Sidebar() {
   const { route, navigate, sidebarCollapsed, toggleSidebar, mobileNavOpen, setMobileNavOpen } = useUi()
   const { t } = useLanguage()
+  const { user } = useAuth()
 
-  const NAV_ITEMS: { id: RouteId; label: string; icon: any }[] = [
+  const NAV_ITEMS: { id: RouteId | 'admin'; label: string; icon: any }[] = [
     { id: 'summary', label: t.nav.summary, icon: LayoutDashboard },
     { id: 'customers', label: t.nav.customers, icon: Users },
     { id: 'reminders', label: t.nav.reminders, icon: CheckSquare },
     { id: 'reports', label: t.nav.reports, icon: BarChart3 },
     { id: 'plan', label: t.nav.plan, icon: CreditCard },
     { id: 'guide', label: t.nav.help, icon: HelpCircle },
+    // Add Admin item only for admins, placed before Settings
+    ...(user?.role === 'admin' ? [{ id: 'admin' as const, label: 'Admin', icon: ShieldCheck }] : []),
     { id: 'settings', label: t.nav.settings, icon: Settings },
   ]
 
@@ -38,7 +42,7 @@ export function Sidebar() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => { navigate(item.id); setMobileNavOpen(false) }}
+                onClick={() => { navigate(item.id as RouteId); setMobileNavOpen(false) }}
                 className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${active ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}
                 title={sidebarCollapsed ? item.label : undefined}
               >

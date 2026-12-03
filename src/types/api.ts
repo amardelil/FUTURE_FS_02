@@ -4,6 +4,18 @@ export interface User {
   id: string
   name: string
   email: string
+  role: 'user' | 'admin'
 }
 
 export type FollowUpInput = Pick<FollowUp, 'leadId' | 'scheduledAt' | 'notes' | 'priority'>
+
+export interface AdminUser extends User {
+  createdAt: string
+  leadCount: number
+}
+
+export interface AdminStats {
+  users: number
+  newUsersLast7Days: number
+  leads: number
+}

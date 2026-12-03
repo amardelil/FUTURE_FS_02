@@ -12,6 +12,7 @@ import { SettingsPage } from '@/pages/SettingsPage'
 import { PlanPage } from '@/pages/PlanPage'
 import { HelpPage } from '@/pages/HelpPage'
 import { WelcomeModal } from '@/components/layout/WelcomeModal'
+import { AdminPage } from '@/pages/AdminPage'
 
 function Content() {
   const { loading, loadError, reload } = useCrm()
@@ -34,6 +35,7 @@ function Content() {
     case 'plan': return <PlanPage />
     case 'guide': return <HelpPage />
     case 'settings': return <SettingsPage />
+    case 'admin': return <AdminPage />
     default: return <OverviewPage />
   }
 }
