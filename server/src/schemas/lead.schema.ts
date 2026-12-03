@@ -1,10 +1,10 @@
-import { z } from 'zod'
+ï»¿import { z } from 'zod'
 import { LEAD_SOURCES, LEAD_STATUSES } from '../constants.js'
 
 export const objectId = z.string().regex(/^[a-f\d]{24}$/i, 'Invalid id')
 
 export const leadBodySchema = z.object({
-  name: z.string().trim().min(2, 'Enter the lead’s full name.').max(100),
+  name: z.string().trim().min(2, "Enter the lead's full name.").max(100),
   email: z.string().trim().toLowerCase().email('Enter a valid email.').max(200),
   phone: z.string().trim().max(40).regex(/^$|^[+\d][\d\s().-]{6,}$/, 'Use digits, spaces, and an optional leading +.').default(''),
   company: z.string().trim().min(1, 'Enter the company name.').max(120),
