@@ -1,0 +1,20 @@
+# Architecture Decision Records
+
+One short file per major decision. Later parts add more.
+
+| # | Decision | Status |
+|---|---|---|
+| 0001 | Layered backend architecture | Accepted |
+| 0002 | Multi-tenancy with shared collections | Accepted |
+| 0003 | Committed esbuild bundle for Vercel | Accepted |
+| 0004 | Testing strategy | Accepted |
+| 0005 | Shared contract folder | Accepted |
+
+## Template
+
+    # NNNN Title
+    Status: Proposed | Accepted | Superseded
+    ## Context
+    ## Decision
+    ## Consequences
+    ## Alternatives considered
