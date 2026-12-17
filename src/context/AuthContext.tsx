@@ -10,6 +10,7 @@ interface AuthValue {
   login: (email: string, password: string) => Promise<void>
   register: (name: string, email: string, password: string) => Promise<void>
   logout: () => void
+  acceptInvite: (token: string, name: string, password: string) => Promise<void>
 }
 
 interface AuthResponse { token: string; user: User }
@@ -50,7 +51,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     accept(await api.post<AuthResponse>('/auth/register', { name, email, password }))
   }, [accept])
 
-  const value = useMemo(() => ({ user, status, login, register, logout }), [user, status, login, register, logout])
+  const acceptInvite = useCallback(async (token: string, name: string, password: string) => {
+    accept(await api.post<AuthResponse>('/invites/accept', { token, name, password }))
+  }, [accept])
+
+  const value = useMemo(() => ({ user, status, login, register,
+      acceptInvite, logout }), [user, status, login, register,
+      acceptInvite, logout])
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 

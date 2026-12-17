@@ -1,4 +1,5 @@
-﻿import { BarChart3, CheckSquare, CreditCard, HelpCircle, LayoutDashboard, Settings, Users, ShieldCheck } from 'lucide-react'
+import { BarChart3, CheckSquare, CreditCard, HelpCircle, LayoutDashboard, Settings, Users, ShieldCheck } from 'lucide-react'
+import { usePermission } from '@/hooks/usePermission'
 import { useUi } from '@/context/UiContext'
 import { useLanguage } from '@/context/LanguageContext'
 import { useAuth } from '@/context/AuthContext'
@@ -7,6 +8,7 @@ import { BRAND } from '@/lib/copy'
 import type { RouteId } from '@/types'
 
 export function Sidebar() {
+  const { can } = usePermission()
   const { route, navigate, sidebarCollapsed, toggleSidebar, mobileNavOpen, setMobileNavOpen } = useUi()
   const { t } = useLanguage()
   const { user } = useAuth()
@@ -20,6 +22,7 @@ export function Sidebar() {
     { id: 'guide', label: t.nav.help, icon: HelpCircle },
     // Add Admin item only for admins, placed before Settings
     ...(user?.role === 'admin' ? [{ id: 'admin' as const, label: 'Admin', icon: ShieldCheck }] : []),
+    ...(can('team:view') ? [{ id: 'team' as const, label: 'Team', icon: Users }] : []),
     { id: 'settings', label: t.nav.settings, icon: Settings },
   ]
 

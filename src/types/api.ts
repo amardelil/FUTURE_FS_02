@@ -21,3 +21,16 @@ export interface AdminStats {
   newUsersLast7Days: number
   leads: number
 }
+
+export interface TeamMember extends User {
+  createdAt: string
+  isActive: boolean
+}
+
+export interface TeamInvite {
+  id: string
+  email: string
+  role: OrgRole
+  expiresAt: string
+  createdAt: string
+}

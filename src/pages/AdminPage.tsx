@@ -160,7 +160,7 @@ export function AdminPage() {
       <ConfirmationDialog
         open={toRemove !== null}
         title="Remove this account?"
-        message={`${toRemove?.name} (${toRemove?.email}) and all of their customers, reminders, and activity will be permanently removed. This can’t be undone.`}
+        message={`${toRemove?.name} (${toRemove?.email}) will be permanently removed. If this person owns an organization, their whole team, customers, reminders, and activity are removed too. This canâ€™t be undone.`}
         confirmLabel={busy ? 'Removing…' : 'Remove account'}
         onConfirm={() => void remove()}
         onCancel={() => setToRemove(null)}

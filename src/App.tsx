@@ -1,10 +1,12 @@
-﻿import { AppLayout } from '@/components/layout/AppLayout'
+import { AppLayout } from '@/components/layout/AppLayout'
 import { Button } from '@/components/ui/Button'
 import { AuthProvider, useAuth } from '@/context/AuthContext'
 import { CrmProvider, useCrm } from '@/context/CrmContext'
 import { UiProvider, useUi } from '@/context/UiContext'
 import { AnalyticsPage } from '@/pages/AnalyticsPage'
 import { AuthPage } from '@/pages/AuthPage'
+import { AcceptInvitePage } from '@/pages/AcceptInvitePage'
+import { TeamPage } from '@/pages/TeamPage'
 import { FollowUpsPage } from '@/pages/FollowUpsPage'
 import { LeadsPage } from '@/pages/LeadsPage'
 import { OverviewPage } from '@/pages/OverviewPage'
@@ -34,7 +36,8 @@ function Content() {
     case 'reports': return <AnalyticsPage />
     case 'plan': return <PlanPage />
     case 'guide': return <HelpPage />
-    case 'settings': return <SettingsPage />
+        case 'team': return <TeamPage />
+case 'settings': return <SettingsPage />
     case 'admin': return <AdminPage />
     default: return <OverviewPage />
   }
@@ -43,7 +46,10 @@ function Content() {
 function Gate() {
   const { status, user } = useAuth()
   if (status === 'loading') return <p role="status" className="py-20 text-center text-sm text-slate-500">Loading…</p>
-  if (status === 'guest') return <AuthPage />
+  if (status === 'guest') {
+    const inviteToken = /^#\/invite\/([\w-]+)/.exec(window.location.hash)?.[1]
+    return inviteToken ? <AcceptInvitePage token={inviteToken} /> : <AuthPage />
+  }
   return (
     <UiProvider key={user?.id}>
       <CrmProvider>

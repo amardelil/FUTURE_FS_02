@@ -1,4 +1,4 @@
-﻿import { Bell, LogOut, Menu, Plus, Settings, User } from 'lucide-react'
+import { Bell, LogOut, Menu, Plus, Settings, User } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { useCrm } from '@/context/CrmContext'
 import { useUi } from '@/context/UiContext'
@@ -20,7 +20,8 @@ export function Header() {
   
   const navLabel: Record<string, string> = {
     summary: t.nav.summary, customers: t.nav.customers, reminders: t.nav.reminders, reports: t.nav.reports,
-    plan: t.nav.plan, guide: t.nav.help, settings: t.nav.settings
+    plan: t.nav.plan, guide: t.nav.help, settings: t.nav.settings,
+    team: t.team.title
   }
   const title = navLabel[route] ?? t.nav.summary
   const itemClass = 'flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-50'
