@@ -6,6 +6,7 @@ export const jsonOptions = {
     delete ret.owner
     delete ret.organizationId
     delete ret.passwordHash
+    delete ret.tokenHash
     return ret
   },
 }

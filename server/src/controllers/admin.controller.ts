@@ -4,7 +4,9 @@ import { z } from 'zod'
 import { currentUserId } from '../middleware/auth.js'
 import { Activity } from '../models/Activity.js'
 import { FollowUp } from '../models/FollowUp.js'
+import { Invite } from '../models/Invite.js'
 import { Lead } from '../models/Lead.js'
+import { Organization } from '../models/Organization.js'
 import { User } from '../models/User.js'
 import { AppError } from '../utils/AppError.js'
 import { escapeRegex } from '../utils/objectId.js'
@@ -49,17 +51,33 @@ export async function listUsers(_req: Request, res: Response) {
 
 export async function deleteUser(req: Request, res: Response) {
   const id = String(req.params.id)
-  if (id === currentUserId(req)) throw new AppError(400, 'You can’t remove your own account.')
+  if (id === currentUserId(req)) throw new AppError(400, 'You canâ€™t remove your own account.')
 
-  const target = await User.findById(id).select('role')
+  const target = await User.findById(id).select('role orgRole organizationId')
   if (!target) throw new AppError(404, 'Account not found.')
-  if (target.role === 'admin') throw new AppError(400, 'Admin accounts can’t be removed here.')
+  if (target.role === 'admin') throw new AppError(400, 'Admin accounts canâ€™t be removed here.')
 
-  await Promise.all([
-    Lead.deleteMany({ owner: target._id }),
-    FollowUp.deleteMany({ owner: target._id }),
-    Activity.deleteMany({ owner: target._id }),
-    User.deleteOne({ _id: target._id }),
-  ])
+  const organizationId = target.organizationId
+
+  if (target.orgRole === 'owner' && organizationId) {
+    await Promise.all([
+      Lead.deleteMany({ organizationId }),
+      FollowUp.deleteMany({ organizationId }),
+      Activity.deleteMany({ organizationId }),
+      Invite.deleteMany({ organizationId }),
+      User.deleteMany({ organizationId }),
+    ])
+    await Organization.deleteOne({ _id: organizationId })
+  } else {
+    const owner = organizationId ? await User.findOne({ organizationId, orgRole: 'owner' }).select('_id') : null
+    if (owner) {
+      await Promise.all([
+        Lead.updateMany({ owner: target._id }, { owner: owner._id }),
+        FollowUp.updateMany({ owner: target._id }, { owner: owner._id }),
+        Activity.updateMany({ owner: target._id }, { owner: owner._id }),
+      ])
+    }
+    await User.deleteOne({ _id: target._id })
+  }
   res.status(204).end()
 }

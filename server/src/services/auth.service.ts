@@ -53,6 +53,7 @@ export async function login(input: LoginInput) {
   const user = await User.findOne({ email: input.email }).select('+passwordHash')
   const valid = await bcrypt.compare(input.password, user?.passwordHash ?? DUMMY_HASH)
   if (!user || !valid) throw new AppError(401, 'Incorrect email or password.')
+  if (user.isActive === false) throw new AppError(403, 'Your account has been deactivated. Contact your administrator.')
 
   await syncPlatformRole(user)
   return { token: signToken(user.id), user, organization: await organizationOf(user) }

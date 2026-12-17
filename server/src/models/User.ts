@@ -10,6 +10,7 @@ const userSchema = new Schema(
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
     organizationId: { type: Schema.Types.ObjectId, ref: 'Organization', required: true, index: true },
     orgRole: { type: String, enum: ORG_ROLES, default: 'rep' },
+    isActive: { type: Boolean, default: true },
   },
   { timestamps: true, toJSON: jsonOptions },
 )
