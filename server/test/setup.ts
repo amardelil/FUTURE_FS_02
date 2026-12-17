@@ -2,6 +2,8 @@ import mongoose from 'mongoose'
 import { MongoMemoryServer } from 'mongodb-memory-server'
 import { afterAll, afterEach, beforeAll } from 'vitest'
 
+process.env.MONGOMS_STARTUP_TIMEOUT = '60000'
+
 let mongo: MongoMemoryServer | undefined
 
 beforeAll(async () => {
