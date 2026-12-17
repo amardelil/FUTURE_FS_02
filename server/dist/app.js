@@ -23434,7 +23434,7 @@ var require_serve_static = __commonJS({
       return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>' + title + "</title>\n</head>\n<body>\n<pre>" + body + "</pre>\n</body>\n</html>\n";
     }
     function createNotFoundDirectoryListener() {
-      return function notFound3() {
+      return function notFound4() {
         this.error(404);
       };
     }
@@ -32837,10 +32837,10 @@ var require_execute_operation = __commonJS({
       }
       const topology = client.topology == null ? await (0, utils_1.abortable)(autoConnect(client), operation.options) : client.topology;
       let session = operation.session;
-      let owner;
+      let owner2;
       if (session == null) {
-        owner = Symbol();
-        session = client.startSession({ owner, explicit: false });
+        owner2 = Symbol();
+        session = client.startSession({ owner: owner2, explicit: false });
       } else if (session.hasEnded) {
         throw new error_1.MongoExpiredSessionError("Use of expired sessions is not permitted");
       } else if (session.snapshotEnabled && (0, utils_1.maxWireVersion)(topology) < constants_1.MIN_SUPPORTED_SNAPSHOT_READS_WIRE_VERSION) {
@@ -32872,7 +32872,7 @@ var require_execute_operation = __commonJS({
           readPreference
         });
       } finally {
-        if (session?.owner != null && session.owner === owner) {
+        if (session?.owner != null && session.owner === owner2) {
           await session.endSession();
         }
       }
@@ -34391,8 +34391,8 @@ var require_validate_collection = __commonJS({
     var error_1 = require_error();
     var command_1 = require_command();
     var ValidateCollectionOperation = class extends command_1.CommandOperation {
-      constructor(admin, collectionName, options) {
-        super(admin.s.db, options);
+      constructor(admin2, collectionName, options) {
+        super(admin2.s.db, options);
         this.SERVER_COMMAND_RESPONSE_TYPE = responses_1.MongoDBResponse;
         this.options = options;
         this.collectionName = collectionName;
@@ -37095,10 +37095,10 @@ var require_abstract_cursor = __commonJS({
       }
     };
     var CursorTimeoutContext = class _CursorTimeoutContext extends timeout_1.TimeoutContext {
-      constructor(timeoutContext, owner) {
+      constructor(timeoutContext, owner2) {
         super();
         this.timeoutContext = timeoutContext;
-        this.owner = owner;
+        this.owner = owner2;
       }
       get serverSelectionTimeout() {
         return this.timeoutContext.serverSelectionTimeout;
@@ -61052,9 +61052,9 @@ var require_subdocument = __commonJS({
       registerRemoveListener(this);
       if (!options?.noop) {
         this.$__removeFromParent();
-        const owner = this.ownerDocument();
-        owner.$__.removedSubdocs = owner.$__.removedSubdocs || [];
-        owner.$__.removedSubdocs.push(this);
+        const owner2 = this.ownerDocument();
+        owner2.$__.removedSubdocs = owner2.$__.removedSubdocs || [];
+        owner2.$__.removedSubdocs.push(this);
       }
     };
     Subdocument.prototype.populate = function() {
@@ -61077,15 +61077,15 @@ var require_subdocument = __commonJS({
       return ret;
     };
     function registerRemoveListener(sub) {
-      const owner = sub.ownerDocument();
+      const owner2 = sub.ownerDocument();
       function emitRemove() {
-        owner.$removeListener("save", emitRemove);
-        owner.$removeListener("deleteOne", emitRemove);
+        owner2.$removeListener("save", emitRemove);
+        owner2.$removeListener("deleteOne", emitRemove);
         sub.emit("deleteOne", sub);
         sub.constructor.emit("deleteOne", sub);
       }
-      owner.$on("save", emitRemove);
-      owner.$on("deleteOne", emitRemove);
+      owner2.$on("save", emitRemove);
+      owner2.$on("deleteOne", emitRemove);
     }
   }
 });
@@ -64764,9 +64764,9 @@ var require_document2 = __commonJS({
         return this.$__.validationError;
       }
       if (typeof err.setModel === "function") {
-        const owner = this.ownerDocument();
-        if (getConstructorName(owner) === "model") {
-          err.setModel(owner.constructor);
+        const owner2 = this.ownerDocument();
+        if (getConstructorName(owner2) === "model") {
+          err.setModel(owner2.constructor);
         }
       }
       this.$__.validationError.addError(path, err);
@@ -67215,8 +67215,8 @@ var require_schemaType = __commonJS({
       let ref = init && (self2.options?.ref || self2.options?.refPath);
       if (!ref && doc?.$__ != null) {
         const path = doc.$__fullPath(self2.path, true);
-        const owner = doc.ownerDocument();
-        ref = path != null && owner.$populated(path) || doc.$populated(self2.path);
+        const owner2 = doc.ownerDocument();
+        ref = path != null && owner2.$populated(path) || doc.$populated(self2.path);
       }
       if (ref) {
         if (value == null) {
@@ -67245,11 +67245,11 @@ var require_schemaType = __commonJS({
         throw new CastError(this.instance, value, this.path, null, this);
       }
       const path = doc.$__fullPath(this.path, true);
-      const owner = doc.ownerDocument();
-      const pop = owner.$populated(path, true);
+      const owner2 = doc.ownerDocument();
+      const pop = owner2.$populated(path, true);
       let ret = value;
       if (!doc.$__.populated || !doc.$__.populated[path] || !doc.$__.populated[path].options || !doc.$__.populated[path].options.options || !doc.$__.populated[path].options.options.lean) {
-        const PopulatedModel = pop ? pop.options[populateModelSymbol] : owner.constructor.db.model(this.options.ref);
+        const PopulatedModel = pop ? pop.options[populateModelSymbol] : owner2.constructor.db.model(this.options.ref);
         ret = PopulatedModel.hydrate(value, null, options);
         ret.$__.wasPopulated = { value: ret._doc._id, options: { [populateModelSymbol]: PopulatedModel } };
       }
@@ -85322,8 +85322,8 @@ var require_lib8 = __commonJS({
       var isProperty = function(item, key) {
         return item.hasOwnProperty(key) && !isFunction(item[key]);
       };
-      var isMissingArrayProperty = function(key, owner) {
-        return Array.isArray(owner) && !(key in owner) && isNaN(Number(key));
+      var isMissingArrayProperty = function(key, owner2) {
+        return Array.isArray(owner2) && !(key in owner2) && isNaN(Number(key));
       };
       var getIgnoringObjectPrototype = function(obj, key) {
         var value = obj[key];
@@ -85366,7 +85366,7 @@ var require_lib8 = __commonJS({
         }
         return false;
       };
-      var walkKeyPathValues = function(item, keyPath, next, depth, key, owner, leaf) {
+      var walkKeyPathValues = function(item, keyPath, next, depth, key, owner2, leaf) {
         if (leaf === void 0) {
           leaf = true;
         }
@@ -85379,7 +85379,7 @@ var require_lib8 = __commonJS({
           }
         }
         if (depth === keyPath.length || item == null) {
-          return next(item, key, owner, depth === 0, depth === keyPath.length && (depth > 0 || leaf));
+          return next(item, key, owner2, depth === 0, depth === keyPath.length && (depth > 0 || leaf));
         }
         return walkKeyPathValues(item[currentKey], keyPath, next, depth + 1, currentKey, item);
       };
@@ -85418,13 +85418,13 @@ var require_lib8 = __commonJS({
               this.children[i].reset();
             }
           };
-          GroupOperation2.prototype.childrenNext = function(item, key, owner, root, leaf) {
+          GroupOperation2.prototype.childrenNext = function(item, key, owner2, root, leaf) {
             var done = true;
             var keep = true;
             for (var i = 0, length_3 = this.children.length; i < length_3; i++) {
               var childOperation = this.children[i];
               if (!childOperation.done) {
-                childOperation.next(item, key, owner, root, leaf);
+                childOperation.next(item, key, owner2, root, leaf);
               }
               if (!childOperation.keep) {
                 keep = false;
@@ -85478,8 +85478,8 @@ var require_lib8 = __commonJS({
             var _this = _super.call(this, params, owneryQuery, options, children) || this;
             _this.keyPath = keyPath;
             _this.propop = true;
-            _this._nextNestedValue = function(value, key, owner, root, leaf) {
-              _this.childrenNext(value, key, owner, root, leaf);
+            _this._nextNestedValue = function(value, key, owner2, root, leaf) {
+              _this.childrenNext(value, key, owner2, root, leaf);
               return !_this.done;
             };
             return _this;
@@ -85631,9 +85631,9 @@ var require_lib8 = __commonJS({
         return [selfOperations, nestedOperations];
       };
       var createOperationTester = function(operation) {
-        return function(item, key, owner) {
+        return function(item, key, owner2) {
           operation.reset();
-          operation.next(item, key, owner);
+          operation.next(item, key, owner2);
           return operation.keep;
         };
       };
@@ -85659,8 +85659,8 @@ var require_lib8 = __commonJS({
             _super.prototype.reset.call(this);
             this.keep = true;
           };
-          $Ne2.prototype.next = function(item, key, owner) {
-            if (!isMissingArrayProperty(key, owner) && this._test(item)) {
+          $Ne2.prototype.next = function(item, key, owner2) {
+            if (!isMissingArrayProperty(key, owner2) && this._test(item)) {
               this.done = true;
               this.keep = false;
             }
@@ -85687,7 +85687,7 @@ var require_lib8 = __commonJS({
             _super.prototype.reset.call(this);
             this._queryOperation.reset();
           };
-          $ElemMatch2.prototype.next = function(item, key, owner) {
+          $ElemMatch2.prototype.next = function(item, key, owner2) {
             if (isArray(item)) {
               for (var i = 0, length_1 = item.length; i < length_1; i++) {
                 this._queryOperation.reset();
@@ -85695,7 +85695,7 @@ var require_lib8 = __commonJS({
                 this._queryOperation.next(child, i, item, false);
                 this.keep = this.keep || this._queryOperation.keep;
               }
-              this.done = this.keep || !isObject2(owner);
+              this.done = this.keep || !isObject2(owner2);
             } else {
               this.done = false;
               this.keep = false;
@@ -85720,8 +85720,8 @@ var require_lib8 = __commonJS({
             _super.prototype.reset.call(this);
             this._queryOperation.reset();
           };
-          $Not2.prototype.next = function(item, key, owner, root, leaf) {
-            this._queryOperation.next(item, key, owner, root, leaf);
+          $Not2.prototype.next = function(item, key, owner2, root, leaf) {
+            this._queryOperation.next(item, key, owner2, root, leaf);
             this.done = this._queryOperation.done;
             this.keep = !this._queryOperation.keep;
           };
@@ -85776,12 +85776,12 @@ var require_lib8 = __commonJS({
               this._ops[i].reset();
             }
           };
-          $Or2.prototype.next = function(item, key, owner, root, leaf) {
+          $Or2.prototype.next = function(item, key, owner2, root, leaf) {
             var done = false;
             var success2 = false;
             for (var i = 0, length_3 = this._ops.length; i < length_3; i++) {
               var op = this._ops[i];
-              op.next(item, key, owner, root, leaf);
+              op.next(item, key, owner2, root, leaf);
               if (op.keep) {
                 done = true;
                 success2 = op.keep;
@@ -85803,8 +85803,8 @@ var require_lib8 = __commonJS({
             _this.propop = false;
             return _this;
           }
-          $Nor2.prototype.next = function(item, key, owner, root, leaf) {
-            _super.prototype.next.call(this, item, key, owner, root, leaf);
+          $Nor2.prototype.next = function(item, key, owner2, root, leaf) {
+            _super.prototype.next.call(this, item, key, owner2, root, leaf);
             this.keep = !this.keep;
           };
           return $Nor2;
@@ -85829,8 +85829,8 @@ var require_lib8 = __commonJS({
               return createTester(value, _this.options.compare);
             });
           };
-          $In2.prototype.next = function(item, key, owner) {
-            if (isMissingArrayProperty(key, owner)) {
+          $In2.prototype.next = function(item, key, owner2) {
+            if (isMissingArrayProperty(key, owner2)) {
               return;
             }
             var done = false;
@@ -85859,8 +85859,8 @@ var require_lib8 = __commonJS({
             _this._in = new $In(params, ownerQuery, options, name);
             return _this;
           }
-          $Nin2.prototype.next = function(item, key, owner, root) {
-            this._in.next(item, key, owner);
+          $Nin2.prototype.next = function(item, key, owner2, root) {
+            this._in.next(item, key, owner2);
             if (this._in.keep) {
               this.keep = false;
               this.done = true;
@@ -85887,8 +85887,8 @@ var require_lib8 = __commonJS({
             _super.prototype.reset.call(this);
             this.keep = !this.params;
           };
-          $Exists2.prototype.next = function(item, key, owner, root, leaf) {
-            if (leaf && (owner == null ? item !== void 0 : Object.prototype.hasOwnProperty.call(owner, key))) {
+          $Exists2.prototype.next = function(item, key, owner2, root, leaf) {
+            if (leaf && (owner2 == null ? item !== void 0 : Object.prototype.hasOwnProperty.call(owner2, key))) {
               this.done = true;
               this.keep = Boolean(this.params);
             }
@@ -85908,8 +85908,8 @@ var require_lib8 = __commonJS({
             assertGroupNotEmpty(params);
             return _this;
           }
-          $And2.prototype.next = function(item, key, owner, root, leaf) {
-            this.childrenNext(item, key, owner, root, leaf);
+          $And2.prototype.next = function(item, key, owner2, root, leaf) {
+            this.childrenNext(item, key, owner2, root, leaf);
           };
           return $And2;
         })(NamedGroupOperation)
@@ -85925,8 +85925,8 @@ var require_lib8 = __commonJS({
             _this.propop = true;
             return _this;
           }
-          $All2.prototype.next = function(item, key, owner, root, leaf) {
-            this.childrenNext(item, key, owner, root, leaf);
+          $All2.prototype.next = function(item, key, owner2, root, leaf) {
+            this.childrenNext(item, key, owner2, root, leaf);
           };
           return $All2;
         })(NamedGroupOperation)
@@ -118512,12 +118512,40 @@ async function connectDb() {
 // src/models/User.ts
 var import_mongoose2 = __toESM(require_mongoose2());
 
+// ../shared/permissions.ts
+var ORG_ROLES = ["owner", "admin", "manager", "rep"];
+var rep = [
+  "lead:view",
+  "lead:create",
+  "lead:edit",
+  "followup:view",
+  "followup:create",
+  "followup:edit",
+  "followup:delete",
+  "activity:view",
+  "analytics:view",
+  "ai:use"
+];
+var manager = [
+  ...rep,
+  "lead:delete",
+  "lead:assign",
+  "lead:bulk",
+  "team:view",
+  "data:import",
+  "data:export"
+];
+var admin = [...manager, "team:invite", "team:manage", "audit:view", "org:edit"];
+var owner = [...admin, "billing:manage"];
+var ROLE_PERMISSIONS = { owner, admin, manager, rep };
+var can = (role, permission) => role !== void 0 && ROLE_PERMISSIONS[role].includes(permission);
+var recordScope = (role) => role === "rep" ? "own" : "all";
+
 // src/constants.ts
 var LEAD_STATUSES = ["new", "contacted", "converted"];
 var LEAD_SOURCES = ["Website", "Referral", "LinkedIn", "Cold email", "Event", "Social media"];
 var PRIORITIES = ["low", "medium", "high"];
 var ACTIVITY_TYPES = ["lead_created", "lead_contacted", "followup_scheduled", "lead_converted", "lead_updated"];
-var ORG_ROLES = ["owner", "admin", "manager", "rep"];
 var PLANS = ["free", "pro"];
 
 // src/models/transform.ts
@@ -118631,8 +118659,8 @@ var import_express = __toESM(require_express2());
 
 // src/middleware/tenant.ts
 function currentTenant(req) {
-  if (!req.userId || !req.organizationId) throw new AppError(401, "Sign in to continue.");
-  return { userId: req.userId, organizationId: req.organizationId };
+  if (!req.userId || !req.organizationId || !req.orgRole) throw new AppError(401, "Sign in to continue.");
+  return { userId: req.userId, organizationId: req.organizationId, role: req.orgRole };
 }
 
 // src/models/Activity.ts
@@ -118776,17 +118804,32 @@ var bulkStatusSchema = external_exports.object({
 });
 var bulkDeleteSchema = external_exports.object({ ids: external_exports.array(objectId).min(1).max(200) });
 
+// src/services/access.ts
+function ownerScope(tenant) {
+  return recordScope(tenant.role) === "own" ? { owner: oid(tenant.userId) } : {};
+}
+
 // src/controllers/activity.controller.ts
 var activityQuerySchema = external_exports.object({
   leadId: objectId.optional(),
   limit: external_exports.coerce.number().int().min(1).max(100).default(20)
 });
 async function listActivities(req, res) {
-  const { activities } = repositoriesFor(currentTenant(req).organizationId);
+  const tenant = currentTenant(req);
+  const { activities } = repositoriesFor(tenant.organizationId);
   const { leadId, limit } = res.locals.query;
-  const data = await activities.find(leadId ? { leadId: oid(leadId) } : {}).sort({ createdAt: -1 }).limit(limit);
+  const data = await activities.find({ ...ownerScope(tenant), ...leadId ? { leadId: oid(leadId) } : {} }).sort({ createdAt: -1 }).limit(limit);
   res.json({ data });
 }
+
+// src/middleware/permission.ts
+var requirePermission = (permission) => (req, _res, next) => {
+  if (!can(req.orgRole, permission)) {
+    next(new AppError(403, "You do not have permission to do that."));
+    return;
+  }
+  next();
+};
 
 // src/middleware/validate.ts
 var validate2 = (schema2, source = "body") => (req, res, next) => {
@@ -118802,7 +118845,7 @@ var validate2 = (schema2, source = "body") => (req, res, next) => {
 
 // src/routes/activity.routes.ts
 var activityRoutes = (0, import_express.Router)();
-activityRoutes.get("/", validate2(activityQuerySchema, "query"), asyncHandler(listActivities));
+activityRoutes.get("/", requirePermission("activity:view"), validate2(activityQuerySchema, "query"), asyncHandler(listActivities));
 
 // src/routes/admin.routes.ts
 var import_express2 = __toESM(require_express2());
@@ -118866,17 +118909,19 @@ var import_express3 = __toESM(require_express2());
 
 // src/controllers/analytics.controller.ts
 async function summary(req, res) {
-  const { leads, followUps } = repositoriesFor(currentTenant(req).organizationId);
+  const tenant = currentTenant(req);
+  const { leads, followUps } = repositoriesFor(tenant.organizationId);
+  const scope = ownerScope(tenant);
   const now = /* @__PURE__ */ new Date();
   const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 5, 1));
   const [byStatus, bySource, byMonth, overdueFollowUps] = await Promise.all([
-    leads.aggregate([{ $group: { _id: "$status", count: { $sum: 1 } } }]),
-    leads.aggregate([{ $group: { _id: "$source", count: { $sum: 1 } } }]),
+    leads.aggregate([{ $match: scope }, { $group: { _id: "$status", count: { $sum: 1 } } }]),
+    leads.aggregate([{ $match: scope }, { $group: { _id: "$source", count: { $sum: 1 } } }]),
     leads.aggregate([
-      { $match: { createdAt: { $gte: start } } },
+      { $match: { ...scope, createdAt: { $gte: start } } },
       { $group: { _id: { y: { $year: "$createdAt" }, m: { $month: "$createdAt" } }, count: { $sum: 1 } } }
     ]),
-    followUps.count({ completed: false, scheduledAt: { $lt: now } })
+    followUps.count({ ...scope, completed: false, scheduledAt: { $lt: now } })
   ]);
   const status = (s) => byStatus.find((x) => x._id === s)?.count ?? 0;
   const total = byStatus.reduce((sum, x) => sum + x.count, 0);
@@ -118896,7 +118941,7 @@ async function summary(req, res) {
 
 // src/routes/analytics.routes.ts
 var analyticsRoutes = (0, import_express3.Router)();
-analyticsRoutes.get("/summary", asyncHandler(summary));
+analyticsRoutes.get("/summary", requirePermission("analytics:view"), asyncHandler(summary));
 
 // src/routes/auth.routes.ts
 var import_express4 = __toESM(require_express2());
@@ -119023,34 +119068,41 @@ function statusChangeEvent(lead, from, to) {
 }
 
 // src/controllers/followUp.controller.ts
+var notFound2 = () => new AppError(404, "Follow-up not found.");
 async function listFollowUps(req, res) {
-  const { followUps } = repositoriesFor(currentTenant(req).organizationId);
+  const tenant = currentTenant(req);
+  const { followUps } = repositoriesFor(tenant.organizationId);
   const { status, leadId } = res.locals.query;
   const now = /* @__PURE__ */ new Date();
   const byStatus = status === "completed" ? { completed: true } : status === "upcoming" ? { completed: false, scheduledAt: { $gte: now } } : status === "overdue" ? { completed: false, scheduledAt: { $lt: now } } : {};
-  const data = await followUps.find({ ...leadId ? { leadId: oid(leadId) } : {}, ...byStatus }).sort({ scheduledAt: 1 });
+  const data = await followUps.find({ ...ownerScope(tenant), ...leadId ? { leadId: oid(leadId) } : {}, ...byStatus }).sort({ scheduledAt: 1 });
   res.json({ data });
 }
 async function createFollowUp(req, res) {
   const tenant = currentTenant(req);
   const repos = repositoriesFor(tenant.organizationId);
   const body = req.body;
-  const lead = await repos.leads.findById(body.leadId);
+  const lead = await repos.leads.findOne({ _id: body.leadId, ...ownerScope(tenant) });
   if (!lead) throw new AppError(404, "Lead not found.");
   const followUp = await repos.followUps.create({ ...body, leadId: lead._id, owner: oid(tenant.userId) });
   await logActivity(tenant, lead._id, "followup_scheduled", `Follow-up scheduled with ${lead.name}`);
   res.status(201).json({ followUp });
 }
 async function updateFollowUp(req, res) {
-  const { followUps } = repositoriesFor(currentTenant(req).organizationId);
-  const followUp = await followUps.updateById(String(req.params.id), req.body);
-  if (!followUp) throw new AppError(404, "Follow-up not found.");
+  const tenant = currentTenant(req);
+  const { followUps } = repositoriesFor(tenant.organizationId);
+  const followUp = await followUps.findOne({ _id: String(req.params.id), ...ownerScope(tenant) });
+  if (!followUp) throw notFound2();
+  followUp.set(req.body);
+  await followUp.save();
   res.json({ followUp });
 }
 async function deleteFollowUp(req, res) {
-  const { followUps } = repositoriesFor(currentTenant(req).organizationId);
-  const removed = await followUps.deleteById(String(req.params.id));
-  if (!removed) throw new AppError(404, "Follow-up not found.");
+  const tenant = currentTenant(req);
+  const { followUps } = repositoriesFor(tenant.organizationId);
+  const followUp = await followUps.findOne({ _id: String(req.params.id), ...ownerScope(tenant) });
+  if (!followUp) throw notFound2();
+  await followUp.deleteOne();
   res.status(204).end();
 }
 
@@ -119074,21 +119126,23 @@ var followUpQuerySchema = external_exports.object({
 
 // src/routes/followUp.routes.ts
 var followUpRoutes = (0, import_express5.Router)();
-followUpRoutes.get("/", validate2(followUpQuerySchema, "query"), asyncHandler(listFollowUps));
-followUpRoutes.post("/", validate2(followUpBodySchema), asyncHandler(createFollowUp));
-followUpRoutes.patch("/:id", validate2(followUpUpdateSchema), asyncHandler(updateFollowUp));
-followUpRoutes.delete("/:id", asyncHandler(deleteFollowUp));
+followUpRoutes.get("/", requirePermission("followup:view"), validate2(followUpQuerySchema, "query"), asyncHandler(listFollowUps));
+followUpRoutes.post("/", requirePermission("followup:create"), validate2(followUpBodySchema), asyncHandler(createFollowUp));
+followUpRoutes.patch("/:id", requirePermission("followup:edit"), validate2(followUpUpdateSchema), asyncHandler(updateFollowUp));
+followUpRoutes.delete("/:id", requirePermission("followup:delete"), asyncHandler(deleteFollowUp));
 
 // src/routes/lead.routes.ts
 var import_express6 = __toESM(require_express2());
 
 // src/controllers/lead.controller.ts
-var notFound2 = () => new AppError(404, "Lead not found.");
+var notFound3 = () => new AppError(404, "Lead not found.");
 async function listLeads(req, res) {
-  const { leads } = repositoriesFor(currentTenant(req).organizationId);
+  const tenant = currentTenant(req);
+  const { leads } = repositoriesFor(tenant.organizationId);
   const { q, status, source, sort, order, page, limit } = res.locals.query;
   const rx = q ? new RegExp(escapeRegex2(q), "i") : null;
   const filter = {
+    ...ownerScope(tenant),
     ...status ? { status } : {},
     ...source ? { source } : {},
     ...rx ? { $or: [{ name: rx }, { email: rx }, { company: rx }] } : {}
@@ -119100,9 +119154,10 @@ async function listLeads(req, res) {
   res.json({ data, meta: { total, page, limit, totalPages: Math.max(1, Math.ceil(total / limit)) } });
 }
 async function getLead(req, res) {
-  const { leads } = repositoriesFor(currentTenant(req).organizationId);
-  const lead = await leads.findById(String(req.params.id));
-  if (!lead) throw notFound2();
+  const tenant = currentTenant(req);
+  const { leads } = repositoriesFor(tenant.organizationId);
+  const lead = await leads.findOne({ _id: String(req.params.id), ...ownerScope(tenant) });
+  if (!lead) throw notFound3();
   res.json({ lead });
 }
 async function createLead(req, res) {
@@ -119115,8 +119170,8 @@ async function createLead(req, res) {
 async function updateLead(req, res) {
   const tenant = currentTenant(req);
   const { leads } = repositoriesFor(tenant.organizationId);
-  const lead = await leads.findById(String(req.params.id));
-  if (!lead) throw notFound2();
+  const lead = await leads.findOne({ _id: String(req.params.id), ...ownerScope(tenant) });
+  if (!lead) throw notFound3();
   const previous = lead.status;
   lead.set(req.body);
   await lead.save();
@@ -119126,7 +119181,7 @@ async function updateLead(req, res) {
 }
 async function removeLeads(tenant, ids) {
   const repos = repositoriesFor(tenant.organizationId);
-  const owned = await repos.leads.find({ _id: { $in: ids } }).select("_id");
+  const owned = await repos.leads.find({ _id: { $in: ids }, ...ownerScope(tenant) }).select("_id");
   const leadIds = owned.map((l) => l._id);
   if (leadIds.length === 0) return 0;
   await Promise.all([
@@ -119138,14 +119193,14 @@ async function removeLeads(tenant, ids) {
 }
 async function deleteLead(req, res) {
   const count = await removeLeads(currentTenant(req), [String(req.params.id)]);
-  if (count === 0) throw notFound2();
+  if (count === 0) throw notFound3();
   res.status(204).end();
 }
 async function bulkUpdateStatus(req, res) {
   const tenant = currentTenant(req);
   const { leads } = repositoriesFor(tenant.organizationId);
   const { ids, status } = req.body;
-  const found = await leads.find({ _id: { $in: ids } });
+  const found = await leads.find({ _id: { $in: ids }, ...ownerScope(tenant) });
   for (const lead of found) {
     const previous = lead.status;
     if (previous === status) continue;
@@ -119163,13 +119218,13 @@ async function bulkDelete(req, res) {
 
 // src/routes/lead.routes.ts
 var leadRoutes = (0, import_express6.Router)();
-leadRoutes.get("/", validate2(leadQuerySchema, "query"), asyncHandler(listLeads));
-leadRoutes.post("/", validate2(leadBodySchema), asyncHandler(createLead));
-leadRoutes.patch("/bulk/status", validate2(bulkStatusSchema), asyncHandler(bulkUpdateStatus));
-leadRoutes.delete("/bulk", validate2(bulkDeleteSchema), asyncHandler(bulkDelete));
-leadRoutes.get("/:id", asyncHandler(getLead));
-leadRoutes.put("/:id", validate2(leadBodySchema), asyncHandler(updateLead));
-leadRoutes.delete("/:id", asyncHandler(deleteLead));
+leadRoutes.get("/", requirePermission("lead:view"), validate2(leadQuerySchema, "query"), asyncHandler(listLeads));
+leadRoutes.post("/", requirePermission("lead:create"), validate2(leadBodySchema), asyncHandler(createLead));
+leadRoutes.patch("/bulk/status", requirePermission("lead:bulk"), validate2(bulkStatusSchema), asyncHandler(bulkUpdateStatus));
+leadRoutes.delete("/bulk", requirePermission("lead:bulk"), validate2(bulkDeleteSchema), asyncHandler(bulkDelete));
+leadRoutes.get("/:id", requirePermission("lead:view"), asyncHandler(getLead));
+leadRoutes.put("/:id", requirePermission("lead:edit"), validate2(leadBodySchema), asyncHandler(updateLead));
+leadRoutes.delete("/:id", requirePermission("lead:delete"), asyncHandler(deleteLead));
 
 // src/app.ts
 var app = (0, import_express7.default)();
