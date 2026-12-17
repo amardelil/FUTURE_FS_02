@@ -14,6 +14,7 @@ export default defineConfig({
       JWT_EXPIRES_IN: '1h',
       CLIENT_ORIGIN: 'http://localhost:5173',
       ADMIN_EMAILS: '',
+      MONGOMS_STARTUP_TIMEOUT: '60000',
     },
     coverage: {
       provider: 'v8',

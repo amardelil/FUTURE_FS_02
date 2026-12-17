@@ -5,7 +5,8 @@ import { afterAll, afterEach, beforeAll } from 'vitest'
 let mongo: MongoMemoryServer | undefined
 
 beforeAll(async () => {
-  mongo = await MongoMemoryServer.create()
+  const opts = { instance: { startupTimeout: 60_000 } } as unknown as Parameters<typeof MongoMemoryServer.create>[0]
+  mongo = await MongoMemoryServer.create(opts)
   await mongoose.connect(mongo.getUri())
   await mongoose.syncIndexes()
 })
