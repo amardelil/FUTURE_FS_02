@@ -9,6 +9,7 @@ One short file per major decision. Later parts add more.
 | 0003 | Committed esbuild bundle for Vercel | Accepted |
 | 0004 | Testing strategy | Accepted |
 | 0005 | Shared contract folder | Accepted |
+| 0006 | Tenant bootstrap and expand-style migration | Accepted |
 
 ## Template
 
