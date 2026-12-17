@@ -1,4 +1,4 @@
-﻿import cors from 'cors'
+import cors from 'cors'
 import express, { Router, type NextFunction, type Request, type Response } from 'express'
 import rateLimit from 'express-rate-limit'
 import helmet from 'helmet'
@@ -11,6 +11,8 @@ import { activityRoutes } from './routes/activity.routes.js'
 import { adminRoutes } from './routes/admin.routes.js'
 import { analyticsRoutes } from './routes/analytics.routes.js'
 import { authRoutes } from './routes/auth.routes.js'
+import { inviteRoutes } from './routes/invite.routes.js'
+import { teamRoutes } from './routes/team.routes.js'
 import { followUpRoutes } from './routes/followUp.routes.js'
 import { leadRoutes } from './routes/lead.routes.js'
 
@@ -31,6 +33,8 @@ api.use((_req: Request, _res: Response, next: NextFunction) => {
 })
 
 api.use('/auth', authRoutes)
+api.use('/invites', inviteRoutes)
+api.use('/team', requireAuth, teamRoutes)
 api.use('/leads', requireAuth, leadRoutes)
 api.use('/follow-ups', requireAuth, followUpRoutes)
 api.use('/activities', requireAuth, activityRoutes)
