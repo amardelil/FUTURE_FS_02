@@ -1,14 +1,18 @@
 import { Router } from 'express'
-import { bulkDelete, bulkUpdateStatus, createLead, deleteLead, getLead, listLeads, updateLead } from '../controllers/lead.controller.js'
+import {
+  bulkDelete, bulkUpdateStatus, createLead, deleteLead, getLead, listLeads, updateLead,
+} from '../controllers/lead.controller.js'
+import { requirePermission } from '../middleware/permission.js'
 import { validate } from '../middleware/validate.js'
 import { bulkDeleteSchema, bulkStatusSchema, leadBodySchema, leadQuerySchema } from '../schemas/lead.schema.js'
 import { asyncHandler } from '../utils/asyncHandler.js'
 
 export const leadRoutes = Router()
-leadRoutes.get('/', validate(leadQuerySchema, 'query'), asyncHandler(listLeads))
-leadRoutes.post('/', validate(leadBodySchema), asyncHandler(createLead))
-leadRoutes.patch('/bulk/status', validate(bulkStatusSchema), asyncHandler(bulkUpdateStatus))
-leadRoutes.delete('/bulk', validate(bulkDeleteSchema), asyncHandler(bulkDelete))
-leadRoutes.get('/:id', asyncHandler(getLead))
-leadRoutes.put('/:id', validate(leadBodySchema), asyncHandler(updateLead))
-leadRoutes.delete('/:id', asyncHandler(deleteLead))
+
+leadRoutes.get('/', requirePermission('lead:view'), validate(leadQuerySchema, 'query'), asyncHandler(listLeads))
+leadRoutes.post('/', requirePermission('lead:create'), validate(leadBodySchema), asyncHandler(createLead))
+leadRoutes.patch('/bulk/status', requirePermission('lead:bulk'), validate(bulkStatusSchema), asyncHandler(bulkUpdateStatus))
+leadRoutes.delete('/bulk', requirePermission('lead:bulk'), validate(bulkDeleteSchema), asyncHandler(bulkDelete))
+leadRoutes.get('/:id', requirePermission('lead:view'), asyncHandler(getLead))
+leadRoutes.put('/:id', requirePermission('lead:edit'), validate(leadBodySchema), asyncHandler(updateLead))
+leadRoutes.delete('/:id', requirePermission('lead:delete'), asyncHandler(deleteLead))
