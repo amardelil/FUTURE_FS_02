@@ -1,3 +1,4 @@
+import type { OrgRole } from '@/lib/permissions'
 import type { FollowUp } from './index'
 
 export interface User {
@@ -5,6 +6,7 @@ export interface User {
   name: string
   email: string
   role: 'user' | 'admin'
+  orgRole: OrgRole
 }
 
 export type FollowUpInput = Pick<FollowUp, 'leadId' | 'scheduledAt' | 'notes' | 'priority'>

@@ -1,4 +1,5 @@
 import { Building2, CalendarPlus, Mail, Pencil, Phone, Tag, Trash2, UserCircle } from 'lucide-react'
+import { usePermission } from '@/hooks/usePermission'
 import { Overlay } from '@/components/ui/Overlay'
 import { Avatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
@@ -31,6 +32,7 @@ const Section = ({ title, action, children }: { title: string; action?: ReactNod
 )
 
 export function LeadDetailsDrawer({ lead, followUps, activities, onClose, onEdit, onDelete }: Props) {
+  const { can } = usePermission()
   const { toggleFollowUp, deleteFollowUp, addFollowUp } = useCrm()
   const [scheduling, setScheduling] = useState(false)
   useEffect(() => setScheduling(false), [lead?.id])
@@ -43,7 +45,9 @@ export function LeadDetailsDrawer({ lead, followUps, activities, onClose, onEdit
       variant="drawer"
       footer={lead && (
         <>
-          <Button variant="ghost" className="mr-auto text-rose-700 hover:bg-rose-50" onClick={() => onDelete(lead)}><Trash2 className="size-4 mr-2" />Remove</Button>
+          {can('lead:delete') && (
+  <Button variant="ghost" className="mr-auto text-rose-700 hover:bg-rose-50" onClick={() => onDelete(lead)}><Trash2 className="size-4 mr-2" />Remove</Button>
+)}
           <Button variant="primary" onClick={() => onEdit(lead)}><Pencil className="size-4 mr-2" />Edit Customer</Button>
         </>
       )}

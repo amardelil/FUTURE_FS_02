@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
+import { usePermission } from '@/hooks/usePermission'
 import { CheckCircle2, MessageSquare, SearchX, Trash2, X, Plus } from 'lucide-react'
 import { useCrm } from '@/context/CrmContext'
 import { useUi } from '@/context/UiContext'
@@ -15,6 +16,7 @@ import type { LeadSource, LeadStatus } from '@/types'
 interface Props { title?: string; pageSize: number; bulk?: boolean; initialQuery?: string }
 
 export function LeadsExplorer({ title, pageSize, bulk = false, initialQuery = '' }: Props) {
+  const { can } = usePermission()
   const { leads, setStatus } = useCrm()
   const { t } = useLanguage()
   const ui = useUi()
@@ -48,7 +50,7 @@ export function LeadsExplorer({ title, pageSize, bulk = false, initialQuery = ''
         </div>
       </div>
 
-      {bulk && live.length > 0 && (
+      {bulk && can('lead:bulk') && live.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 border-b border-indigo-100 bg-indigo-50/80 px-4 py-3 text-sm backdrop-blur-sm" role="region" aria-label="Bulk actions">
           <span className="font-medium text-indigo-900 bg-indigo-200/50 px-2 py-0.5 rounded-full mr-2">{live.length} selected</span>
           <Button className="h-8 bg-white border-indigo-200 text-indigo-700 hover:bg-indigo-50" disabled={busy} onClick={() => bulkStatus('contacted')}><MessageSquare className="size-3.5 mr-1" />Mark Contacted</Button>
@@ -76,7 +78,7 @@ export function LeadsExplorer({ title, pageSize, bulk = false, initialQuery = ''
           <LeadsTable
             leads={table.rows}
             onSort={table.toggleSort}
-            selectable={bulk}
+            selectable={bulk && can('lead:bulk')}
             selectedIds={live}
             onToggleOne={toggleOne}
             onToggleAll={toggleAll}
