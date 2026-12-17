@@ -61,3 +61,16 @@ export const can = (role: OrgRole | undefined, permission: Permission): boolean 
 /** Which records a role may touch: everyone's in the organization, or only their own. */
 export type RecordScope = 'all' | 'own'
 export const recordScope = (role: OrgRole): RecordScope => (role === 'rep' ? 'own' : 'all')
+
+export const INVITE_ROLES = ['admin', 'manager', 'rep'] as const
+
+/** A role may invite or manage only roles strictly below it. Nobody can assign "owner". */
+export const ASSIGNABLE_ROLES: Record<OrgRole, readonly OrgRole[]> = {
+  owner: ['admin', 'manager', 'rep'],
+  admin: ['manager', 'rep'],
+  manager: [],
+  rep: [],
+}
+
+export const canAssign = (actor: OrgRole | undefined, target: OrgRole): boolean =>
+  actor !== undefined && ASSIGNABLE_ROLES[actor].includes(target)

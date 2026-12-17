@@ -11,6 +11,7 @@ One short file per major decision. Later parts add more.
 | 0005 | Shared contract folder | Accepted |
 | 0006 | Tenant bootstrap and expand-style migration | Accepted |
 | 0007 | Role-based access control | Accepted |
+| 0008 | Invite tokens and email delivery | Accepted |
 
 ## Template
 
