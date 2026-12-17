@@ -1,17 +1,17 @@
 # 0005 Shared contract folder
 
-Status: Accepted (wired in Part 3)
+Status: Accepted
 
 ## Context
-The UI must mirror server permissions and validation. Duplicated types drift apart.
+The UI must mirror server permissions. Duplicated definitions drift apart.
 
 ## Decision
-A root `shared/` folder holds Zod schemas, role and permission maps, and enums. The frontend imports it through a Vite alias, and the server imports it through an esbuild alias, which inlines it into the bundle. The server remains the authority. The UI copy only hides or shows controls.
+A root `shared/` folder holds the role and permission map (and later, shared schemas and enums). Server and client import it by relative path through one thin re-export file each (`server/src/permissions.ts`, `src/lib/permissions.ts`). The server bundle inlines it. The server stays the authority; the UI copy only hides or shows controls.
 
 ## Consequences
-One source of truth. Shared code must stay free of Node and browser APIs.
+One source of truth, and no alias configuration to break the Vite, esbuild, or Vercel builds. Shared code must stay free of Node and browser APIs.
 
 ## Alternatives considered
+- Path aliases in Vite, tsconfig, and esbuild: three places to keep in sync.
 - npm workspaces or a published package: more tooling than a solo project needs.
 - Duplicated types: drift is certain.
-- Code generation from OpenAPI: used for documentation in Part 13, not for types.

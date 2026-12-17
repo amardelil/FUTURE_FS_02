@@ -1,0 +1,63 @@
+export const ORG_ROLES = ['owner', 'admin', 'manager', 'rep'] as const
+export type OrgRole = (typeof ORG_ROLES)[number]
+
+export const PERMISSIONS = [
+  'lead:view',
+  'lead:create',
+  'lead:edit',
+  'lead:delete',
+  'lead:assign',
+  'lead:bulk',
+  'followup:view',
+  'followup:create',
+  'followup:edit',
+  'followup:delete',
+  'activity:view',
+  'analytics:view',
+  'team:view',
+  'team:invite',
+  'team:manage',
+  'data:import',
+  'data:export',
+  'audit:view',
+  'org:edit',
+  'billing:manage',
+  'ai:use',
+] as const
+export type Permission = (typeof PERMISSIONS)[number]
+
+const rep: Permission[] = [
+  'lead:view',
+  'lead:create',
+  'lead:edit',
+  'followup:view',
+  'followup:create',
+  'followup:edit',
+  'followup:delete',
+  'activity:view',
+  'analytics:view',
+  'ai:use',
+]
+
+const manager: Permission[] = [
+  ...rep,
+  'lead:delete',
+  'lead:assign',
+  'lead:bulk',
+  'team:view',
+  'data:import',
+  'data:export',
+]
+
+const admin: Permission[] = [...manager, 'team:invite', 'team:manage', 'audit:view', 'org:edit']
+
+const owner: Permission[] = [...admin, 'billing:manage']
+
+export const ROLE_PERMISSIONS: Record<OrgRole, readonly Permission[]> = { owner, admin, manager, rep }
+
+export const can = (role: OrgRole | undefined, permission: Permission): boolean =>
+  role !== undefined && ROLE_PERMISSIONS[role].includes(permission)
+
+/** Which records a role may touch: everyone's in the organization, or only their own. */
+export type RecordScope = 'all' | 'own'
+export const recordScope = (role: OrgRole): RecordScope => (role === 'rep' ? 'own' : 'all')
