@@ -1,24 +1,22 @@
 import type { Request, Response } from 'express'
-import { currentUserId } from '../middleware/auth.js'
-import { FollowUp } from '../models/FollowUp.js'
-import { Lead } from '../models/Lead.js'
-import { oid } from '../utils/objectId.js'
+import { currentTenant } from '../middleware/tenant.js'
+import { repositoriesFor } from '../repositories/index.js'
 
 interface Count<T> { _id: T; count: number }
 
 export async function summary(req: Request, res: Response) {
-  const owner = oid(currentUserId(req))
+  const { leads, followUps } = repositoriesFor(currentTenant(req).organizationId)
   const now = new Date()
   const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 5, 1))
 
   const [byStatus, bySource, byMonth, overdueFollowUps] = await Promise.all([
-    Lead.aggregate<Count<string>>([{ $match: { owner } }, { $group: { _id: '$status', count: { $sum: 1 } } }]),
-    Lead.aggregate<Count<string>>([{ $match: { owner } }, { $group: { _id: '$source', count: { $sum: 1 } } }]),
-    Lead.aggregate<Count<{ y: number; m: number }>>([
-      { $match: { owner, createdAt: { $gte: start } } },
+    leads.aggregate<Count<string>>([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
+    leads.aggregate<Count<string>>([{ $group: { _id: '$source', count: { $sum: 1 } } }]),
+    leads.aggregate<Count<{ y: number; m: number }>>([
+      { $match: { createdAt: { $gte: start } } },
       { $group: { _id: { y: { $year: '$createdAt' }, m: { $month: '$createdAt' } }, count: { $sum: 1 } } },
     ]),
-    FollowUp.countDocuments({ owner, completed: false, scheduledAt: { $lt: now } }),
+    followUps.count({ completed: false, scheduledAt: { $lt: now } }),
   ])
 
   const status = (s: string) => byStatus.find((x) => x._id === s)?.count ?? 0

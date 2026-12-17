@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express'
 import { z } from 'zod'
-import { currentUserId } from '../middleware/auth.js'
-import { Activity } from '../models/Activity.js'
+import { currentTenant } from '../middleware/tenant.js'
+import { repositoriesFor } from '../repositories/index.js'
 import { objectId } from '../schemas/lead.schema.js'
 import { oid } from '../utils/objectId.js'
 
@@ -11,8 +11,10 @@ export const activityQuerySchema = z.object({
 })
 
 export async function listActivities(req: Request, res: Response) {
+  const { activities } = repositoriesFor(currentTenant(req).organizationId)
   const { leadId, limit } = res.locals.query as z.infer<typeof activityQuerySchema>
-  const data = await Activity.find({ owner: oid(currentUserId(req)), ...(leadId ? { leadId: oid(leadId) } : {}) })
+  const data = await activities
+    .find(leadId ? { leadId: oid(leadId) } : {})
     .sort({ createdAt: -1 })
     .limit(limit)
   res.json({ data })
