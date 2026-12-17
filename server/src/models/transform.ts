@@ -4,6 +4,7 @@ export const jsonOptions = {
     ret.id = String(ret._id)
     delete ret._id
     delete ret.owner
+    delete ret.organizationId
     delete ret.passwordHash
     return ret
   },

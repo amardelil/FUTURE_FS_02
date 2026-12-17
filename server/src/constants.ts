@@ -7,3 +7,9 @@ export type LeadStatus = (typeof LEAD_STATUSES)[number]
 export type LeadSource = (typeof LEAD_SOURCES)[number]
 export type Priority = (typeof PRIORITIES)[number]
 export type ActivityType = (typeof ACTIVITY_TYPES)[number]
+
+export const ORG_ROLES = ['owner', 'admin', 'manager', 'rep'] as const
+export const PLANS = ['free', 'pro'] as const
+
+export type OrgRole = (typeof ORG_ROLES)[number]
+export type Plan = (typeof PLANS)[number]
