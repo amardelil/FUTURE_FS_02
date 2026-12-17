@@ -2,6 +2,7 @@ import type { Request, Response } from 'express'
 import { currentTenant, type Tenant } from '../middleware/tenant.js'
 import { repositoriesFor } from '../repositories/index.js'
 import type { BulkDeleteBody, BulkStatusBody, LeadBody, LeadQuery } from '../schemas/lead.schema.js'
+import { ownerScope } from '../services/access.js'
 import { logActivity, statusChangeEvent } from '../services/activity.js'
 import { AppError } from '../utils/AppError.js'
 import { escapeRegex, oid } from '../utils/objectId.js'
@@ -9,11 +10,13 @@ import { escapeRegex, oid } from '../utils/objectId.js'
 const notFound = () => new AppError(404, 'Lead not found.')
 
 export async function listLeads(req: Request, res: Response) {
-  const { leads } = repositoriesFor(currentTenant(req).organizationId)
+  const tenant = currentTenant(req)
+  const { leads } = repositoriesFor(tenant.organizationId)
   const { q, status, source, sort, order, page, limit } = res.locals.query as LeadQuery
   const rx = q ? new RegExp(escapeRegex(q), 'i') : null
 
   const filter = {
+    ...ownerScope(tenant),
     ...(status ? { status } : {}),
     ...(source ? { source } : {}),
     ...(rx ? { $or: [{ name: rx }, { email: rx }, { company: rx }] } : {}),
@@ -31,8 +34,9 @@ export async function listLeads(req: Request, res: Response) {
 }
 
 export async function getLead(req: Request, res: Response) {
-  const { leads } = repositoriesFor(currentTenant(req).organizationId)
-  const lead = await leads.findById(String(req.params.id))
+  const tenant = currentTenant(req)
+  const { leads } = repositoriesFor(tenant.organizationId)
+  const lead = await leads.findOne({ _id: String(req.params.id), ...ownerScope(tenant) })
   if (!lead) throw notFound()
   res.json({ lead })
 }
@@ -48,7 +52,7 @@ export async function createLead(req: Request, res: Response) {
 export async function updateLead(req: Request, res: Response) {
   const tenant = currentTenant(req)
   const { leads } = repositoriesFor(tenant.organizationId)
-  const lead = await leads.findById(String(req.params.id))
+  const lead = await leads.findOne({ _id: String(req.params.id), ...ownerScope(tenant) })
   if (!lead) throw notFound()
 
   const previous = lead.status
@@ -62,7 +66,7 @@ export async function updateLead(req: Request, res: Response) {
 
 async function removeLeads(tenant: Tenant, ids: string[]): Promise<number> {
   const repos = repositoriesFor(tenant.organizationId)
-  const owned = await repos.leads.find({ _id: { $in: ids } }).select('_id')
+  const owned = await repos.leads.find({ _id: { $in: ids }, ...ownerScope(tenant) }).select('_id')
   const leadIds = owned.map((l) => l._id)
   if (leadIds.length === 0) return 0
   await Promise.all([
@@ -83,7 +87,7 @@ export async function bulkUpdateStatus(req: Request, res: Response) {
   const tenant = currentTenant(req)
   const { leads } = repositoriesFor(tenant.organizationId)
   const { ids, status } = req.body as BulkStatusBody
-  const found = await leads.find({ _id: { $in: ids } })
+  const found = await leads.find({ _id: { $in: ids }, ...ownerScope(tenant) })
 
   for (const lead of found) {
     const previous = lead.status

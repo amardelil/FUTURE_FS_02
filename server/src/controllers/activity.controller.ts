@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { currentTenant } from '../middleware/tenant.js'
 import { repositoriesFor } from '../repositories/index.js'
 import { objectId } from '../schemas/lead.schema.js'
+import { ownerScope } from '../services/access.js'
 import { oid } from '../utils/objectId.js'
 
 export const activityQuerySchema = z.object({
@@ -11,10 +12,11 @@ export const activityQuerySchema = z.object({
 })
 
 export async function listActivities(req: Request, res: Response) {
-  const { activities } = repositoriesFor(currentTenant(req).organizationId)
+  const tenant = currentTenant(req)
+  const { activities } = repositoriesFor(tenant.organizationId)
   const { leadId, limit } = res.locals.query as z.infer<typeof activityQuerySchema>
   const data = await activities
-    .find(leadId ? { leadId: oid(leadId) } : {})
+    .find({ ...ownerScope(tenant), ...(leadId ? { leadId: oid(leadId) } : {}) })
     .sort({ createdAt: -1 })
     .limit(limit)
   res.json({ data })
