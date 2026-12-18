@@ -13,6 +13,8 @@ const leadSchema = new Schema(
     source: { type: String, enum: LEAD_SOURCES, default: 'Website' },
     status: { type: String, enum: LEAD_STATUSES, default: 'new' },
     notes: { type: String, default: '', maxlength: 500 },
+    convertedAt: { type: Date, default: null },
+    convertedCustomerId: { type: Schema.Types.ObjectId, ref: 'Customer', default: null },
   },
   { timestamps: true, toJSON: jsonOptions },
 )
