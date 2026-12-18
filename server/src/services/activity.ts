@@ -4,12 +4,19 @@ import type { Tenant } from '../middleware/tenant.js'
 import { repositoriesFor } from '../repositories/index.js'
 import { oid } from '../utils/objectId.js'
 
-export const logActivity = (tenant: Tenant, leadId: Types.ObjectId, type: ActivityType, description: string) =>
+export const logActivity = (
+  tenant: Tenant,
+  leadId: Types.ObjectId,
+  type: ActivityType,
+  description: string,
+  customerId?: Types.ObjectId | null,
+) =>
   repositoriesFor(tenant.organizationId).activities.create({
     owner: oid(tenant.userId),
     leadId,
     type,
     description,
+    ...(customerId ? { customerId } : {}),
   })
 
 export function statusChangeEvent(
