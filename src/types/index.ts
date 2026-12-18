@@ -1,4 +1,4 @@
-export type RouteId = 'summary' | 'customers' | 'reminders' | 'reports' | 'plan' | 'guide' | 'settings'| 'admin' | 'team'
+export type RouteId = 'leads' | 'summary' | 'customers' | 'reminders' | 'reports' | 'plan' | 'guide' | 'settings'| 'admin' | 'team'
 
 export type LeadStatus = 'new' | 'contacted' | 'converted'
 export type LeadSource = 'Website' | 'Referral' | 'LinkedIn' | 'Cold email' | 'Event' | 'Social media'
@@ -7,6 +7,8 @@ export type ActivityType = 'lead_created' | 'lead_contacted' | 'followup_schedul
 export type SortKey = 'name' | 'company' | 'source' | 'status' | 'createdAt'
 
 export interface Lead {
+  ownerId?: string
+  convertedCustomerId?: string | null
   id: string
   name: string
   email: string
