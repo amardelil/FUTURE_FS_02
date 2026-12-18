@@ -7,6 +7,7 @@ const activitySchema = new Schema(
     organizationId: { type: Schema.Types.ObjectId, ref: 'Organization', required: true },
     owner: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     leadId: { type: Schema.Types.ObjectId, ref: 'Lead', required: true },
+    customerId: { type: Schema.Types.ObjectId, ref: 'Customer' },
     type: { type: String, enum: ACTIVITY_TYPES, required: true },
     description: { type: String, required: true, maxlength: 300 },
   },
@@ -15,5 +16,6 @@ const activitySchema = new Schema(
 
 activitySchema.index({ organizationId: 1, createdAt: -1 })
 activitySchema.index({ organizationId: 1, leadId: 1, createdAt: -1 })
+activitySchema.index({ organizationId: 1, customerId: 1, createdAt: -1 })
 
 export const Activity = model('Activity', activitySchema)
