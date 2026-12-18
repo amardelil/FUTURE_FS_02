@@ -1,9 +1,6 @@
 import type { mongo } from 'mongoose'
 
-export interface MigrationResult {
-  usersAssigned: number
-  recordsStamped: number
-}
+export type MigrationResult = Record<string, number>
 
 export interface Migration {
   id: string
