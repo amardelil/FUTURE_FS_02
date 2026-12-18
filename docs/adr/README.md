@@ -12,6 +12,7 @@ One short file per major decision. Later parts add more.
 | 0006 | Tenant bootstrap and expand-style migration | Accepted |
 | 0007 | Role-based access control | Accepted |
 | 0008 | Invite tokens and email delivery | Accepted |
+| 0009 | Leads and customers are separate entities | Accepted |
 
 ## Template
 
