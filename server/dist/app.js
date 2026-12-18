@@ -178,7 +178,7 @@ var require_lib = __commonJS({
   "node_modules/cors/lib/index.js"(exports2, module2) {
     (function() {
       "use strict";
-      var assign = require_object_assign();
+      var assign2 = require_object_assign();
       var vary = require_vary();
       var defaults = {
         origin: "*",
@@ -351,7 +351,7 @@ var require_lib = __commonJS({
             if (err) {
               next(err);
             } else {
-              var corsOptions = assign({}, defaults, options);
+              var corsOptions = assign2({}, defaults, options);
               var originCallback = null;
               if (corsOptions.origin && typeof corsOptions.origin === "function") {
                 originCallback = corsOptions.origin;
@@ -1479,7 +1479,7 @@ var require_browser = __commonJS({
     exports2.log = log;
     exports2.formatArgs = formatArgs;
     exports2.save = save;
-    exports2.load = load;
+    exports2.load = load2;
     exports2.useColors = useColors;
     exports2.storage = "undefined" != typeof chrome && "undefined" != typeof chrome.storage ? chrome.storage.local : localstorage();
     exports2.colors = [
@@ -1537,7 +1537,7 @@ var require_browser = __commonJS({
       } catch (e) {
       }
     }
-    function load() {
+    function load2() {
       var r;
       try {
         r = exports2.storage.debug;
@@ -1548,7 +1548,7 @@ var require_browser = __commonJS({
       }
       return r;
     }
-    exports2.enable(load());
+    exports2.enable(load2());
     function localstorage() {
       try {
         return window.localStorage;
@@ -1568,7 +1568,7 @@ var require_node = __commonJS({
     exports2.log = log;
     exports2.formatArgs = formatArgs;
     exports2.save = save;
-    exports2.load = load;
+    exports2.load = load2;
     exports2.useColors = useColors;
     exports2.colors = [6, 2, 3, 4, 5, 1];
     exports2.inspectOpts = Object.keys(process.env).filter(function(key) {
@@ -1626,7 +1626,7 @@ var require_node = __commonJS({
         process.env.DEBUG = namespaces;
       }
     }
-    function load() {
+    function load2() {
       return process.env.DEBUG;
     }
     function createWritableStdioStream(fd2) {
@@ -1674,7 +1674,7 @@ var require_node = __commonJS({
         debug.inspectOpts[keys[i]] = exports2.inspectOpts[keys[i]];
       }
     }
-    exports2.enable(load());
+    exports2.enable(load2());
   }
 });
 
@@ -17080,7 +17080,7 @@ var require_utils = __commonJS({
         return acc;
       }, mergeTarget);
     };
-    var assign = function assignSingleSource(target, source) {
+    var assign2 = function assignSingleSource(target, source) {
       return Object.keys(source).reduce(function(acc, key) {
         setProperty(acc, key, source[key]);
         return acc;
@@ -17262,7 +17262,7 @@ var require_utils = __commonJS({
     };
     module2.exports = {
       arrayToObject,
-      assign,
+      assign: assign2,
       combine,
       compact,
       decode: decode3,
@@ -21614,7 +21614,7 @@ var require_application = __commonJS({
   "node_modules/express/lib/application.js"(exports2, module2) {
     "use strict";
     var finalhandler = require_finalhandler();
-    var Router10 = require_router();
+    var Router11 = require_router();
     var methods = require_methods();
     var middleware = require_init();
     var query = require_query();
@@ -21679,7 +21679,7 @@ var require_application = __commonJS({
     };
     app2.lazyrouter = function lazyrouter() {
       if (!this._router) {
-        this._router = new Router10({
+        this._router = new Router11({
           caseSensitive: this.enabled("case sensitive routing"),
           strict: this.enabled("strict routing")
         });
@@ -23434,7 +23434,7 @@ var require_serve_static = __commonJS({
       return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>' + title + "</title>\n</head>\n<body>\n<pre>" + body + "</pre>\n</body>\n</html>\n";
     }
     function createNotFoundDirectoryListener() {
-      return function notFound4() {
+      return function notFound5() {
         this.error(404);
       };
     }
@@ -23470,7 +23470,7 @@ var require_express = __commonJS({
     var mixin = require_merge_descriptors();
     var proto = require_application();
     var Route = require_route();
-    var Router10 = require_router();
+    var Router11 = require_router();
     var req = require_request();
     var res = require_response();
     exports2 = module2.exports = createApplication;
@@ -23493,7 +23493,7 @@ var require_express = __commonJS({
     exports2.request = req;
     exports2.response = res;
     exports2.Route = Route;
-    exports2.Router = Router10;
+    exports2.Router = Router11;
     exports2.json = bodyParser.json;
     exports2.query = require_query();
     exports2.raw = bodyParser.raw;
@@ -52895,14 +52895,14 @@ var require_command_builder = __commonJS({
         const namespaces = /* @__PURE__ */ new Map();
         this.previousModelIndex = this.currentModelIndex;
         while (this.currentModelIndex < this.models.length) {
-          const model7 = this.models[this.currentModelIndex];
-          const ns = model7.namespace;
+          const model8 = this.models[this.currentModelIndex];
+          const ns = model8.namespace;
           const nsIndex = namespaces.get(ns);
-          if (model7.name === "deleteMany" || model7.name === "updateMany") {
+          if (model8.name === "deleteMany" || model8.name === "updateMany") {
             this.isBatchRetryable = false;
           }
           if (nsIndex != null) {
-            const operation = buildOperation(model7, nsIndex, this.pkFactory, this.options);
+            const operation = buildOperation(model8, nsIndex, this.pkFactory, this.options);
             let operationBuffer;
             try {
               operationBuffer = bson_1.BSON.serialize(operation);
@@ -52919,7 +52919,7 @@ var require_command_builder = __commonJS({
           } else {
             namespaces.set(ns, currentNamespaceIndex);
             const nsInfo = { ns };
-            const operation = buildOperation(model7, currentNamespaceIndex, this.pkFactory, this.options);
+            const operation = buildOperation(model8, currentNamespaceIndex, this.pkFactory, this.options);
             let nsInfoBuffer;
             let operationBuffer;
             try {
@@ -52968,43 +52968,43 @@ var require_command_builder = __commonJS({
         throw new error_1.MongoInvalidArgumentError(`Client bulk write operation ${name} of length ${buffer.length} exceeds the max bson object size of ${maxBsonObjectSize}`);
       }
     }
-    var buildInsertOneOperation = (model7, index, pkFactory) => {
+    var buildInsertOneOperation = (model8, index, pkFactory) => {
       const document2 = {
         insert: index,
-        document: model7.document
+        document: model8.document
       };
-      document2.document._id = model7.document._id ?? pkFactory.createPk();
+      document2.document._id = model8.document._id ?? pkFactory.createPk();
       return document2;
     };
     exports2.buildInsertOneOperation = buildInsertOneOperation;
-    var buildDeleteOneOperation = (model7, index) => {
-      return createDeleteOperation(model7, index, false);
+    var buildDeleteOneOperation = (model8, index) => {
+      return createDeleteOperation(model8, index, false);
     };
     exports2.buildDeleteOneOperation = buildDeleteOneOperation;
-    var buildDeleteManyOperation = (model7, index) => {
-      return createDeleteOperation(model7, index, true);
+    var buildDeleteManyOperation = (model8, index) => {
+      return createDeleteOperation(model8, index, true);
     };
     exports2.buildDeleteManyOperation = buildDeleteManyOperation;
-    function createDeleteOperation(model7, index, multi) {
+    function createDeleteOperation(model8, index, multi) {
       const document2 = {
         delete: index,
         multi,
-        filter: model7.filter
+        filter: model8.filter
       };
-      if (model7.hint) {
-        document2.hint = model7.hint;
+      if (model8.hint) {
+        document2.hint = model8.hint;
       }
-      if (model7.collation) {
-        document2.collation = model7.collation;
+      if (model8.collation) {
+        document2.collation = model8.collation;
       }
       return document2;
     }
-    var buildUpdateOneOperation = (model7, index, options) => {
-      return createUpdateOperation(model7, index, false, options);
+    var buildUpdateOneOperation = (model8, index, options) => {
+      return createUpdateOperation(model8, index, false, options);
     };
     exports2.buildUpdateOneOperation = buildUpdateOneOperation;
-    var buildUpdateManyOperation = (model7, index, options) => {
-      return createUpdateOperation(model7, index, true, options);
+    var buildUpdateManyOperation = (model8, index, options) => {
+      return createUpdateOperation(model8, index, true, options);
     };
     exports2.buildUpdateManyOperation = buildUpdateManyOperation;
     function validateUpdate(update, options) {
@@ -53012,70 +53012,70 @@ var require_command_builder = __commonJS({
         throw new error_1.MongoAPIError("Client bulk write update models must only contain atomic modifiers (start with $) and must not be empty.");
       }
     }
-    function createUpdateOperation(model7, index, multi, options) {
-      validateUpdate(model7.update, options);
+    function createUpdateOperation(model8, index, multi, options) {
+      validateUpdate(model8.update, options);
       const document2 = {
         update: index,
         multi,
-        filter: model7.filter,
-        updateMods: model7.update
+        filter: model8.filter,
+        updateMods: model8.update
       };
-      if (model7.hint) {
-        document2.hint = model7.hint;
+      if (model8.hint) {
+        document2.hint = model8.hint;
       }
-      if (model7.upsert) {
-        document2.upsert = model7.upsert;
+      if (model8.upsert) {
+        document2.upsert = model8.upsert;
       }
-      if (model7.arrayFilters) {
-        document2.arrayFilters = model7.arrayFilters;
+      if (model8.arrayFilters) {
+        document2.arrayFilters = model8.arrayFilters;
       }
-      if (model7.collation) {
-        document2.collation = model7.collation;
+      if (model8.collation) {
+        document2.collation = model8.collation;
       }
-      if (!multi && "sort" in model7 && model7.sort != null) {
-        document2.sort = (0, sort_1.formatSort)(model7.sort);
+      if (!multi && "sort" in model8 && model8.sort != null) {
+        document2.sort = (0, sort_1.formatSort)(model8.sort);
       }
       return document2;
     }
-    var buildReplaceOneOperation = (model7, index) => {
-      if ((0, utils_1.hasAtomicOperators)(model7.replacement)) {
+    var buildReplaceOneOperation = (model8, index) => {
+      if ((0, utils_1.hasAtomicOperators)(model8.replacement)) {
         throw new error_1.MongoAPIError("Client bulk write replace models must not contain atomic modifiers (start with $) and must not be empty.");
       }
       const document2 = {
         update: index,
         multi: false,
-        filter: model7.filter,
-        updateMods: model7.replacement
+        filter: model8.filter,
+        updateMods: model8.replacement
       };
-      if (model7.hint) {
-        document2.hint = model7.hint;
+      if (model8.hint) {
+        document2.hint = model8.hint;
       }
-      if (model7.upsert) {
-        document2.upsert = model7.upsert;
+      if (model8.upsert) {
+        document2.upsert = model8.upsert;
       }
-      if (model7.collation) {
-        document2.collation = model7.collation;
+      if (model8.collation) {
+        document2.collation = model8.collation;
       }
-      if (model7.sort != null) {
-        document2.sort = (0, sort_1.formatSort)(model7.sort);
+      if (model8.sort != null) {
+        document2.sort = (0, sort_1.formatSort)(model8.sort);
       }
       return document2;
     };
     exports2.buildReplaceOneOperation = buildReplaceOneOperation;
-    function buildOperation(model7, index, pkFactory, options) {
-      switch (model7.name) {
+    function buildOperation(model8, index, pkFactory, options) {
+      switch (model8.name) {
         case "insertOne":
-          return (0, exports2.buildInsertOneOperation)(model7, index, pkFactory);
+          return (0, exports2.buildInsertOneOperation)(model8, index, pkFactory);
         case "deleteOne":
-          return (0, exports2.buildDeleteOneOperation)(model7, index);
+          return (0, exports2.buildDeleteOneOperation)(model8, index);
         case "deleteMany":
-          return (0, exports2.buildDeleteManyOperation)(model7, index);
+          return (0, exports2.buildDeleteManyOperation)(model8, index);
         case "updateOne":
-          return (0, exports2.buildUpdateOneOperation)(model7, index, options);
+          return (0, exports2.buildUpdateOneOperation)(model8, index, options);
         case "updateMany":
-          return (0, exports2.buildUpdateManyOperation)(model7, index, options);
+          return (0, exports2.buildUpdateManyOperation)(model8, index, options);
         case "replaceOne":
-          return (0, exports2.buildReplaceOneOperation)(model7, index);
+          return (0, exports2.buildReplaceOneOperation)(model8, index);
       }
     }
   }
@@ -57781,9 +57781,9 @@ var require_cast = __commonJS({
       /*!
        * ignore
        */
-      setModel(model7) {
+      setModel(model8) {
         this.message = formatMessage(
-          model7,
+          model8,
           this.kind,
           this.value,
           this.path,
@@ -57823,22 +57823,22 @@ var require_cast = __commonJS({
         return messageFormat;
       }
     }
-    function formatMessage(model7, kind, value, path, messageFormat, valueType, reason) {
+    function formatMessage(model8, kind, value, path, messageFormat, valueType, reason) {
       if (typeof messageFormat === "string") {
         const stringValue = getStringValue(value);
         let ret = messageFormat.replace("{KIND}", kind).replace("{VALUE}", stringValue).replace("{PATH}", path);
-        if (model7 != null) {
-          ret = ret.replace("{MODEL}", model7.modelName);
+        if (model8 != null) {
+          ret = ret.replace("{MODEL}", model8.modelName);
         }
         return ret;
       } else if (typeof messageFormat === "function") {
-        return messageFormat(value, path, model7, kind);
+        return messageFormat(value, path, model8, kind);
       } else {
         const stringValue = getStringValue(value);
         const valueTypeMsg = valueType ? " (type " + valueType + ")" : "";
         let ret = "Cast to " + kind + " failed for value " + stringValue + valueTypeMsg + ' at path "' + path + '"';
-        if (model7 != null) {
-          ret += ' for model "' + model7.modelName + '"';
+        if (model8 != null) {
+          ret += ' for model "' + model8.modelName + '"';
         }
         if (reason != null && typeof reason.constructor === "function" && reason.constructor.name !== "AssertionError" && reason.constructor.name !== "Error" && reason.constructor.name !== "BSONError") {
           ret += ' because of "' + reason.constructor.name + '"';
@@ -57857,13 +57857,13 @@ var require_notFound = __commonJS({
     var MongooseError = require_mongooseError();
     var util = require("util");
     var DocumentNotFoundError = class extends MongooseError {
-      constructor(filter, model7, numAffected, result) {
+      constructor(filter, model8, numAffected, result) {
         let msg;
         const messages = MongooseError.messages;
         if (messages.DocumentNotFoundError != null) {
-          msg = typeof messages.DocumentNotFoundError === "function" ? messages.DocumentNotFoundError(filter, model7) : messages.DocumentNotFoundError;
+          msg = typeof messages.DocumentNotFoundError === "function" ? messages.DocumentNotFoundError(filter, model8) : messages.DocumentNotFoundError;
         } else {
-          msg = 'No document found for query "' + util.inspect(filter) + '" on model "' + model7 + '"';
+          msg = 'No document found for query "' + util.inspect(filter) + '" on model "' + model8 + '"';
         }
         super(msg);
         this.result = result;
@@ -60439,9 +60439,9 @@ var require_queryHelpers = __commonJS({
       setInheritedReadOptions(query, pop);
       return pop;
     };
-    exports2.createModel = function createModel(model7, doc, fields, userProvidedFields, options) {
-      model7.hooks.execPreSync("createModel", doc);
-      const discriminatorMapping = model7.schema ? model7.schema.discriminatorMapping : null;
+    exports2.createModel = function createModel(model8, doc, fields, userProvidedFields, options) {
+      model8.hooks.execPreSync("createModel", doc);
+      const discriminatorMapping = model8.schema ? model8.schema.discriminatorMapping : null;
       const key = discriminatorMapping?.isRoot ? discriminatorMapping.key : null;
       const _opts = {
         skipId: true,
@@ -60455,17 +60455,17 @@ var require_queryHelpers = __commonJS({
         _opts.strict = options.strict;
       }
       const value = doc[key];
-      if (key && value && model7.discriminators) {
-        const discriminator = getDiscriminatorByKey(model7.discriminators, value) || getDiscriminatorByValue(model7.discriminators, value);
+      if (key && value && model8.discriminators) {
+        const discriminator = getDiscriminatorByKey(model8.discriminators, value) || getDiscriminatorByValue(model8.discriminators, value);
         if (discriminator) {
           const _fields = clone2(userProvidedFields);
           exports2.applyPaths(_fields, discriminator.schema);
           return new discriminator(void 0, _fields, _opts);
         }
       }
-      return new model7(void 0, fields, _opts);
+      return new model8(void 0, fields, _opts);
     };
-    exports2.createModelAndInit = function createModelAndInit(model7, doc, fields, userProvidedFields, options, populatedIds, callback) {
+    exports2.createModelAndInit = function createModelAndInit(model8, doc, fields, userProvidedFields, options, populatedIds, callback) {
       const initOpts = {};
       if (populatedIds) {
         initOpts.populated = populatedIds;
@@ -60473,7 +60473,7 @@ var require_queryHelpers = __commonJS({
       if (options?.middleware != null) {
         initOpts.middleware = options.middleware;
       }
-      const casted = exports2.createModel(model7, doc, fields, userProvidedFields, options);
+      const casted = exports2.createModel(model8, doc, fields, userProvidedFields, options);
       try {
         casted.$init(doc, initOpts, callback);
       } catch (error62) {
@@ -62074,8 +62074,8 @@ var require_methods2 = __commonJS({
         if (arg == null) {
           return false;
         }
-        const model7 = arg.constructor;
-        if (!(arg instanceof Document) || model7.modelName !== ref && model7.baseModelName !== ref) {
+        const model8 = arg.constructor;
+        if (!(arg instanceof Document) || model8.modelName !== ref && model8.baseModelName !== ref) {
           return false;
         }
       }
@@ -62666,7 +62666,7 @@ var require_document2 = __commonJS({
     var ObjectParameterError = require_objectParameter();
     var ParallelValidateError = require_parallelValidate();
     var PathTrie = require_pathTrie();
-    var Schema7 = require_schema2();
+    var Schema8 = require_schema2();
     var StrictModeError = require_strict();
     var ValidationError2 = require_validation();
     var ValidatorError = require_validator();
@@ -62731,7 +62731,7 @@ var require_document2 = __commonJS({
       let skipId = options.skipId;
       this.$__ = new InternalCache();
       if (this.$__schema == null) {
-        const _schema = utils.isObject(fields) && !fields.instanceOfSchema ? new Schema7(fields) : fields;
+        const _schema = utils.isObject(fields) && !fields.instanceOfSchema ? new Schema8(fields) : fields;
         this.$__setSchema(_schema);
         options = Object.assign({}, options);
         fields = options;
@@ -64982,8 +64982,8 @@ var require_document2 = __commonJS({
       const subDocs = [];
       function getSubdocs(doc) {
         const newSubdocs = [];
-        for (const { model: model7 } of doc.$__schema.childSchemas) {
-          const val = doc.$__getValue(model7.path);
+        for (const { model: model8 } of doc.$__schema.childSchemas) {
+          const val = doc.$__getValue(model8.path);
           if (val == null) {
             continue;
           }
@@ -66254,7 +66254,7 @@ var require_utils5 = __commonJS({
       object2.expireAfterSeconds = typeof object2.expires !== "string" ? object2.expires : Math.round(ms(object2.expires) / 1e3);
       delete object2.expires;
     };
-    exports2.populate = function populate(path, select, model7, match, options, subPopulate, justOne, count) {
+    exports2.populate = function populate(path, select, model8, match, options, subPopulate, justOne, count) {
       let obj = null;
       if (arguments.length === 1) {
         if (path instanceof PopulateOptions) {
@@ -66271,18 +66271,18 @@ var require_utils5 = __commonJS({
         } else {
           obj = { path };
         }
-      } else if (typeof model7 === "object") {
+      } else if (typeof model8 === "object") {
         obj = {
           path,
           select,
-          match: model7,
+          match: model8,
           options: match
         };
       } else {
         obj = {
           path,
           select,
-          model: model7,
+          model: model8,
           match,
           options,
           populate: subPopulate,
@@ -71586,7 +71586,7 @@ var require_discriminator = __commonJS({
         }
       }
     }
-    module2.exports = function discriminator(model7, name, schema2, tiedValue, applyPlugins, mergeHooks, overwriteExisting) {
+    module2.exports = function discriminator(model8, name, schema2, tiedValue, applyPlugins, mergeHooks, overwriteExisting) {
       if (!schema2?.instanceOfSchema) {
         throw new Error("You must pass a valid discriminator Schema");
       }
@@ -71594,23 +71594,23 @@ var require_discriminator = __commonJS({
         throw new Error('Discriminator name "__proto__" is not allowed');
       }
       mergeHooks = mergeHooks == null ? true : mergeHooks;
-      if (model7.schema.discriminatorMapping && !model7.schema.discriminatorMapping.isRoot) {
+      if (model8.schema.discriminatorMapping && !model8.schema.discriminatorMapping.isRoot) {
         throw new Error('Discriminator "' + name + '" can only be a discriminator of the root model');
       }
       if (applyPlugins) {
         const applyPluginsToDiscriminators = get(
-          model7.base,
+          model8.base,
           "options.applyPluginsToDiscriminators",
           false
         ) || !mergeHooks;
-        model7.base._applyPlugins(schema2, {
+        model8.base._applyPlugins(schema2, {
           skipTopLevel: !applyPluginsToDiscriminators
         });
       } else if (!mergeHooks) {
         applyBuiltinPlugins(schema2);
       }
-      const key = model7.schema.options.discriminatorKey;
-      const existingPath = model7.schema.path(key);
+      const key = model8.schema.options.discriminatorKey;
+      const existingPath = model8.schema.path(key);
       if (existingPath != null) {
         if (!utils.hasUserDefinedProperty(existingPath.options, "select")) {
           existingPath.options.select = true;
@@ -71623,12 +71623,12 @@ var require_discriminator = __commonJS({
           select: true,
           $skipDiscriminatorCheck: true
         };
-        baseSchemaAddition[key][model7.schema.options.typeKey] = String;
-        model7.schema.add(baseSchemaAddition);
+        baseSchemaAddition[key][model8.schema.options.typeKey] = String;
+        model8.schema.add(baseSchemaAddition);
         defineKey({
           prop: key,
-          prototype: model7.prototype,
-          options: model7.schema.options
+          prototype: model8.prototype,
+          options: model8.schema.options
         });
       }
       if (schema2.path(key) && schema2.path(key).options.$skipDiscriminatorCheck !== true) {
@@ -71638,7 +71638,7 @@ var require_discriminator = __commonJS({
       if (typeof tiedValue === "string" && tiedValue.length || tiedValue != null) {
         value = tiedValue;
       }
-      validateDiscriminatorSchemasForEncryption(model7.schema, schema2);
+      validateDiscriminatorSchemasForEncryption(model8.schema, schema2);
       function merge2(schema3, baseSchema) {
         schema3._baseSchema = baseSchema;
         if (baseSchema.paths._id && baseSchema.paths._id.options && !baseSchema.paths._id.options.auto) {
@@ -71718,7 +71718,7 @@ var require_discriminator = __commonJS({
         }
         schema3.options.id = id;
         if (mergeHooks) {
-          schema3.s.hooks = model7.schema.s.hooks.merge(schema3.s.hooks);
+          schema3.s.hooks = model8.schema.s.hooks.merge(schema3.s.hooks);
         }
         if (applyPlugins) {
           schema3.plugins = Array.prototype.slice.call(baseSchema.plugins);
@@ -71726,18 +71726,18 @@ var require_discriminator = __commonJS({
         schema3.callQueue = baseSchema.callQueue.concat(schema3.callQueue);
         delete schema3._requiredpaths;
       }
-      merge2(schema2, model7.schema);
-      if (!model7.discriminators) {
-        model7.discriminators = {};
+      merge2(schema2, model8.schema);
+      if (!model8.discriminators) {
+        model8.discriminators = {};
       }
-      if (!model7.schema.discriminatorMapping) {
-        model7.schema.discriminatorMapping = { key, value: null, isRoot: true };
+      if (!model8.schema.discriminatorMapping) {
+        model8.schema.discriminatorMapping = { key, value: null, isRoot: true };
       }
-      if (!model7.schema.discriminators) {
-        model7.schema.discriminators = {};
+      if (!model8.schema.discriminators) {
+        model8.schema.discriminators = {};
       }
-      model7.schema.discriminators[name] = schema2;
-      if (getOwnProperty(model7.discriminators, name) && !schema2.options.overwriteModels && !overwriteExisting) {
+      model8.schema.discriminators[name] = schema2;
+      if (getOwnProperty(model8.discriminators, name) && !schema2.options.overwriteModels && !overwriteExisting) {
         throw new Error('Discriminator with name "' + name + '" already exists');
       }
       return schema2;
@@ -72844,7 +72844,7 @@ var require_map2 = __commonJS({
     var SchemaMapOptions = require_schemaMapOptions();
     var SchemaType = require_schemaType();
     var MongooseError = require_mongooseError();
-    var Schema7 = require_schema2();
+    var Schema8 = require_schema2();
     var utils = require_utils5();
     var SchemaMap = class extends SchemaType {
       /**
@@ -72953,7 +72953,7 @@ var require_map2 = __commonJS({
       if (utils.hasUserDefinedProperty(obj, "of")) {
         const isInlineSchema = utils.isPOJO(obj.of) && utils.hasOwnKeys(obj.of) && !utils.hasUserDefinedProperty(obj.of, schema2.options.typeKey);
         if (isInlineSchema) {
-          _mapType = { [schema2.options.typeKey]: new Schema7(obj.of) };
+          _mapType = { [schema2.options.typeKey]: new Schema8(obj.of) };
         } else if (utils.isPOJO(obj.of)) {
           _mapType = Object.assign({}, obj.of);
         } else {
@@ -73829,9 +73829,9 @@ var require_schema2 = __commonJS({
     var isPOJO = utils.isPOJO;
     var id = 0;
     var numberRE = /^\d+$/;
-    function Schema7(obj, options) {
-      if (!(this instanceof Schema7)) {
-        return new Schema7(obj, options);
+    function Schema8(obj, options) {
+      if (!(this instanceof Schema8)) {
+        return new Schema8(obj, options);
       }
       this.obj = obj;
       this.paths = {};
@@ -73941,37 +73941,37 @@ var require_schema2 = __commonJS({
         })(prop));
       }
     }
-    Schema7.prototype = Object.create(EventEmitter.prototype);
-    Schema7.prototype.constructor = Schema7;
-    Schema7.prototype.instanceOfSchema = true;
-    Object.defineProperty(Schema7.prototype, "$schemaType", {
+    Schema8.prototype = Object.create(EventEmitter.prototype);
+    Schema8.prototype.constructor = Schema8;
+    Schema8.prototype.instanceOfSchema = true;
+    Object.defineProperty(Schema8.prototype, "$schemaType", {
       configurable: false,
       enumerable: false,
       writable: true
     });
-    Object.defineProperty(Schema7.prototype, "childSchemas", {
+    Object.defineProperty(Schema8.prototype, "childSchemas", {
       configurable: false,
       enumerable: true,
       writable: true
     });
-    Object.defineProperty(Schema7.prototype, "virtuals", {
+    Object.defineProperty(Schema8.prototype, "virtuals", {
       configurable: false,
       enumerable: true,
       writable: true
     });
-    Schema7.prototype.obj;
-    Schema7.prototype.paths;
-    Schema7.prototype.tree;
-    Schema7.create = function create(definition, options) {
-      return new Schema7(definition, options);
+    Schema8.prototype.obj;
+    Schema8.prototype.paths;
+    Schema8.prototype.tree;
+    Schema8.create = function create(definition, options) {
+      return new Schema8(definition, options);
     };
-    Schema7.prototype.clone = function() {
+    Schema8.prototype.clone = function() {
       const s = this._clone();
       s.on("init", (v) => this.emit("init", v));
       return s;
     };
-    Schema7.prototype._clone = function _clone(Constructor) {
-      Constructor = Constructor || (this.base == null ? Schema7 : this.base.Schema);
+    Schema8.prototype._clone = function _clone(Constructor) {
+      Constructor = Constructor || (this.base == null ? Schema8 : this.base.Schema);
       const s = new Constructor({}, this._userProvidedOptions);
       s.base = this.base;
       s.obj = this.obj;
@@ -74042,8 +74042,8 @@ var require_schema2 = __commonJS({
       s.encryptedFields = clone2(this.encryptedFields);
       return s;
     };
-    Schema7.prototype.pick = function(paths, options) {
-      const newSchema = new Schema7({}, options || this.options);
+    Schema8.prototype.pick = function(paths, options) {
+      const newSchema = new Schema8({}, options || this.options);
       if (!Array.isArray(paths)) {
         throw new MongooseError('Schema#pick() only accepts an array argument, got "' + typeof paths + '"');
       }
@@ -74072,8 +74072,8 @@ var require_schema2 = __commonJS({
       }
       return newSchema;
     };
-    Schema7.prototype.omit = function(paths, options) {
-      const newSchema = new Schema7(this, options || this.options);
+    Schema8.prototype.omit = function(paths, options) {
+      const newSchema = new Schema8(this, options || this.options);
       if (!Array.isArray(paths)) {
         throw new MongooseError(
           'Schema#omit() only accepts an array argument, got "' + typeof paths + '"'
@@ -74082,7 +74082,7 @@ var require_schema2 = __commonJS({
       newSchema.remove(paths);
       return newSchema;
     };
-    Schema7.prototype.defaultOptions = function(options) {
+    Schema8.prototype.defaultOptions = function(options) {
       this._userProvidedOptions = options == null ? {} : clone2(options);
       const baseOptions = this.base?.options || {};
       const defaultStrict = baseOptions.strict ?? true;
@@ -74131,12 +74131,12 @@ var require_schema2 = __commonJS({
       }
       return options;
     };
-    Schema7.prototype.discriminator = function(name, schema2, options) {
+    Schema8.prototype.discriminator = function(name, schema2, options) {
       this._applyDiscriminators = this._applyDiscriminators || /* @__PURE__ */ new Map();
       this._applyDiscriminators.set(name, { schema: schema2, options });
       return this;
     };
-    Schema7.prototype._getDocumentMiddleware = function _getDocumentMiddleware(isSubdocument) {
+    Schema8.prototype._getDocumentMiddleware = function _getDocumentMiddleware(isSubdocument) {
       const hasShardKey = !!(this.options.shardKey || this.options.shardkey);
       return this.s.hooks.filter((hook) => {
         if (isSubdocument && hook.fn[symbols.skipOnSubdocuments]) {
@@ -74162,7 +74162,7 @@ var require_schema2 = __commonJS({
         return true;
       });
     };
-    Schema7.prototype._defaultToObjectOptions = function(json2) {
+    Schema8.prototype._defaultToObjectOptions = function(json2) {
       const path = json2 ? "toJSON" : "toObject";
       if (this._defaultToObjectOptionsMap && path in this._defaultToObjectOptionsMap) {
         return this._defaultToObjectOptionsMap[path];
@@ -74174,7 +74174,7 @@ var require_schema2 = __commonJS({
       this._defaultToObjectOptionsMap[path] = utils.hasOwnKeys(defaultOptions) ? defaultOptions : null;
       return defaultOptions;
     };
-    Schema7.prototype.encryptionType = function encryptionType(encryptionType) {
+    Schema8.prototype.encryptionType = function encryptionType(encryptionType) {
       if (arguments.length === 0) {
         return this.options.encryptionType;
       }
@@ -74183,8 +74183,8 @@ var require_schema2 = __commonJS({
       }
       this.options.encryptionType = encryptionType;
     };
-    Schema7.prototype.add = function add(obj, prefix) {
-      if (obj instanceof Schema7 || obj?.instanceOfSchema) {
+    Schema8.prototype.add = function add(obj, prefix) {
+      if (obj instanceof Schema8 || obj?.instanceOfSchema) {
         merge2(this, obj);
         return this;
       }
@@ -74211,7 +74211,7 @@ var require_schema2 = __commonJS({
         }
         let isMongooseTypeString = false;
         if (typeof val === "string") {
-          const MongooseTypes2 = this.base?.Schema.Types ?? Schema7.Types;
+          const MongooseTypes2 = this.base?.Schema.Types ?? Schema8.Types;
           const upperVal = val.charAt(0).toUpperCase() + val.substring(1);
           isMongooseTypeString = MongooseTypes2[upperVal] != null;
         }
@@ -74263,7 +74263,7 @@ var require_schema2 = __commonJS({
             if (this._userProvidedOptions.toJSON != null) {
               childSchemaOptions.toJSON = utils.omit(this._userProvidedOptions.toJSON, ["transform"]);
             }
-            const _schema = new Schema7(_typeDef, childSchemaOptions);
+            const _schema = new Schema8(_typeDef, childSchemaOptions);
             _schema.$implicitlyCreated = true;
             const schemaWrappedPath = Object.assign({}, val, { [typeKey]: _schema });
             this.path(prefix + key, schemaWrappedPath);
@@ -74304,23 +74304,23 @@ var require_schema2 = __commonJS({
       aliasFields(this, aliasObj);
       return this;
     };
-    Schema7.prototype._addEncryptedField = function _addEncryptedField(path, fieldConfig) {
+    Schema8.prototype._addEncryptedField = function _addEncryptedField(path, fieldConfig) {
       const type = this.path(path).autoEncryptionType();
       if (type == null) {
         throw new MongooseError(`Invalid BSON type for FLE field: '${path}'`);
       }
       this.encryptedFields[path] = clone2(fieldConfig);
     };
-    Schema7.prototype._removeEncryptedField = function _removeEncryptedField(path) {
+    Schema8.prototype._removeEncryptedField = function _removeEncryptedField(path) {
       delete this.encryptedFields[path];
     };
-    Schema7.prototype._hasEncryptedFields = function _hasEncryptedFields() {
+    Schema8.prototype._hasEncryptedFields = function _hasEncryptedFields() {
       return utils.hasOwnKeys(this.encryptedFields);
     };
-    Schema7.prototype._hasEncryptedField = function _hasEncryptedField(path) {
+    Schema8.prototype._hasEncryptedField = function _hasEncryptedField(path) {
       return path in this.encryptedFields;
     };
-    Schema7.prototype._buildEncryptedFields = function() {
+    Schema8.prototype._buildEncryptedFields = function() {
       const fields = Object.entries(this.encryptedFields).map(
         ([path, config2]) => {
           const bsonType = this.path(path).autoEncryptionType();
@@ -74329,7 +74329,7 @@ var require_schema2 = __commonJS({
       );
       return { fields };
     };
-    Schema7.prototype._buildSchemaMap = function() {
+    Schema8.prototype._buildSchemaMap = function() {
       function buildNestedPath(path, object2, value) {
         let i = 0, component = path[i];
         for (; i < path.length - 1; ++i, component = path[i]) {
@@ -74357,11 +74357,11 @@ var require_schema2 = __commonJS({
         properties
       };
     };
-    Schema7.prototype.alias = function alias(path, alias) {
+    Schema8.prototype.alias = function alias(path, alias) {
       aliasFields(this, { [path]: alias });
       return this;
     };
-    Schema7.prototype.removeIndex = function removeIndex(index) {
+    Schema8.prototype.removeIndex = function removeIndex(index) {
       if (arguments.length > 1) {
         throw new MongooseError("removeIndex() takes only 1 argument");
       }
@@ -74383,22 +74383,22 @@ var require_schema2 = __commonJS({
       }
       return this;
     };
-    Schema7.prototype.clearIndexes = function clearIndexes() {
+    Schema8.prototype.clearIndexes = function clearIndexes() {
       this._indexes.length = 0;
       return this;
     };
-    Schema7.prototype.searchIndex = function searchIndex(description) {
+    Schema8.prototype.searchIndex = function searchIndex(description) {
       this._searchIndexes.push(description);
       return this;
     };
-    Schema7.reserved = /* @__PURE__ */ Object.create(null);
-    Schema7.prototype.reserved = Schema7.reserved;
-    var reserved = Schema7.reserved;
+    Schema8.reserved = /* @__PURE__ */ Object.create(null);
+    Schema8.prototype.reserved = Schema8.reserved;
+    var reserved = Schema8.reserved;
     reserved["prototype"] = // EventEmitter
     reserved.emit = reserved.listeners = reserved.removeListener = // document properties and functions
     reserved.collection = reserved.errors = reserved.get = reserved.init = reserved.isModified = reserved.isNew = reserved.populated = reserved.remove = reserved.save = reserved.toObject = reserved.validate = 1;
     reserved.collection = 1;
-    Schema7.prototype.path = function(path, obj) {
+    Schema8.prototype.path = function(path, obj) {
       if (obj === void 0) {
         if (Object.hasOwn(this.paths, path)) {
           return this.paths[path];
@@ -74545,7 +74545,7 @@ var require_schema2 = __commonJS({
       }
       return this;
     };
-    Schema7.prototype._gatherChildSchemas = function _gatherChildSchemas() {
+    Schema8.prototype._gatherChildSchemas = function _gatherChildSchemas() {
       const childSchemas = [];
       for (const path of Object.keys(this.paths)) {
         if (typeof path !== "string") {
@@ -74620,13 +74620,13 @@ var require_schema2 = __commonJS({
       }
       return null;
     }
-    Object.defineProperty(Schema7.prototype, "base", {
+    Object.defineProperty(Schema8.prototype, "base", {
       configurable: true,
       enumerable: false,
       writable: true,
       value: null
     });
-    Schema7.prototype.interpretAsType = function(path, obj, options) {
+    Schema8.prototype.interpretAsType = function(path, obj, options) {
       if (obj instanceof SchemaType) {
         if (obj.path === path) {
           return obj;
@@ -74635,7 +74635,7 @@ var require_schema2 = __commonJS({
         clone3.path = path;
         return clone3;
       }
-      const MongooseTypes2 = this.base?.Schema.Types ?? Schema7.Types;
+      const MongooseTypes2 = this.base?.Schema.Types ?? Schema8.Types;
       const Types2 = this.base?.Types ?? require_types2();
       if (!utils.isPOJO(obj) && !(obj instanceof SchemaTypeOptions)) {
         const constructorName = utils.getFunctionName(obj.constructor);
@@ -74661,9 +74661,9 @@ var require_schema2 = __commonJS({
       if (Array.isArray(type) || type === Array || type === "array" || type === MongooseTypes2.Array) {
         let cast = type === Array || type === "array" ? obj.cast || obj.of : type[0];
         if (cast?.instanceOfSchema) {
-          if (!(cast instanceof Schema7)) {
+          if (!(cast instanceof Schema8)) {
             if (this.options._isMerging) {
-              cast = new Schema7(cast);
+              cast = new Schema8(cast);
             } else {
               throw new TypeError("Schema for array path `" + path + `\` is from a different copy of the Mongoose module. Please make sure you're using the same version of Mongoose everywhere with \`npm list mongoose\`. If you are still getting this error, please add \`new Schema()\` around the path: ${path}: new Schema(...)`);
             }
@@ -74671,9 +74671,9 @@ var require_schema2 = __commonJS({
           return new MongooseTypes2.DocumentArray(path, cast, obj, null, this);
         }
         if (cast && cast[options.typeKey] && cast[options.typeKey].instanceOfSchema) {
-          if (!(cast[options.typeKey] instanceof Schema7)) {
+          if (!(cast[options.typeKey] instanceof Schema8)) {
             if (this.options._isMerging) {
-              cast[options.typeKey] = new Schema7(cast[options.typeKey]);
+              cast[options.typeKey] = new Schema8(cast[options.typeKey]);
             } else {
               throw new TypeError("Schema for array path `" + path + `\` is from a different copy of the Mongoose module. Please make sure you're using the same version of Mongoose everywhere with \`npm list mongoose\`. If you are still getting this error, please add \`new Schema()\` around the path: ${path}: new Schema(...)`);
             }
@@ -74711,10 +74711,10 @@ var require_schema2 = __commonJS({
             }
             if (Object.hasOwn(this._userProvidedOptions, "_id")) {
               childSchemaOptions._id = this._userProvidedOptions._id;
-            } else if (Schema7.Types.DocumentArray.defaultOptions._id != null) {
-              childSchemaOptions._id = Schema7.Types.DocumentArray.defaultOptions._id;
+            } else if (Schema8.Types.DocumentArray.defaultOptions._id != null) {
+              childSchemaOptions._id = Schema8.Types.DocumentArray.defaultOptions._id;
             }
-            const childSchema = new Schema7(castFromTypeKey, childSchemaOptions);
+            const childSchema = new Schema8(castFromTypeKey, childSchemaOptions);
             childSchema.$implicitlyCreated = true;
             return new MongooseTypes2.DocumentArray(path, childSchema, obj, null, this);
           } else {
@@ -74774,7 +74774,7 @@ var require_schema2 = __commonJS({
       const schemaType = new MongooseTypes2[name](path, obj, options, this);
       return schemaType;
     };
-    Schema7.prototype.eachPath = function(fn) {
+    Schema8.prototype.eachPath = function(fn) {
       const keys = Object.keys(this.paths);
       const len = keys.length;
       for (let i = 0; i < len; ++i) {
@@ -74782,7 +74782,7 @@ var require_schema2 = __commonJS({
       }
       return this;
     };
-    Schema7.prototype.requiredPaths = function requiredPaths(invalidate) {
+    Schema8.prototype.requiredPaths = function requiredPaths(invalidate) {
       if (this._requiredpaths && !invalidate) {
         return this._requiredpaths;
       }
@@ -74798,7 +74798,7 @@ var require_schema2 = __commonJS({
       this._requiredpaths = ret;
       return this._requiredpaths;
     };
-    Schema7.prototype.pathsWithTransforms = function pathsWithTransforms(invalidate) {
+    Schema8.prototype.pathsWithTransforms = function pathsWithTransforms(invalidate) {
       if (this._pathsWithTransforms !== void 0 && !invalidate) {
         return this._pathsWithTransforms;
       }
@@ -74815,20 +74815,20 @@ var require_schema2 = __commonJS({
       this._pathsWithTransforms = ret.length ? ret : null;
       return this._pathsWithTransforms;
     };
-    Schema7.prototype._getDefaultsCache = function _getDefaultsCache() {
+    Schema8.prototype._getDefaultsCache = function _getDefaultsCache() {
       if (this._defaultsCache == null) {
         this._defaultsCache = new SchemaDefaultsCache(this);
       }
       return this._defaultsCache;
     };
-    Schema7.prototype.indexedPaths = function indexedPaths() {
+    Schema8.prototype.indexedPaths = function indexedPaths() {
       if (this._indexedpaths) {
         return this._indexedpaths;
       }
       this._indexedpaths = this.indexes();
       return this._indexedpaths;
     };
-    Schema7.prototype.pathType = function(path) {
+    Schema8.prototype.pathType = function(path) {
       if (Object.hasOwn(this.paths, path)) {
         return "real";
       }
@@ -74855,7 +74855,7 @@ var require_schema2 = __commonJS({
       }
       return "adhocOrUndefined";
     };
-    Schema7.prototype.hasMixedParent = function(path) {
+    Schema8.prototype.hasMixedParent = function(path) {
       const subpaths = path.split(/\./g);
       path = "";
       for (let i = 0; i < subpaths.length; ++i) {
@@ -74866,7 +74866,7 @@ var require_schema2 = __commonJS({
       }
       return null;
     };
-    Schema7.prototype.setupTimestamp = function(timestamps) {
+    Schema8.prototype.setupTimestamp = function(timestamps) {
       return setupTimestamps(this, timestamps);
     };
     function getPositionalPathType(self2, path, cleanPath) {
@@ -74920,11 +74920,11 @@ var require_schema2 = __commonJS({
       getPositionalPathType(self2, path, cleanPath);
       return self2.subpaths[cleanPath];
     }
-    Schema7.prototype.queue = function(name, args) {
+    Schema8.prototype.queue = function(name, args) {
       this.callQueue.push([name, args]);
       return this;
     };
-    Schema7.prototype.pre = function(name) {
+    Schema8.prototype.pre = function(name) {
       if (name instanceof RegExp) {
         const remainingArgs = Array.prototype.slice.call(arguments, 1);
         for (const fn of hookNames) {
@@ -74944,7 +74944,7 @@ var require_schema2 = __commonJS({
       this.s.hooks.pre.apply(this.s.hooks, arguments);
       return this;
     };
-    Schema7.prototype.post = function(name) {
+    Schema8.prototype.post = function(name) {
       if (name instanceof RegExp) {
         const remainingArgs = Array.prototype.slice.call(arguments, 1);
         for (const fn of hookNames) {
@@ -74964,7 +74964,7 @@ var require_schema2 = __commonJS({
       this.s.hooks.post.apply(this.s.hooks, arguments);
       return this;
     };
-    Schema7.prototype.plugin = function(fn, opts) {
+    Schema8.prototype.plugin = function(fn, opts) {
       if (typeof fn !== "function") {
         throw new MongooseError('First param to `schema.plugin()` must be a function, got "' + typeof fn + '"');
       }
@@ -74979,7 +74979,7 @@ var require_schema2 = __commonJS({
       fn(this, opts);
       return this;
     };
-    Schema7.prototype.queryHelper = function queryHelper(name, fn) {
+    Schema8.prototype.queryHelper = function queryHelper(name, fn) {
       if (typeof name !== "string") {
         throw new MongooseError('First param to `schema.queryHelper()` must be a string, got "' + typeof name + '"');
       }
@@ -74989,7 +74989,7 @@ var require_schema2 = __commonJS({
       this.query[name] = fn;
       return this;
     };
-    Schema7.prototype.method = function(name, fn, options) {
+    Schema8.prototype.method = function(name, fn, options) {
       if (typeof name !== "string") {
         for (const i in name) {
           this.methods[i] = name[i];
@@ -75001,7 +75001,7 @@ var require_schema2 = __commonJS({
       }
       return this;
     };
-    Schema7.prototype.static = function(name, fn) {
+    Schema8.prototype.static = function(name, fn) {
       if (typeof name !== "string") {
         for (const i in name) {
           this.statics[i] = name[i];
@@ -75011,7 +75011,7 @@ var require_schema2 = __commonJS({
       }
       return this;
     };
-    Schema7.prototype.index = function(fields, options) {
+    Schema8.prototype.index = function(fields, options) {
       fields || (fields = {});
       options || (options = {});
       if (options.expires) {
@@ -75032,7 +75032,7 @@ var require_schema2 = __commonJS({
       this._indexes.push([fields, options]);
       return this;
     };
-    Schema7.prototype.set = function(key, value, tags) {
+    Schema8.prototype.set = function(key, value, tags) {
       if (arguments.length === 1) {
         return this.options[key];
       }
@@ -75096,11 +75096,11 @@ var require_schema2 = __commonJS({
         _propagateOptionsToImplicitlyCreatedSchemas(schema2, options);
       }
     }
-    Schema7.prototype.get = function(key) {
+    Schema8.prototype.get = function(key) {
       return this.options[key];
     };
     var indexTypes = "2d 2dsphere hashed text".split(" ");
-    Object.defineProperty(Schema7, "indexTypes", {
+    Object.defineProperty(Schema8, "indexTypes", {
       get: function() {
         return indexTypes;
       },
@@ -75108,10 +75108,10 @@ var require_schema2 = __commonJS({
         throw new MongooseError("Cannot overwrite Schema.indexTypes");
       }
     });
-    Schema7.prototype.indexes = function() {
+    Schema8.prototype.indexes = function() {
       return getIndexes(this);
     };
-    Schema7.prototype.virtual = function(name, options) {
+    Schema8.prototype.virtual = function(name, options) {
       if (name instanceof VirtualType || getConstructorName(name) === "VirtualType") {
         return this.virtual(name.path, name.options);
       }
@@ -75217,10 +75217,10 @@ var require_schema2 = __commonJS({
       }
       return virtuals[name];
     };
-    Schema7.prototype.virtualpath = function(name) {
+    Schema8.prototype.virtualpath = function(name) {
       return Object.hasOwn(this.virtuals, name) ? this.virtuals[name] : null;
     };
-    Schema7.prototype.remove = function(path) {
+    Schema8.prototype.remove = function(path) {
       if (typeof path === "string") {
         path = [path];
       }
@@ -75298,7 +75298,7 @@ var require_schema2 = __commonJS({
       }
       delete branch[last];
     }
-    Schema7.prototype.removeVirtual = function(path) {
+    Schema8.prototype.removeVirtual = function(path) {
       if (typeof path === "string") {
         path = [path];
       }
@@ -75333,27 +75333,27 @@ var require_schema2 = __commonJS({
       }
       return this;
     };
-    Schema7.prototype.loadClass = function(model7, virtualsOnly) {
-      if (model7 === Object.prototype || model7 === Function.prototype || Object.hasOwn(model7.prototype, "$isMongooseModelPrototype") || Object.hasOwn(model7.prototype, "$isMongooseDocumentPrototype")) {
+    Schema8.prototype.loadClass = function(model8, virtualsOnly) {
+      if (model8 === Object.prototype || model8 === Function.prototype || Object.hasOwn(model8.prototype, "$isMongooseModelPrototype") || Object.hasOwn(model8.prototype, "$isMongooseDocumentPrototype")) {
         return this;
       }
-      this.loadClass(Object.getPrototypeOf(model7), virtualsOnly);
+      this.loadClass(Object.getPrototypeOf(model8), virtualsOnly);
       if (!virtualsOnly) {
-        Object.getOwnPropertyNames(model7).forEach(function(name) {
+        Object.getOwnPropertyNames(model8).forEach(function(name) {
           if (name.match(/^(length|name|prototype|constructor|__proto__)$/)) {
             return;
           }
-          const prop = Object.getOwnPropertyDescriptor(model7, name);
+          const prop = Object.getOwnPropertyDescriptor(model8, name);
           if (Object.hasOwn(prop, "value")) {
             this.static(name, prop.value);
           }
         }, this);
       }
-      Object.getOwnPropertyNames(model7.prototype).forEach(function(name) {
+      Object.getOwnPropertyNames(model8.prototype).forEach(function(name) {
         if (name.match(/^(constructor)$/)) {
           return;
         }
-        const method = Object.getOwnPropertyDescriptor(model7.prototype, name);
+        const method = Object.getOwnPropertyDescriptor(model8.prototype, name);
         if (!virtualsOnly) {
           if (typeof method.value === "function") {
             this.method(name, method.value);
@@ -75374,7 +75374,7 @@ var require_schema2 = __commonJS({
       }, this);
       return this;
     };
-    Schema7.prototype._getSchema = function(path) {
+    Schema8.prototype._getSchema = function(path) {
       const _this = this;
       const pathschema = _this.path(path);
       const resultPath = [];
@@ -75456,7 +75456,7 @@ var require_schema2 = __commonJS({
       }
       return search(parts, _this);
     };
-    Schema7.prototype._getPathType = function(path) {
+    Schema8.prototype._getPathType = function(path) {
       const _this = this;
       const pathschema = _this.path(path);
       if (pathschema) {
@@ -75495,7 +75495,7 @@ var require_schema2 = __commonJS({
       }
       return search(path.split("."), _this);
     };
-    Schema7.prototype._transformDuplicateKeyError = function _transformDuplicateKeyError(error62) {
+    Schema8.prototype._transformDuplicateKeyError = function _transformDuplicateKeyError(error62) {
       if (!this._duplicateKeyErrorMessagesByPath) {
         return error62;
       }
@@ -75519,7 +75519,7 @@ var require_schema2 = __commonJS({
     function isArrayFilter(piece) {
       return piece.startsWith("$[") && piece.endsWith("]");
     }
-    Schema7.prototype._preCompile = function _preCompile() {
+    Schema8.prototype._preCompile = function _preCompile() {
       _validateDefaultSort(this.options.defaultSort);
       this.plugin(idGetter, { deduplicate: true });
       _precomputeOptimisticConcurrency(this);
@@ -75604,7 +75604,7 @@ var require_schema2 = __commonJS({
         schema2.options._optimisticConcurrencyExcludeTrie = new PathTrie(opt.exclude);
       }
     }
-    Schema7.prototype.toJSONSchema = function toJSONSchema2(options) {
+    Schema8.prototype.toJSONSchema = function toJSONSchema2(options) {
       const useBsonType = options?.useBsonType ?? false;
       const result = useBsonType ? { required: [], properties: {} } : { type: "object", required: [], properties: {} };
       for (const path of Object.keys(this.paths)) {
@@ -75648,8 +75648,8 @@ var require_schema2 = __commonJS({
       }
       return result;
     };
-    module2.exports = exports2 = Schema7;
-    Schema7.Types = MongooseTypes = require_schema();
+    module2.exports = exports2 = Schema8;
+    Schema8.Types = MongooseTypes = require_schema();
     exports2.ObjectId = MongooseTypes.ObjectId;
   }
 });
@@ -76537,9 +76537,9 @@ var require_castUpdate = __commonJS({
       return hasKeys;
     }
     function _appendError(error62, query, key, aggregatedError) {
-      const model7 = query?.modelName != null ? query : query?.model;
-      if (model7 != null && typeof error62.setModel === "function") {
-        error62.setModel(model7);
+      const model8 = query?.modelName != null ? query : query?.model;
+      if (model8 != null && typeof error62.setModel === "function") {
+        error62.setModel(model8);
       }
       if (typeof query !== "object" || !query.options.multipleCastError) {
         throw error62;
@@ -76763,7 +76763,7 @@ var require_castArrayFilters = __commonJS({
         query
       );
     };
-    function castArrayFiltersForUpdate(arrayFilters, update, schema2, model7, options, context) {
+    function castArrayFiltersForUpdate(arrayFilters, update, schema2, model8, options, context) {
       if (!Array.isArray(arrayFilters)) {
         return;
       }
@@ -76772,8 +76772,8 @@ var require_castArrayFilters = __commonJS({
       if (options.strict != null) {
         strictQuery = options.strict;
       }
-      if (model7?.base.options.strictQuery != null) {
-        strictQuery = model7.base.options.strictQuery;
+      if (model8?.base.options.strictQuery != null) {
+        strictQuery = model8.base.options.strictQuery;
       }
       if (schema2._userProvidedOptions.strictQuery != null) {
         strictQuery = schema2._userProvidedOptions.strictQuery;
@@ -77100,15 +77100,15 @@ var require_castBulkWrite = __commonJS({
       }
     };
     module2.exports.castInsertOne = async function castInsertOne(originalModel, insertOne, options) {
-      const model7 = decideModelByObject(originalModel, insertOne["document"]);
-      const doc = new model7(insertOne["document"]);
-      if (model7.schema.options.timestamps && getTimestampsOpt(insertOne, options)) {
+      const model8 = decideModelByObject(originalModel, insertOne["document"]);
+      const doc = new model8(insertOne["document"]);
+      if (model8.schema.options.timestamps && getTimestampsOpt(insertOne, options)) {
         doc.initializeTimestamps();
       }
       if (options.session != null) {
         doc.$session(options.session);
       }
-      const versionKey = model7?.schema?.options?.versionKey;
+      const versionKey = model8?.schema?.options?.versionKey;
       if (versionKey && doc[versionKey] == null) {
         doc[versionKey] = 0;
       }
@@ -77126,27 +77126,27 @@ var require_castBulkWrite = __commonJS({
       if (!updateOne["update"]) {
         throw new Error("Must provide an update object.");
       }
-      const model7 = decideModelByObject(originalModel, updateOne["filter"]);
-      const schema2 = model7.schema;
-      const strict = options.strict ?? model7.schema.options.strict;
+      const model8 = decideModelByObject(originalModel, updateOne["filter"]);
+      const schema2 = model8.schema;
+      const strict = options.strict ?? model8.schema.options.strict;
       const update = clone2(updateOne["update"]);
       _addDiscriminatorToObject(schema2, updateOne["filter"]);
       const doInitTimestamps = getTimestampsOpt(updateOne, options);
-      if (model7.schema.$timestamps != null && doInitTimestamps) {
-        const createdAt = model7.schema.$timestamps.createdAt;
-        const updatedAt = model7.schema.$timestamps.updatedAt;
+      if (model8.schema.$timestamps != null && doInitTimestamps) {
+        const createdAt = model8.schema.$timestamps.createdAt;
+        const updatedAt = model8.schema.$timestamps.updatedAt;
         applyTimestampsToUpdate(now, createdAt, updatedAt, update, {
           timestamps: updateOne.timestamps,
           overwriteImmutable: updateOne.overwriteImmutable
         }, updateOne.upsert);
       }
       if (doInitTimestamps) {
-        applyTimestampsToChildren(now, update, model7.schema);
+        applyTimestampsToChildren(now, update, model8.schema);
       }
       const globalSetDefaultsOnInsert = originalModel.base.options.setDefaultsOnInsert;
       const shouldSetDefaultsOnInsert = updateOne.setDefaultsOnInsert ?? globalSetDefaultsOnInsert;
       if (shouldSetDefaultsOnInsert !== false) {
-        setDefaultsOnInsert(updateOne["filter"], model7.schema, update, {
+        setDefaultsOnInsert(updateOne["filter"], model8.schema, update, {
           setDefaultsOnInsert: true,
           upsert: updateOne.upsert
         });
@@ -77154,23 +77154,23 @@ var require_castBulkWrite = __commonJS({
       decorateUpdateWithVersionKey(
         update,
         updateOne,
-        model7.schema.options.versionKey
+        model8.schema.options.versionKey
       );
-      updateOne["filter"] = _castFilter(model7, updateOne["filter"], {
+      updateOne["filter"] = _castFilter(model8, updateOne["filter"], {
         strict,
         upsert: updateOne.upsert
       });
       if (Array.isArray(updateOne.arrayFilters)) {
         updateOne.arrayFilters = clone2(updateOne.arrayFilters);
-        castArrayFiltersForUpdate(updateOne.arrayFilters, update, schema2, model7, options);
+        castArrayFiltersForUpdate(updateOne.arrayFilters, update, schema2, model8, options);
       }
-      updateOne["update"] = castUpdate(model7.schema, update, {
+      updateOne["update"] = castUpdate(model8.schema, update, {
         strict,
         upsert: updateOne.upsert,
         arrayFilters: updateOne.arrayFilters,
         overwriteDiscriminatorKey: updateOne.overwriteDiscriminatorKey,
         overwriteImmutable: updateOne.overwriteImmutable
-      }, model7, updateOne["filter"]);
+      }, model8, updateOne["filter"]);
       return updateOne;
     };
     module2.exports.castUpdateMany = function castUpdateMany(originalModel, updateMany, options, now) {
@@ -77180,69 +77180,69 @@ var require_castBulkWrite = __commonJS({
       if (!updateMany["update"]) {
         throw new Error("Must provide an update object.");
       }
-      const model7 = decideModelByObject(originalModel, updateMany["filter"]);
-      const schema2 = model7.schema;
-      const strict = options.strict ?? model7.schema.options.strict;
+      const model8 = decideModelByObject(originalModel, updateMany["filter"]);
+      const schema2 = model8.schema;
+      const strict = options.strict ?? model8.schema.options.strict;
       const update = clone2(updateMany["update"]);
       const globalSetDefaultsOnInsert = originalModel.base.options.setDefaultsOnInsert;
       const shouldSetDefaultsOnInsert = updateMany.setDefaultsOnInsert ?? globalSetDefaultsOnInsert;
       if (shouldSetDefaultsOnInsert !== false) {
-        setDefaultsOnInsert(updateMany["filter"], model7.schema, update, {
+        setDefaultsOnInsert(updateMany["filter"], model8.schema, update, {
           setDefaultsOnInsert: true,
           upsert: updateMany.upsert
         });
       }
       const doInitTimestamps = getTimestampsOpt(updateMany, options);
-      if (model7.schema.$timestamps != null && doInitTimestamps) {
-        const createdAt = model7.schema.$timestamps.createdAt;
-        const updatedAt = model7.schema.$timestamps.updatedAt;
+      if (model8.schema.$timestamps != null && doInitTimestamps) {
+        const createdAt = model8.schema.$timestamps.createdAt;
+        const updatedAt = model8.schema.$timestamps.updatedAt;
         applyTimestampsToUpdate(now, createdAt, updatedAt, update, {
           timestamps: updateMany.timestamps,
           overwriteImmutable: updateMany.overwriteImmutable
         }, updateMany.upsert);
       }
       if (doInitTimestamps) {
-        applyTimestampsToChildren(now, update, model7.schema);
+        applyTimestampsToChildren(now, update, model8.schema);
       }
       _addDiscriminatorToObject(schema2, updateMany["filter"]);
       decorateUpdateWithVersionKey(
         update,
         updateMany,
-        model7.schema.options.versionKey
+        model8.schema.options.versionKey
       );
-      updateMany["filter"] = _castFilter(model7, updateMany["filter"], {
+      updateMany["filter"] = _castFilter(model8, updateMany["filter"], {
         strict,
         upsert: updateMany.upsert
       });
       if (Array.isArray(updateMany.arrayFilters)) {
         updateMany.arrayFilters = clone2(updateMany.arrayFilters);
-        castArrayFiltersForUpdate(updateMany.arrayFilters, update, schema2, model7, options);
+        castArrayFiltersForUpdate(updateMany.arrayFilters, update, schema2, model8, options);
       }
-      updateMany["update"] = castUpdate(model7.schema, update, {
+      updateMany["update"] = castUpdate(model8.schema, update, {
         strict,
         upsert: updateMany.upsert,
         arrayFilters: updateMany.arrayFilters,
         overwriteDiscriminatorKey: updateMany.overwriteDiscriminatorKey,
         overwriteImmutable: updateMany.overwriteImmutable
-      }, model7, updateMany["filter"]);
+      }, model8, updateMany["filter"]);
     };
     module2.exports.castReplaceOne = async function castReplaceOne(originalModel, replaceOne, options) {
-      const model7 = decideModelByObject(originalModel, replaceOne["filter"]);
-      const schema2 = model7.schema;
-      const strict = options.strict ?? model7.schema.options.strict;
+      const model8 = decideModelByObject(originalModel, replaceOne["filter"]);
+      const schema2 = model8.schema;
+      const strict = options.strict ?? model8.schema.options.strict;
       _addDiscriminatorToObject(schema2, replaceOne["filter"]);
-      replaceOne["filter"] = _castFilter(model7, replaceOne["filter"], {
+      replaceOne["filter"] = _castFilter(model8, replaceOne["filter"], {
         strict,
         upsert: replaceOne.upsert
       });
-      const doc = new model7(replaceOne["replacement"], strict, { skipId: true });
-      if (model7.schema.options.timestamps && getTimestampsOpt(replaceOne, options)) {
+      const doc = new model8(replaceOne["replacement"], strict, { skipId: true });
+      if (model8.schema.options.timestamps && getTimestampsOpt(replaceOne, options)) {
         doc.initializeTimestamps();
       }
       if (options.session != null) {
         doc.$session(options.session);
       }
-      const versionKey = model7?.schema?.options?.versionKey;
+      const versionKey = model8?.schema?.options?.versionKey;
       if (versionKey && doc[versionKey] == null) {
         doc[versionKey] = 0;
       }
@@ -77255,16 +77255,16 @@ var require_castBulkWrite = __commonJS({
       replaceOne["replacement"] = replaceOne["replacement"].toBSON();
     };
     module2.exports.castDeleteOne = function castDeleteOne(originalModel, deleteOne) {
-      const model7 = decideModelByObject(originalModel, deleteOne["filter"]);
-      const schema2 = model7.schema;
+      const model8 = decideModelByObject(originalModel, deleteOne["filter"]);
+      const schema2 = model8.schema;
       _addDiscriminatorToObject(schema2, deleteOne["filter"]);
-      deleteOne["filter"] = _castFilter(model7, deleteOne["filter"]);
+      deleteOne["filter"] = _castFilter(model8, deleteOne["filter"]);
     };
     module2.exports.castDeleteMany = function castDeleteMany(originalModel, deleteMany) {
-      const model7 = decideModelByObject(originalModel, deleteMany["filter"]);
-      const schema2 = model7.schema;
+      const model8 = decideModelByObject(originalModel, deleteMany["filter"]);
+      const schema2 = model8.schema;
       _addDiscriminatorToObject(schema2, deleteMany["filter"]);
-      deleteMany["filter"] = _castFilter(model7, deleteMany["filter"]);
+      deleteMany["filter"] = _castFilter(model8, deleteMany["filter"]);
     };
     module2.exports.cast = {
       insertOne: module2.exports.castInsertOne,
@@ -77274,12 +77274,12 @@ var require_castBulkWrite = __commonJS({
       deleteOne: module2.exports.castDeleteOne,
       deleteMany: module2.exports.castDeleteMany
     };
-    function _castFilter(model7, filter, options) {
+    function _castFilter(model8, filter, options) {
       try {
-        return cast(model7.schema, filter, options);
+        return cast(model8.schema, filter, options);
       } catch (err) {
         if (typeof err.setModel === "function") {
-          err.setModel(model7);
+          err.setModel(model8);
         }
         throw err;
       }
@@ -77292,12 +77292,12 @@ var require_castBulkWrite = __commonJS({
         obj[schema2.discriminatorMapping.key] = schema2.discriminatorMapping.value;
       }
     }
-    function decideModelByObject(model7, object2) {
-      const discriminatorKey = model7.schema.options.discriminatorKey;
+    function decideModelByObject(model8, object2) {
+      const discriminatorKey = model8.schema.options.discriminatorKey;
       if (object2 != null && Object.hasOwn(object2, discriminatorKey)) {
-        model7 = getDiscriminatorByValue(model7.discriminators, object2[discriminatorKey]) || model7;
+        model8 = getDiscriminatorByValue(model8.discriminators, object2[discriminatorKey]) || model8;
       }
-      return model7;
+      return model8;
     }
     function getTimestampsOpt(opCommand, options) {
       const opLevelOpt = opCommand.timestamps;
@@ -77331,7 +77331,7 @@ var require_connection2 = __commonJS({
     "use strict";
     var ChangeStream = require_changeStream();
     var EventEmitter = require("events").EventEmitter;
-    var Schema7 = require_schema2();
+    var Schema8 = require_schema2();
     var STATES = require_connectionState();
     var MongooseBulkWriteError = require_bulkWriteError();
     var MongooseError = require_error2();
@@ -77597,15 +77597,15 @@ var require_connection2 = __commonJS({
       const errorsMap = {};
       const { continueOnError } = options;
       delete options.continueOnError;
-      for (const model7 of Object.values(this.models)) {
+      for (const model8 of Object.values(this.models)) {
         try {
-          result[model7.modelName] = await model7.createCollection({});
+          result[model8.modelName] = await model8.createCollection({});
         } catch (err) {
           if (!continueOnError) {
-            errorsMap[model7.modelName] = err;
+            errorsMap[model8.modelName] = err;
             break;
           } else {
-            result[model7.modelName] = err;
+            result[model8.modelName] = err;
           }
         }
       }
@@ -77693,7 +77693,7 @@ var require_connection2 = __commonJS({
     };
     Connection.prototype._modelsAndSubclasses = function _modelsAndSubclasses() {
       const models = Object.values(this.models);
-      return models.concat(models.flatMap((model7) => (model7[subclassedSymbol] ?? []).filter((sub) => sub.db === this)));
+      return models.concat(models.flatMap((model8) => (model8[subclassedSymbol] ?? []).filter((sub) => sub.db === this)));
     };
     Connection.prototype._waitForConnect = async function _waitForConnect(noTimeout) {
       if ((this.readyState === STATES.connecting || this.readyState === STATES.disconnected) && this._shouldBufferCommands()) {
@@ -77755,8 +77755,8 @@ var require_connection2 = __commonJS({
         throw new MongooseError("Connection.prototype.dropDatabase() no longer accepts a callback");
       }
       await this._waitForConnect();
-      for (const model7 of this._modelsAndSubclasses()) {
-        model7.$init = null;
+      for (const model8 of this._modelsAndSubclasses()) {
+        model8.$init = null;
       }
       return this.db.dropDatabase();
     };
@@ -77824,8 +77824,8 @@ var require_connection2 = __commonJS({
         }
         throw err;
       });
-      for (const model7 of this._modelsAndSubclasses()) {
-        model7.init().catch(function $modelInitNoop() {
+      for (const model8 of this._modelsAndSubclasses()) {
+        model8.init().catch(function $modelInitNoop() {
         });
       }
       if (_fireAndForget) {
@@ -77890,8 +77890,8 @@ var require_connection2 = __commonJS({
       if (this._lastHeartbeatAt != null) {
         this._lastHeartbeatAt = null;
       }
-      for (const model7 of this._modelsAndSubclasses()) {
-        model7.$init = null;
+      for (const model8 of this._modelsAndSubclasses()) {
+        model8.$init = null;
       }
       return this._close(force, false);
     };
@@ -77989,7 +77989,7 @@ var require_connection2 = __commonJS({
       this.plugins.push([fn, opts]);
       return this;
     };
-    Connection.prototype.model = function model7(name, schema2, collection, options) {
+    Connection.prototype.model = function model8(name, schema2, collection, options) {
       if (!(this instanceof Connection)) {
         throw new MongooseError("`connection.model()` should not be run with `new`. If you are doing `new db.model(foo)(bar)`, use `db.model(foo)(bar)` instead");
       }
@@ -78004,7 +78004,7 @@ var require_connection2 = __commonJS({
       }
       if (utils.isObject(schema2)) {
         if (!schema2.instanceOfSchema) {
-          schema2 = new Schema7(schema2);
+          schema2 = new Schema8(schema2);
         } else if (!(schema2 instanceof this.base.Schema)) {
           schema2 = schema2._clone(this.base.Schema);
         }
@@ -78021,52 +78021,52 @@ var require_connection2 = __commonJS({
         }
         return existingModel;
       }
-      let model8;
+      let model9;
       if (schema2?.instanceOfSchema) {
         applyPlugins(schema2, this.plugins, null, "$connectionPluginsApplied");
-        model8 = this.base._model(fn || name, schema2, collection, opts);
+        model9 = this.base._model(fn || name, schema2, collection, opts);
         if (!getOwnProperty(this.models, name)) {
-          this.models[name] = model8;
+          this.models[name] = model9;
         }
-        model8.init().catch(function $modelInitNoop() {
+        model9.init().catch(function $modelInitNoop() {
         });
-        return model8;
+        return model9;
       }
       if (existingModel && collection) {
-        model8 = existingModel;
-        schema2 = model8.prototype.schema;
-        const sub = model8.__subclass(this, schema2, collection);
+        model9 = existingModel;
+        schema2 = model9.prototype.schema;
+        const sub = model9.__subclass(this, schema2, collection);
         return sub;
       }
       if (arguments.length === 1) {
-        model8 = existingModel;
-        if (!model8) {
+        model9 = existingModel;
+        if (!model9) {
           throw new MongooseError.MissingSchemaError(name);
         }
-        return model8;
+        return model9;
       }
-      if (!model8) {
+      if (!model9) {
         throw new MongooseError.MissingSchemaError(name);
       }
-      if (this === model8.prototype.db && (!collection || collection === model8.collection.name)) {
+      if (this === model9.prototype.db && (!collection || collection === model9.collection.name)) {
         if (!this.models[name]) {
-          this.models[name] = model8;
+          this.models[name] = model9;
         }
-        return model8;
+        return model9;
       }
-      this.models[name] = model8.__subclass(this, schema2, collection);
+      this.models[name] = model9.__subclass(this, schema2, collection);
       return this.models[name];
     };
     Connection.prototype.deleteModel = function deleteModel(name) {
       if (typeof name === "string") {
-        const model7 = this.model(name);
-        if (model7 == null) {
+        const model8 = this.model(name);
+        if (model8 == null) {
           return this;
         }
-        const collectionName = model7.collection.name;
+        const collectionName = model8.collection.name;
         delete this.models[name];
         delete this.collections[collectionName];
-        this.emit("deleteModel", model7);
+        this.emit("deleteModel", model8);
       } else if (name instanceof RegExp) {
         const pattern = name;
         const names = this.modelNames();
@@ -78121,15 +78121,15 @@ var require_connection2 = __commonJS({
       const errorsMap = {};
       const { continueOnError } = options;
       delete options.continueOnError;
-      for (const model7 of Object.values(this.models)) {
+      for (const model8 of Object.values(this.models)) {
         try {
-          result[model7.modelName] = await model7.syncIndexes(options);
+          result[model8.modelName] = await model8.syncIndexes(options);
         } catch (err) {
           if (!continueOnError) {
-            errorsMap[model7.modelName] = err;
+            errorsMap[model8.modelName] = err;
             break;
           } else {
-            result[model7.modelName] = err;
+            result[model8.modelName] = err;
           }
         }
       }
@@ -78363,7 +78363,7 @@ var require_connection3 = __commonJS({
     var processConnectionOptions = require_processConnectionOptions();
     var setTimeout2 = require_timers().setTimeout;
     var utils = require_utils5();
-    var Schema7 = require_schema2();
+    var Schema8 = require_schema2();
     var Date2 = globalThis.Date;
     function NativeConnection() {
       MongooseConnection.apply(this, arguments);
@@ -78552,12 +78552,12 @@ var require_connection3 = __commonJS({
     NativeConnection.prototype._buildEncryptionSchemas = function() {
       const qeMappings = {};
       const csfleMappings = {};
-      const encryptedModels = Object.values(this.models).filter((model7) => model7.schema._hasEncryptedFields());
-      for (const model7 of encryptedModels) {
-        const { schema: schema2, collection: { collectionName } } = model7;
+      const encryptedModels = Object.values(this.models).filter((model8) => model8.schema._hasEncryptedFields());
+      for (const model8 of encryptedModels) {
+        const { schema: schema2, collection: { collectionName } } = model8;
         const namespace = `${this.$dbName}.${collectionName}`;
         const mappings = schema2.encryptionType() === "csfle" ? csfleMappings : qeMappings;
-        mappings[namespace] ??= new Schema7({}, { encryptionType: schema2.encryptionType() });
+        mappings[namespace] ??= new Schema8({}, { encryptionType: schema2.encryptionType() });
         const isNonRootDiscriminator = schema2.discriminatorMapping && !schema2.discriminatorMapping.isRoot;
         if (isNonRootDiscriminator) {
           const rootSchema = schema2._baseSchema;
@@ -78592,8 +78592,8 @@ var require_connection3 = __commonJS({
       }
       this._connectionString = client.s.url;
       _setClient(this, client, {}, client.s.options.dbName);
-      for (const model7 of this._modelsAndSubclasses()) {
-        model7.init().catch(function $modelInitNoop() {
+      for (const model8 of this._modelsAndSubclasses()) {
+        model8.init().catch(function $modelInitNoop() {
         });
       }
       return this;
@@ -78992,10 +78992,10 @@ var require_queryCursor = __commonJS({
       this.skipped = false;
       this.query = query;
       this._closed = false;
-      const model7 = query.model;
+      const model8 = query.model;
       this._mongooseOptions = {};
       this._transforms = [];
-      this.model = model7;
+      this.model = model8;
       this.options = {};
       this._postMiddlewareFilter = null;
       const onPreComplete = (err) => {
@@ -79049,8 +79049,8 @@ var require_queryCursor = __commonJS({
         if (query._mongooseOptions._asyncIterator) {
           this._mongooseOptions._asyncIterator = true;
         }
-        if (model7.collection._shouldBufferCommands() && model7.collection.buffer) {
-          model7.collection.queue.push([
+        if (model8.collection._shouldBufferCommands() && model8.collection.buffer) {
+          model8.collection.queue.push([
             () => _getRawCursor(query, this)
           ]);
         } else {
@@ -79058,7 +79058,7 @@ var require_queryCursor = __commonJS({
         }
       };
       const preFilter = buildMiddlewareFilter(query.options, "pre");
-      model7.hooks.execPre("find", query, [], { filter: preFilter }).then(() => onPreComplete(null)).catch((err) => onPreComplete(err));
+      model8.hooks.execPre("find", query, [], { filter: preFilter }).then(() => onPreComplete(null)).catch((err) => onPreComplete(err));
     }
     util.inherits(QueryCursor, Readable);
     function _getRawCursor(query, queryCursor) {
@@ -79345,8 +79345,8 @@ var require_queryCursor = __commonJS({
       if (ctx.query._mongooseOptions.lean) {
         return ctx.model.hooks.execPost("find", ctx.query, [[doc]], { filter: ctx._postMiddlewareFilter }).then(() => callback(null, doc), (err) => callback(err));
       }
-      const { model: model7, _fields, _userProvidedFields, options } = ctx.query;
-      helpers.createModelAndInit(model7, doc, _fields, _userProvidedFields, options, pop, (err, doc2) => {
+      const { model: model8, _fields, _userProvidedFields, options } = ctx.query;
+      helpers.createModelAndInit(model8, doc, _fields, _userProvidedFields, options, pop, (err, doc2) => {
         if (err != null) {
           return callback(err);
         }
@@ -81370,7 +81370,7 @@ var require_query2 = __commonJS({
       ["findOneAndDelete", "_findOneAndDelete"]
     ]);
     var queryUpdateSymbol = Symbol("mongoose#Query#update");
-    function Query(conditions, options, model7, collection) {
+    function Query(conditions, options, model8, collection) {
       if (!this._mongooseOptions) {
         this._mongooseOptions = {};
       }
@@ -81385,9 +81385,9 @@ var require_query2 = __commonJS({
       if (collection) {
         this.mongooseCollection = collection;
       }
-      if (model7) {
-        this.model = model7;
-        this.schema = model7.schema;
+      if (model8) {
+        this.model = model8;
+        this.schema = model8.schema;
       }
       if (this.model?._mapreduce) {
         this.lean();
@@ -81455,16 +81455,16 @@ var require_query2 = __commonJS({
       value: void 0
     });
     Query.prototype.toConstructor = function toConstructor() {
-      const model7 = this.model;
+      const model8 = this.model;
       const coll = this.mongooseCollection;
       const CustomQuery = function(criteria, options2) {
         if (!(this instanceof CustomQuery)) {
           return new CustomQuery(criteria, options2);
         }
         this._mongooseOptions = cloneMongooseOptions(p._mongooseOptions);
-        Query.call(this, criteria, options2 || null, model7, coll);
+        Query.call(this, criteria, options2 || null, model8, coll);
       };
-      util.inherits(CustomQuery, model7.Query);
+      util.inherits(CustomQuery, model8.Query);
       const p = CustomQuery.prototype;
       p.options = {};
       const options = Object.assign({}, this.options);
@@ -81486,9 +81486,9 @@ var require_query2 = __commonJS({
       return CustomQuery;
     };
     Query.prototype.clone = function() {
-      const model7 = this.model;
+      const model8 = this.model;
       const collection = this.mongooseCollection;
-      const q = new this.model.Query({}, {}, model7, collection);
+      const q = new this.model.Query({}, {}, model8, collection);
       const options = Object.assign({}, this.options);
       if (options.sort != null) {
         q.sort(options.sort);
@@ -81957,11 +81957,11 @@ var require_query2 = __commonJS({
       }
       return ret;
     };
-    Query.prototype._optionsForExec = function(model7) {
+    Query.prototype._optionsForExec = function(model8) {
       const options = clone2(this.options);
       delete options.populate;
-      model7 = model7 || this.model;
-      if (!model7) {
+      model8 = model8 || this.model;
+      if (!model8) {
         return options;
       }
       if (utils.isEmptyObject(options.sort)) {
@@ -81972,13 +81972,13 @@ var require_query2 = __commonJS({
           options.sort = _addSortKeys({}, defaultSort);
         }
       }
-      applyReadConcern(model7.schema, options);
-      applyWriteConcern(model7.schema, options);
+      applyReadConcern(model8.schema, options);
+      applyWriteConcern(model8.schema, options);
       const asyncLocalStorage = this.model?.db?.base.transactionAsyncLocalStorage?.getStore();
       if (!Object.hasOwn(this.options, "session") && asyncLocalStorage?.session != null) {
         options.session = asyncLocalStorage.session;
       }
-      const readPreference = model7?.schema?.options?.read;
+      const readPreference = model8?.schema?.options?.read;
       if (!("readPreference" in options) && readPreference) {
         options.readPreference = readPreference;
       }
@@ -82250,7 +82250,7 @@ var require_query2 = __commonJS({
       if (!doc && !this.options.includeResultMetadata) {
         return callback(null, null);
       }
-      const model7 = this.model;
+      const model8 = this.model;
       const userProvidedFields = this._userProvidedFields || {};
       const mongooseOptions = this._mongooseOptions;
       const options = this.options;
@@ -82267,8 +82267,8 @@ var require_query2 = __commonJS({
             delete doc[versionKey];
           }
         }
-        return mongooseOptions.lean ? _completeOneLean(model7.schema, doc, null, res, options, callback) : completeOne(
-          model7,
+        return mongooseOptions.lean ? _completeOneLean(model8.schema, doc, null, res, options, callback) : completeOne(
+          model8,
           doc,
           res,
           options,
@@ -82280,20 +82280,20 @@ var require_query2 = __commonJS({
       }
       const pop = helpers.preparePopulationOptionsMQ(this, this._mongooseOptions);
       if (mongooseOptions.lean) {
-        return model7.populate(doc, pop).then(
+        return model8.populate(doc, pop).then(
           (doc2) => {
-            _completeOneLean(model7.schema, doc2, null, res, options, callback);
+            _completeOneLean(model8.schema, doc2, null, res, options, callback);
           },
           (error62) => {
             callback(error62);
           }
         );
       }
-      completeOne(model7, doc, res, options, projection, userProvidedFields, [], (err, doc2) => {
+      completeOne(model8, doc, res, options, projection, userProvidedFields, [], (err, doc2) => {
         if (err != null) {
           return callback(err);
         }
-        model7.populate(doc2, pop).then((res2) => {
+        model8.populate(doc2, pop).then((res2) => {
           callback(null, res2);
         }, (err2) => {
           callback(err2);
@@ -82301,10 +82301,10 @@ var require_query2 = __commonJS({
       });
     };
     Query.prototype._completeMany = async function _completeMany(docs, fields, userProvidedFields, opts) {
-      const model7 = this.model;
+      const model8 = this.model;
       return Promise.all(docs.map((doc) => new Promise((resolve, reject) => {
         const rawDoc = doc;
-        doc = helpers.createModel(model7, doc, fields, userProvidedFields, opts);
+        doc = helpers.createModel(model8, doc, fields, userProvidedFields, opts);
         if (opts.session != null) {
           doc.$session(opts.session);
         }
@@ -82591,12 +82591,12 @@ var require_query2 = __commonJS({
       const options = this._optionsForExec();
       return this.mongooseCollection.deleteMany(this._conditions, options);
     };
-    function completeOne(model7, doc, res, options, fields, userProvidedFields, pop, callback) {
+    function completeOne(model8, doc, res, options, fields, userProvidedFields, pop, callback) {
       if (options.includeResultMetadata && doc == null) {
         _init(null);
         return null;
       }
-      helpers.createModelAndInit(model7, doc, fields, userProvidedFields, options, pop, _init);
+      helpers.createModelAndInit(model8, doc, fields, userProvidedFields, options, pop, _init);
       function _init(err, casted) {
         if (err) {
           return callback(err);
@@ -83470,12 +83470,12 @@ var require_query2 = __commonJS({
         _getPopulatedPaths(list, pop.populate, prefix + pop.path + ".");
       }
     }
-    Query.prototype.cast = function(model7, obj) {
+    Query.prototype.cast = function(model8, obj) {
       obj || (obj = this._conditions);
-      model7 = model7 || this.model;
-      const discriminatorKey = model7.schema.options.discriminatorKey;
+      model8 = model8 || this.model;
+      const discriminatorKey = model8.schema.options.discriminatorKey;
       if (obj != null && Object.hasOwn(obj, discriminatorKey)) {
-        model7 = getDiscriminatorByValue(model7.discriminators, obj[discriminatorKey]) || model7;
+        model8 = getDiscriminatorByValue(model8.discriminators, obj[discriminatorKey]) || model8;
       }
       const opts = { upsert: this.options?.upsert };
       if ("strict" in this._mongooseOptions) {
@@ -83484,12 +83484,12 @@ var require_query2 = __commonJS({
       if ("strictQuery" in this._mongooseOptions) {
         opts.strictQuery = this._mongooseOptions.strictQuery;
       }
-      opts.sanitizeFilter = model7.db.config?.sanitizeFilter ?? model7.db.options?.sanitizeFilter ?? model7.base.options.sanitizeFilter ?? this._mongooseOptions.sanitizeFilter;
+      opts.sanitizeFilter = model8.db.config?.sanitizeFilter ?? model8.db.options?.sanitizeFilter ?? model8.base.options.sanitizeFilter ?? this._mongooseOptions.sanitizeFilter;
       try {
-        return cast(model7.schema, obj, opts, this);
+        return cast(model8.schema, obj, opts, this);
       } catch (err) {
         if (typeof err.setModel === "function") {
-          err.setModel(model7);
+          err.setModel(model8);
         }
         throw err;
       }
@@ -83693,7 +83693,7 @@ var require_aggregationCursor = __commonJS({
       this.agg = agg;
       this._transforms = [];
       const connection = agg._connection;
-      const model7 = agg._model;
+      const model8 = agg._model;
       delete agg.options.cursor.useMongooseAggCursor;
       this._mongooseOptions = {};
       if (connection) {
@@ -83706,13 +83706,13 @@ var require_aggregationCursor = __commonJS({
         this._initializationComplete = true;
         setImmediate(() => this.emit("cursor", this.cursor));
       } else {
-        _init(model7, this, agg);
+        _init(model8, this, agg);
       }
     }
     util.inherits(AggregationCursor, Readable);
-    function _init(model7, c, agg) {
+    function _init(model8, c, agg) {
       const preFilter = buildMiddlewareFilter(agg.options, "pre");
-      model7.hooks.execPre("aggregate", agg, [], { filter: preFilter }).then(() => onPreComplete(null), (err) => onPreComplete(err));
+      model8.hooks.execPre("aggregate", agg, [], { filter: preFilter }).then(() => onPreComplete(null), (err) => onPreComplete(err));
       function onPreComplete(err) {
         if (err != null) {
           _handlePreHookError(c, err);
@@ -83721,23 +83721,23 @@ var require_aggregationCursor = __commonJS({
         if (typeof agg.options?.cursor?.transform === "function") {
           c._transforms.push(agg.options.cursor.transform);
         }
-        if (model7.collection._shouldBufferCommands() && model7.collection.buffer) {
-          model7.collection.queue.push([
-            () => _getRawCursor(model7, c, agg)
+        if (model8.collection._shouldBufferCommands() && model8.collection.buffer) {
+          model8.collection.queue.push([
+            () => _getRawCursor(model8, c, agg)
           ]);
         } else {
-          _getRawCursor(model7, c, agg);
+          _getRawCursor(model8, c, agg);
         }
       }
     }
-    function _getRawCursor(model7, aggregationCursor, agg) {
+    function _getRawCursor(model8, aggregationCursor, agg) {
       try {
         let options = agg.options;
         if (Object.hasOwn(options, "middleware")) {
           const { middleware, ...driverOptions } = options;
           options = driverOptions;
         }
-        const cursor = model7.collection.aggregate(agg._pipeline, options);
+        const cursor = model8.collection.aggregate(agg._pipeline, options);
         aggregationCursor.cursor = cursor;
         aggregationCursor._initializationComplete = true;
         aggregationCursor.emit("cursor", cursor);
@@ -83848,7 +83848,7 @@ var require_aggregationCursor = __commonJS({
         throw new MongooseError("AggregationCursor.prototype.next() no longer accepts a callback");
       }
       const _this = this;
-      const model7 = this.agg._model;
+      const model8 = this.agg._model;
       return cursorNextChannel.trace(function maybeTracedAggCursorNext() {
         return new Promise((resolve, reject) => {
           _next(_this, (err, res) => {
@@ -83860,10 +83860,10 @@ var require_aggregationCursor = __commonJS({
         });
       }, () => ({
         operation: "aggregate",
-        collection: model7?.collection?.name,
-        database: model7?.db?.name,
-        serverAddress: model7?.db?.host,
-        serverPort: model7?.db?.port,
+        collection: model8?.collection?.name,
+        database: model8?.db?.name,
+        serverAddress: model8?.db?.host,
+        serverPort: model8?.db?.port,
         batchSize: _this.agg.options?.cursor?.batchSize,
         tailable: false,
         args: {
@@ -84082,20 +84082,20 @@ var require_aggregate2 = __commonJS({
       }
       return options;
     };
-    Aggregate.prototype.model = function(model7) {
+    Aggregate.prototype.model = function(model8) {
       if (arguments.length === 0) {
         return this._model;
       }
-      this._model = model7;
-      if (model7.schema != null) {
-        if (this.options.readPreference == null && model7.schema.options.read != null) {
-          this.options.readPreference = model7.schema.options.read;
+      this._model = model8;
+      if (model8.schema != null) {
+        if (this.options.readPreference == null && model8.schema.options.read != null) {
+          this.options.readPreference = model8.schema.options.read;
         }
-        if (this.options.collation == null && model7.schema.options.collation != null) {
-          this.options.collation = model7.schema.options.collation;
+        if (this.options.collation == null && model8.schema.options.collation != null) {
+          this.options.collation = model8.schema.options.collation;
         }
       }
-      return model7;
+      return model8;
     };
     Aggregate.prototype.append = function() {
       const args = arguments.length === 1 && Array.isArray(arguments[0]) ? arguments[0] : [...arguments];
@@ -84280,7 +84280,7 @@ var require_aggregate2 = __commonJS({
       if (typeof verbosity === "function" || typeof arguments[1] === "function") {
         throw new MongooseError("Aggregate.prototype.explain() no longer accepts a callback");
       }
-      const model7 = this._model;
+      const model8 = this._model;
       if (!this._pipeline.length) {
         throw new MongooseError("Aggregate has empty pipeline");
       }
@@ -84289,11 +84289,11 @@ var require_aggregate2 = __commonJS({
       const postFilter = buildMiddlewareFilter(this.options, "post");
       const { middleware, ...options } = this.options ?? {};
       try {
-        await model7.hooks.execPre("aggregate", this, [], { filter: preFilter });
+        await model8.hooks.execPre("aggregate", this, [], { filter: preFilter });
       } catch (error62) {
-        return await model7.hooks.execPost("aggregate", this, [null], { error: error62, filter: postFilter });
+        return await model8.hooks.execPost("aggregate", this, [null], { error: error62, filter: postFilter });
       }
-      const cursor = await model7.collection.aggregate(this._pipeline, options);
+      const cursor = await model8.collection.aggregate(this._pipeline, options);
       if (verbosity == null) {
         verbosity = true;
       }
@@ -84301,9 +84301,9 @@ var require_aggregate2 = __commonJS({
       try {
         result = await cursor.explain(verbosity);
       } catch (error62) {
-        return await model7.hooks.execPost("aggregate", this, [null], { error: error62, filter: postFilter });
+        return await model8.hooks.execPost("aggregate", this, [null], { error: error62, filter: postFilter });
       }
-      await model7.hooks.execPost("aggregate", this, [result], { error: null, filter: postFilter });
+      await model8.hooks.execPost("aggregate", this, [result], { error: null, filter: postFilter });
       return result;
     };
     Aggregate.prototype.allowDiskUse = function(value) {
@@ -84389,10 +84389,10 @@ var require_aggregate2 = __commonJS({
           }
         }));
       }
-      const model7 = this._model;
+      const model8 = this._model;
       const collection = this._model.collection;
-      applyGlobalMaxTimeMS(this.options, model7.db.options, model7.base.options);
-      applyGlobalDiskUse(this.options, model7.db.options, model7.base.options);
+      applyGlobalMaxTimeMS(this.options, model8.db.options, model8.base.options);
+      applyGlobalDiskUse(this.options, model8.db.options, model8.base.options);
       this._optionsForExec();
       if (this.options?.cursor) {
         return new AggregationCursor(this);
@@ -84404,9 +84404,9 @@ var require_aggregate2 = __commonJS({
         const preFilter = buildMiddlewareFilter(_this.options, "pre");
         const postFilter = buildMiddlewareFilter(_this.options, "post");
         try {
-          await model7.hooks.execPre("aggregate", _this, [], { filter: preFilter });
+          await model8.hooks.execPre("aggregate", _this, [], { filter: preFilter });
         } catch (error62) {
-          return await model7.hooks.execPost("aggregate", _this, [null], { error: error62, filter: postFilter });
+          return await model8.hooks.execPost("aggregate", _this, [null], { error: error62, filter: postFilter });
         }
         if (!_this._pipeline.length) {
           throw new MongooseError("Aggregate has empty pipeline");
@@ -84417,16 +84417,16 @@ var require_aggregate2 = __commonJS({
           const cursor = await collection.aggregate(_this._pipeline, options);
           result = await cursor.toArray();
         } catch (error62) {
-          return await model7.hooks.execPost("aggregate", _this, [null], { error: error62, filter: postFilter });
+          return await model8.hooks.execPost("aggregate", _this, [null], { error: error62, filter: postFilter });
         }
-        await model7.hooks.execPost("aggregate", _this, [result], { error: null, filter: postFilter });
+        await model8.hooks.execPost("aggregate", _this, [result], { error: null, filter: postFilter });
         return result;
       }, () => ({
         operation: "aggregate",
         collection: collection.name,
-        database: model7.db?.name,
-        serverAddress: model7.db?.host,
-        serverPort: model7.db?.port,
+        database: model8.db?.name,
+        serverAddress: model8.db?.host,
+        serverPort: model8.db?.port,
         args: {
           pipeline: _this._pipeline,
           options: _this.options
@@ -84580,7 +84580,7 @@ var require_applyHooks = __commonJS({
       "init"
     ];
     var alreadyHookedFunctions = new Set(applyHooks.middlewareFunctions.flatMap((fn) => [fn, `$__${fn}`]));
-    function applyHooks(model7, schema2, options) {
+    function applyHooks(model8, schema2, options) {
       options = options || {};
       const kareemOptions = {
         useErrorHandlers: true,
@@ -84588,8 +84588,8 @@ var require_applyHooks = __commonJS({
         nullResultByDefault: true,
         contextParameter: true
       };
-      const objToDecorate = options.decorateDoc ? model7 : model7.prototype;
-      model7.$appliedHooks = true;
+      const objToDecorate = options.decorateDoc ? model8 : model8.prototype;
+      model8.$appliedHooks = true;
       for (const key of Object.keys(schema2.paths)) {
         let type = schema2.paths[key];
         let childModel = null;
@@ -84619,8 +84619,8 @@ var require_applyHooks = __commonJS({
           }
         }
       }
-      const middleware = schema2._getDocumentMiddleware(model7.prototype.$isSubdocument);
-      model7._middleware = middleware;
+      const middleware = schema2._getDocumentMiddleware(model8.prototype.$isSubdocument);
+      model8._middleware = middleware;
       const $__init = objToDecorate.$__init;
       if (middleware.hasHooks("init")) {
         objToDecorate.$__init = middleware.createWrapperSync("init", $__init, null, {
@@ -84684,10 +84684,10 @@ var require_applyMethods = __commonJS({
     "use strict";
     var get = require_get2();
     var utils = require_utils5();
-    module2.exports = function applyMethods(model7, schema2) {
+    module2.exports = function applyMethods(model8, schema2) {
       const Model = require_model();
       function apply(method, schema3) {
-        Object.defineProperty(model7.prototype, method, {
+        Object.defineProperty(model8.prototype, method, {
           get: function() {
             const h = {};
             for (const k in schema3.methods[method]) {
@@ -84711,12 +84711,12 @@ var require_applyMethods = __commonJS({
           utils.warn(`mongoose: the method name "${method}" is used by mongoose internally, overwriting it may cause bugs. If you're sure you know what you're doing, you can suppress this error by using \`schema.method('${method}', fn, { suppressWarning: true })\`.`);
         }
         if (typeof fn === "function") {
-          model7.prototype[method] = fn;
+          model8.prototype[method] = fn;
         } else {
           apply(method, schema2);
         }
       }
-      model7.$appliedMethods = true;
+      model8.$appliedMethods = true;
       for (const key of Object.keys(schema2.paths)) {
         const type = schema2.paths[key];
         if (type.$isSingleNested && !type.Constructor.$appliedMethods) {
@@ -84861,7 +84861,7 @@ var require_applyStaticHooks = __commonJS({
         ...documentMiddlewareFunctions
       ])
     );
-    module2.exports = function applyStaticHooks(model7, hooks, statics) {
+    module2.exports = function applyStaticHooks(model8, hooks, statics) {
       hooks = hooks.filter((hook) => {
         if (middlewareFunctions.indexOf(hook.name) !== -1) {
           return !!hook.model;
@@ -84870,9 +84870,9 @@ var require_applyStaticHooks = __commonJS({
       });
       for (const key of Object.keys(statics)) {
         if (hooks.hasHooks(key)) {
-          const original = model7[key];
+          const original = model8[key];
           const wrapperOptions = original.supportsMiddlewareOption === true ? { getOptions: middlewareFiltersFromLastArg } : void 0;
-          model7[key] = hooks.createWrapper(key, original, null, wrapperOptions);
+          model8[key] = hooks.createWrapper(key, original, null, wrapperOptions);
         }
       }
     };
@@ -84883,9 +84883,9 @@ var require_applyStaticHooks = __commonJS({
 var require_applyStatics = __commonJS({
   "node_modules/mongoose/lib/helpers/model/applyStatics.js"(exports2, module2) {
     "use strict";
-    module2.exports = function applyStatics(model7, schema2) {
+    module2.exports = function applyStatics(model8, schema2) {
       for (const i in schema2.statics) {
-        model7[i] = schema2.statics[i];
+        model8[i] = schema2.statics[i];
       }
     };
   }
@@ -86420,11 +86420,11 @@ var require_createPopulateQueryFilter = __commonJS({
     var parentPaths = require_parentPaths();
     var { trusted } = require_trusted();
     var hasDollarKeys = require_hasDollarKeys();
-    module2.exports = function createPopulateQueryFilter(ids, _match, _foreignField, model7, skipInvalidIds) {
+    module2.exports = function createPopulateQueryFilter(ids, _match, _foreignField, model8, skipInvalidIds) {
       const match = _formatMatch(_match);
       if (_foreignField.size === 1) {
         const foreignField = Array.from(_foreignField)[0];
-        const foreignSchemaType = model7.schema.path(foreignField);
+        const foreignSchemaType = model8.schema.path(foreignField);
         if (foreignField !== "_id" || !match["_id"]) {
           ids = _filterInvalidIds(ids, foreignSchemaType, skipInvalidIds);
           match[foreignField] = trusted({ $in: ids });
@@ -86457,7 +86457,7 @@ var require_createPopulateQueryFilter = __commonJS({
         }
         for (const foreignField of _foreignField) {
           if (foreignField !== "_id" || !match["_id"]) {
-            const foreignSchemaType = model7.schema.path(foreignField);
+            const foreignSchemaType = model8.schema.path(foreignField);
             ids = _filterInvalidIds(ids, foreignSchemaType, skipInvalidIds);
             $or.push({ [foreignField]: { $in: ids } });
           } else if (foreignField === "_id" && match["_id"]) {
@@ -86533,20 +86533,20 @@ var require_getSchemaTypes = __commonJS({
     var leanPopulateMap = require_leanPopulateMap();
     var mpath = require_mpath();
     var populateModelSymbol = require_symbols().populateModelSymbol;
-    module2.exports = function getSchemaTypes(model7, schema2, doc, path, parts) {
+    module2.exports = function getSchemaTypes(model8, schema2, doc, path, parts) {
       const pathschema = schema2.path(path);
       const topLevelDoc = doc;
       if (pathschema) {
         return pathschema;
       }
       const discriminatorKey = schema2.discriminatorMapping?.key;
-      if (discriminatorKey && model7 != null) {
+      if (discriminatorKey && model8 != null) {
         if (doc?.[discriminatorKey] != null) {
-          const discriminator = getDiscriminatorByValue(model7.discriminators, doc[discriminatorKey]);
+          const discriminator = getDiscriminatorByValue(model8.discriminators, doc[discriminatorKey]);
           schema2 = discriminator?.schema || schema2;
-        } else if (model7.discriminators != null) {
-          return Object.keys(model7.discriminators).reduce((arr, name) => {
-            const disc = model7.discriminators[name];
+        } else if (model8.discriminators != null) {
+          return Object.keys(model8.discriminators).reduce((arr, name) => {
+            const disc = model8.discriminators[name];
             return arr.concat(getSchemaTypes(disc, disc.schema, null, path));
           }, []);
         }
@@ -86658,11 +86658,11 @@ var require_getSchemaTypes = __commonJS({
           }
           const fullPath = nestedPath.concat([trypath]).join(".");
           if (isMongooseDocument(topLevelDoc) && topLevelDoc.$populated(fullPath, true) && p < parts2.length) {
-            const model8 = topLevelDoc.$populated(fullPath, true).options[populateModelSymbol];
-            if (model8 != null) {
+            const model9 = topLevelDoc.$populated(fullPath, true).options[populateModelSymbol];
+            if (model9 != null) {
               const ret = search(
                 parts2.slice(p),
-                model8.schema,
+                model9.schema,
                 subdoc ? mpath.get(trypath, subdoc) : null,
                 nestedPath.concat(parts2.slice(0, p))
               );
@@ -86671,8 +86671,8 @@ var require_getSchemaTypes = __commonJS({
           }
           const _val = get(topLevelDoc, trypath);
           if (_val != null) {
-            const model8 = Array.isArray(_val) && _val.length > 0 ? leanPopulateMap.get(_val[0]) : leanPopulateMap.get(_val);
-            const schema4 = model8?.schema ?? null;
+            const model9 = Array.isArray(_val) && _val.length > 0 ? leanPopulateMap.get(_val[0]) : leanPopulateMap.get(_val);
+            const schema4 = model9?.schema ?? null;
             if (schema4 != null) {
               const ret = search(
                 parts2.slice(p),
@@ -86725,7 +86725,7 @@ var require_getModelsMapForPopulate = __commonJS({
     var numericPathSegmentPattern = "\\.\\d+(?=\\.|$)";
     var hasNumericPathSegmentRE = new RegExp(numericPathSegmentPattern);
     var numericPathSegmentRE = new RegExp(numericPathSegmentPattern, "g");
-    module2.exports = function getModelsMapForPopulate(model7, docs, options) {
+    module2.exports = function getModelsMapForPopulate(model8, docs, options) {
       let doc;
       const len = docs.length;
       const map2 = [];
@@ -86735,17 +86735,17 @@ var require_getModelsMapForPopulate = __commonJS({
       let modelNames;
       let modelNamesSet;
       const available = {};
-      const modelSchema = model7.schema;
+      const modelSchema = model8.schema;
       if (options._localModel != null && options._localModel.schema.nested[options.path]) {
         return [];
       }
-      const _virtualRes = getVirtual(model7.schema, options.path);
+      const _virtualRes = getVirtual(model8.schema, options.path);
       const virtual = _virtualRes == null ? null : _virtualRes.virtual;
       if (virtual != null) {
-        return _virtualPopulate(model7, docs, options, _virtualRes);
+        return _virtualPopulate(model8, docs, options, _virtualRes);
       }
       const parts = modelSchema.paths[options.path]?.splitPath() ?? options.path.split(".");
-      let allSchemaTypes = getSchemaTypes(model7, modelSchema, null, options.path, parts);
+      let allSchemaTypes = getSchemaTypes(model8, modelSchema, null, options.path, parts);
       allSchemaTypes = Array.isArray(allSchemaTypes) ? allSchemaTypes : [allSchemaTypes].filter((v) => v != null);
       const isStrictPopulateDisabled = options.strictPopulate === false || options.options?.strictPopulate === false;
       if (!isStrictPopulateDisabled && allSchemaTypes.length === 0 && options._localModel != null) {
@@ -86761,7 +86761,7 @@ var require_getModelsMapForPopulate = __commonJS({
           }
         }
         const docSchema = isMongooseDocument(doc) ? doc.$__schema : modelSchema;
-        schema2 = getSchemaTypes(model7, docSchema, doc, options.path, parts);
+        schema2 = getSchemaTypes(model8, docSchema, doc, options.path, parts);
         if (schema2 != null && schema2.$isMongooseDocumentArray && schema2.options.ref == null && schema2.options.refPath == null) {
           continue;
         }
@@ -86781,10 +86781,10 @@ var require_getModelsMapForPopulate = __commonJS({
               foreignField: "_id",
               justOne: true
             };
-            const res = _getModelNames(doc, schema2, modelNameFromQuery, model7);
+            const res = _getModelNames(doc, schema2, modelNameFromQuery, model8);
             const unpopulatedValue = mpath.get(options.path, doc);
             const id2 = mpath.get("_id", unpopulatedValue);
-            addModelNamesToMap(model7, map2, available, res.modelNames, options, data2, id2, doc, schemaOptions, unpopulatedValue);
+            addModelNamesToMap(model8, map2, available, res.modelNames, options, data2, id2, doc, schemaOptions, unpopulatedValue);
           }
           continue;
         }
@@ -86794,7 +86794,7 @@ var require_getModelsMapForPopulate = __commonJS({
             let _modelNames;
             let res;
             try {
-              res = _getModelNames(doc, _schema, modelNameFromQuery, model7);
+              res = _getModelNames(doc, _schema, modelNameFromQuery, model8);
               _modelNames = res.modelNames;
               isRefPath = isRefPath || res.isRefPath;
               normalizedRefPath = normalizedRefPath || res.refPath;
@@ -86819,7 +86819,7 @@ var require_getModelsMapForPopulate = __commonJS({
           }
         } else {
           try {
-            const res = _getModelNames(doc, schema2, modelNameFromQuery, model7);
+            const res = _getModelNames(doc, schema2, modelNameFromQuery, model8);
             modelNames = res.modelNames;
             isRefPath = res.isRefPath;
             normalizedRefPath = normalizedRefPath || res.refPath;
@@ -86853,7 +86853,7 @@ var require_getModelsMapForPopulate = __commonJS({
         data.justOne = justOne;
         data.localField = localField;
         data.foreignField = foreignField;
-        const ret = _getLocalFieldValues(doc, localField, model7, options, null, schema2);
+        const ret = _getLocalFieldValues(doc, localField, model8, options, null, schema2);
         const id = String(utils.getValue(foreignField, doc));
         options._docs[id] = Array.isArray(ret) ? ret.slice() : ret;
         let match = get(options, "match", null);
@@ -86879,13 +86879,13 @@ var require_getModelsMapForPopulate = __commonJS({
           modelNames = embeddedDiscriminatorModelNames || modelNames;
         }
         try {
-          addModelNamesToMap(model7, map2, available, modelNames, options, data, ret, doc, schemaOptions);
+          addModelNamesToMap(model8, map2, available, modelNames, options, data, ret, doc, schemaOptions);
         } catch (err) {
           return err;
         }
       }
       return map2;
-      function _getModelNames(doc2, schemaType, modelNameFromQuery2, model8) {
+      function _getModelNames(doc2, schemaType, modelNameFromQuery2, model9) {
         let modelNames2;
         let isRefPath = false;
         let justOne = null;
@@ -86917,15 +86917,15 @@ var require_getModelsMapForPopulate = __commonJS({
           let refPath2;
           let schemaForCurrentDoc;
           let discriminatorValue;
-          let modelForCurrentDoc = model8;
-          const discriminatorKey = model8.schema.options.discriminatorKey;
+          let modelForCurrentDoc = model9;
+          const discriminatorKey = model9.schema.options.discriminatorKey;
           if (!schemaType && discriminatorKey && (discriminatorValue = utils.getValue(discriminatorKey, doc2))) {
-            const discriminatorModel = getDiscriminatorByValue(model8.discriminators, discriminatorValue) || model8;
+            const discriminatorModel = getDiscriminatorByValue(model9.discriminators, discriminatorValue) || model9;
             if (discriminatorModel != null) {
               modelForCurrentDoc = discriminatorModel;
             } else {
               try {
-                modelForCurrentDoc = _getModelFromConn(model8.db, discriminatorValue);
+                modelForCurrentDoc = _getModelFromConn(model9.db, discriminatorValue);
               } catch (error62) {
                 return error62;
               }
@@ -86973,7 +86973,7 @@ var require_getModelsMapForPopulate = __commonJS({
         }
         if (!modelNames2) {
           if (options._localModel == null) {
-            modelNames2 = [model8.modelName];
+            modelNames2 = [model9.modelName];
           } else {
             return { modelNames: modelNames2, justOne, isRefPath, refPath };
           }
@@ -87060,7 +87060,7 @@ var require_getModelsMapForPopulate = __commonJS({
         throw error62;
       }
     }
-    function _virtualPopulate(model7, docs, options, _virtualRes) {
+    function _virtualPopulate(model8, docs, options, _virtualRes) {
       const map2 = [];
       const available = {};
       const virtual = _virtualRes.virtual;
@@ -87090,7 +87090,7 @@ var require_getModelsMapForPopulate = __commonJS({
         }
         let foreignField = virtual.options.foreignField;
         if (!localField || !foreignField) {
-          return new MongooseError(`Cannot populate virtual \`${options.path}\` on model \`${model7.modelName}\`, because options \`localField\` and / or \`foreignField\` are missing`);
+          return new MongooseError(`Cannot populate virtual \`${options.path}\` on model \`${model8.modelName}\`, because options \`localField\` and / or \`foreignField\` are missing`);
         }
         if (typeof localField === "function") {
           localField = localField.call(doc, doc);
@@ -87127,7 +87127,7 @@ var require_getModelsMapForPopulate = __commonJS({
         if (Array.isArray(localField) && Array.isArray(foreignField) && localField.length === foreignField.length) {
           match = Object.assign({}, match);
           for (let i = 1; i < localField.length; ++i) {
-            match[foreignField[i]] = convertTo_id(mpath.get(localField[i], doc, lookupLocalFields), model7.schema);
+            match[foreignField[i]] = convertTo_id(mpath.get(localField[i], doc, lookupLocalFields), model8.schema);
             hasMatchFunction = true;
           }
           localField = localField[0];
@@ -87138,17 +87138,17 @@ var require_getModelsMapForPopulate = __commonJS({
         data.match = match;
         data.hasMatchFunction = hasMatchFunction;
         throwOn$where(match);
-        const ret = _getLocalFieldValues(doc, localField, model7, options, virtual);
+        const ret = _getLocalFieldValues(doc, localField, model8, options, virtual);
         try {
-          addModelNamesToMap(model7, map2, available, modelNames, options, data, ret, doc);
+          addModelNamesToMap(model8, map2, available, modelNames, options, data, ret, doc);
         } catch (err) {
           return err;
         }
       }
       return map2;
     }
-    function addModelNamesToMap(model7, map2, available, modelNames, options, data, ret, doc, schemaOptions, unpopulatedValue) {
-      const connection = options.connection ?? model7.db;
+    function addModelNamesToMap(model8, map2, available, modelNames, options, data, ret, doc, schemaOptions, unpopulatedValue) {
+      const connection = options.connection ?? model8.db;
       unpopulatedValue = unpopulatedValue === void 0 ? ret : unpopulatedValue;
       if (Array.isArray(unpopulatedValue)) {
         unpopulatedValue = utils.cloneArrays(unpopulatedValue);
@@ -87249,15 +87249,15 @@ var require_getModelsMapForPopulate = __commonJS({
       }
       return ref;
     }
-    function _getLocalFieldValues(doc, localField, model7, options, virtual, schema2) {
-      const localFieldPathType = model7.schema._getPathType(localField);
-      const localFieldPath = localFieldPathType === "real" ? model7.schema.path(localField) : localFieldPathType.schema;
+    function _getLocalFieldValues(doc, localField, model8, options, virtual, schema2) {
+      const localFieldPathType = model8.schema._getPathType(localField);
+      const localFieldPath = localFieldPathType === "real" ? model8.schema.path(localField) : localFieldPathType.schema;
       const localFieldGetters = localFieldPath?.getters || [];
       localField = localFieldPath?.instance === "Embedded" ? localField + "._id" : localField;
       const _populateOptions = get(options, "options", {});
       const getters = "getters" in _populateOptions ? _populateOptions.getters : get(virtual, "options.getters", false);
       if (localFieldGetters.length !== 0 && getters) {
-        const hydratedDoc = isMongooseDocument(doc) ? doc : model7.hydrate(doc);
+        const hydratedDoc = isMongooseDocument(doc) ? doc : model8.hydrate(doc);
         const localFieldValue = utils.getValue(localField, doc);
         if (Array.isArray(localFieldValue)) {
           const localFieldHydratedValue = utils.getValue(localField.split(".").slice(0, -1), hydratedDoc);
@@ -87472,18 +87472,18 @@ var require_getRelatedIndexes = __commonJS({
   "node_modules/mongoose/lib/helpers/indexes/getRelatedIndexes.js"(exports2, module2) {
     "use strict";
     var hasDollarKeys = require_hasDollarKeys();
-    function getRelatedSchemaIndexes(model7, schemaIndexes) {
+    function getRelatedSchemaIndexes(model8, schemaIndexes) {
       return getRelatedIndexes({
-        baseModelName: model7.baseModelName,
-        discriminatorMapping: model7.schema.discriminatorMapping,
+        baseModelName: model8.baseModelName,
+        discriminatorMapping: model8.schema.discriminatorMapping,
         indexes: schemaIndexes,
         indexesType: "schema"
       });
     }
-    function getRelatedDBIndexes(model7, dbIndexes) {
+    function getRelatedDBIndexes(model8, dbIndexes) {
       return getRelatedIndexes({
-        baseModelName: model7.baseModelName,
-        discriminatorMapping: model7.schema.discriminatorMapping,
+        baseModelName: model8.baseModelName,
+        discriminatorMapping: model8.schema.discriminatorMapping,
         indexes: dbIndexes,
         indexesType: "db"
       });
@@ -87703,7 +87703,7 @@ var require_model = __commonJS({
     var OverwriteModelError = require_overwriteModel();
     var Query = require_query2();
     var SaveOptions = require_saveOptions();
-    var Schema7 = require_schema2();
+    var Schema8 = require_schema2();
     var ValidationError2 = require_validation();
     var VersionError = require_version();
     var ParallelSaveError = require_parallelSave();
@@ -87779,7 +87779,7 @@ var require_model = __commonJS({
       bson: true
     });
     function Model(doc, fields, options) {
-      if (fields instanceof Schema7) {
+      if (fields instanceof Schema8) {
         throw new TypeError("2nd argument to `Model` constructor must be a POJO or string, **not** a schema. Make sure you're calling `mongoose.model()`, not `mongoose.Model()`.");
       }
       if (typeof doc === "string") {
@@ -88191,11 +88191,11 @@ var require_model = __commonJS({
       return query;
     };
     Model.discriminator = function(name, schema2, options) {
-      let model7;
+      let model8;
       if (typeof name === "function") {
-        model7 = name;
-        name = utils.getFunctionName(model7);
-        if (!(model7.prototype instanceof Model)) {
+        model8 = name;
+        name = utils.getFunctionName(model8);
+        if (!(model8.prototype instanceof Model)) {
           throw new MongooseError("The provided class " + name + " must extend Model");
         }
       }
@@ -88206,9 +88206,9 @@ var require_model = __commonJS({
       const overwriteModels = typeof options.overwriteModels === "boolean" ? options.overwriteModels : false;
       _checkContext(this, "discriminator");
       if (utils.isObject(schema2) && !schema2.instanceOfSchema) {
-        schema2 = new Schema7(schema2);
+        schema2 = new Schema8(schema2);
       }
-      if (schema2 instanceof Schema7 && clone3) {
+      if (schema2 instanceof Schema8 && clone3) {
         schema2 = schema2.clone();
       }
       schema2 = discriminator(this, name, schema2, value, mergePlugins, options.mergeHooks, overwriteModels);
@@ -88217,8 +88217,8 @@ var require_model = __commonJS({
       }
       schema2.$isRootDiscriminator = true;
       schema2.$globalPluginsApplied = true;
-      model7 = this.db.model(model7 || name, schema2, this.$__collection.name);
-      this.discriminators[name] = model7;
+      model8 = this.db.model(model8 || name, schema2, this.$__collection.name);
+      this.discriminators[name] = model8;
       const d = this.discriminators[name];
       Object.setPrototypeOf(d.prototype, this.prototype);
       Object.defineProperty(d, "baseModelName", {
@@ -88231,7 +88231,7 @@ var require_model = __commonJS({
       if (this[subclassedSymbol] != null) {
         for (const submodel of this[subclassedSymbol]) {
           submodel.discriminators = submodel.discriminators || {};
-          submodel.discriminators[name] = model7.__subclass(model7.db, schema2, submodel.collection.name);
+          submodel.discriminators[name] = model8.__subclass(model8.db, schema2, submodel.collection.name);
         }
       }
       return d;
@@ -88414,8 +88414,8 @@ var require_model = __commonJS({
       if (typeof arguments[0] === "function" || typeof arguments[1] === "function") {
         throw new MongooseError("Model.syncIndexes() no longer accepts a callback");
       }
-      const model7 = this;
-      let dbIndexes = await model7.listIndexes().catch((err) => {
+      const model8 = this;
+      let dbIndexes = await model8.listIndexes().catch((err) => {
         if (err.codeName == "NamespaceNotFound") {
           return void 0;
         }
@@ -88424,9 +88424,9 @@ var require_model = __commonJS({
       if (dbIndexes === void 0) {
         dbIndexes = [];
       }
-      dbIndexes = getRelatedDBIndexes(model7, dbIndexes);
-      const schema2 = model7.schema;
-      const schemaIndexes = getRelatedSchemaIndexes(model7, schema2.indexes());
+      dbIndexes = getRelatedDBIndexes(model8, dbIndexes);
+      const schema2 = model8.schema;
+      const schemaIndexes = getRelatedSchemaIndexes(model8, schema2.indexes());
       const toDrop = getIndexesToDrop(schema2, schemaIndexes, dbIndexes);
       const toCreate = getIndexesToCreate(schema2, schemaIndexes, dbIndexes, toDrop, options);
       return { toDrop, toCreate };
@@ -88486,22 +88486,22 @@ var require_model = __commonJS({
       if (typeof arguments[0] === "function" || typeof arguments[1] === "function") {
         throw new MongooseError("Model.cleanIndexes() no longer accepts a callback");
       }
-      const model7 = this;
+      const model8 = this;
       if (Array.isArray(options?.toDrop)) {
-        const res2 = await _dropIndexes(options.toDrop, model7, options);
+        const res2 = await _dropIndexes(options.toDrop, model8, options);
         return res2;
       }
-      const res = await model7.diffIndexes();
-      return await _dropIndexes(res.toDrop, model7, options);
+      const res = await model8.diffIndexes();
+      return await _dropIndexes(res.toDrop, model8, options);
     };
-    async function _dropIndexes(toDrop, model7, options) {
+    async function _dropIndexes(toDrop, model8, options) {
       if (toDrop.length === 0) {
         return [];
       }
-      const collection = model7.$__collection;
+      const collection = model8.$__collection;
       if (options?.hideIndexes) {
         await Promise.all(toDrop.map((indexName) => {
-          return model7.db.db.command({
+          return model8.db.db.command({
             collMod: collection.collectionName,
             index: { name: indexName, hidden: true }
           });
@@ -88544,20 +88544,20 @@ var require_model = __commonJS({
       }
       return this.ensureIndexes(options);
     };
-    function _ensureIndexes(model7, options, callback) {
-      const indexes = Array.isArray(options?.toCreate) ? options.toCreate : model7.schema.indexes();
+    function _ensureIndexes(model8, options, callback) {
+      const indexes = Array.isArray(options?.toCreate) ? options.toCreate : model8.schema.indexes();
       let indexError;
       options = options || {};
       const done = function(err) {
-        if (err && !model7.$caught) {
-          model7.emit("error", err);
+        if (err && !model8.$caught) {
+          model8.emit("error", err);
         }
-        model7.emit("index", err || indexError);
+        model8.emit("index", err || indexError);
         callback && callback(err || indexError);
       };
       for (const index of indexes) {
         if (isDefaultIdIndex(index)) {
-          utils.warn('mongoose: Cannot specify a custom index on `_id` for model name "' + model7.modelName + '", MongoDB does not allow overwriting the default `_id` index. See https://bit.ly/mongodb-id-index');
+          utils.warn('mongoose: Cannot specify a custom index on `_id` for model name "' + model8.modelName + '", MongoDB does not allow overwriting the default `_id` index. See https://bit.ly/mongodb-id-index');
         }
       }
       const seenIndexes = [];
@@ -88567,7 +88567,7 @@ var require_model = __commonJS({
         if (indexOptions.name == null) {
           for (const existingIndex of seenIndexes) {
             if (existingIndex[1].name == null && isIndexSpecEqual(existingIndex[0], fields)) {
-              utils.warn("mongoose: Duplicate schema index on " + JSON.stringify(fields) + ' for model "' + model7.modelName + '". This is often due to declaring an index using both "index: true" and "schema.index()". MongoDB will not create the duplicate index and options on the duplicate definition (such as expireAfterSeconds or unique) will not be applied. Please remove the duplicate index definition.');
+              utils.warn("mongoose: Duplicate schema index on " + JSON.stringify(fields) + ' for model "' + model8.modelName + '". This is often due to declaring an index using both "index: true" and "schema.index()". MongoDB will not create the duplicate index and options on the duplicate definition (such as expireAfterSeconds or unique) will not be applied. Please remove the duplicate index definition.');
               break;
             }
           }
@@ -88581,23 +88581,23 @@ var require_model = __commonJS({
         return;
       }
       const indexSingleDone = function(err, fields, options2, name) {
-        model7.emit("index-single-done", err, fields, options2, name);
+        model8.emit("index-single-done", err, fields, options2, name);
       };
       const indexSingleStart = function(fields, options2) {
-        model7.emit("index-single-start", fields, options2);
+        model8.emit("index-single-start", fields, options2);
       };
-      const baseSchema = model7.schema._baseSchema;
+      const baseSchema = model8.schema._baseSchema;
       const baseSchemaIndexes = baseSchema ? baseSchema.indexes() : [];
       immediate(function() {
-        if (options._automatic && !model7.collection.collection) {
-          model7.collection.addQueue(create, []);
+        if (options._automatic && !model8.collection.collection) {
+          model8.collection.addQueue(create, []);
         } else {
           create();
         }
       });
       function create() {
         if (options._automatic) {
-          if (model7.schema.options.autoIndex === false || model7.schema.options.autoIndex == null && model7.db.config.autoIndex === false) {
+          if (model8.schema.options.autoIndex === false || model8.schema.options.autoIndex == null && model8.db.config.autoIndex === false) {
             return done();
           }
         }
@@ -88614,19 +88614,19 @@ var require_model = __commonJS({
         const indexFields = clone2(index[0]);
         const indexOptions = clone2(index[1]);
         delete indexOptions._autoIndex;
-        decorateDiscriminatorIndexOptions(model7.schema, indexOptions);
-        applyWriteConcern(model7.schema, indexOptions);
-        applySchemaCollation(indexFields, indexOptions, model7.schema.options);
+        decorateDiscriminatorIndexOptions(model8.schema, indexOptions);
+        applyWriteConcern(model8.schema, indexOptions);
+        applySchemaCollation(indexFields, indexOptions, model8.schema.options);
         indexSingleStart(indexFields, indexOptions);
         let promise2 = null;
         try {
-          promise2 = model7.collection.createIndex(indexFields, indexOptions);
+          promise2 = model8.collection.createIndex(indexFields, indexOptions);
         } catch (err) {
           if (!indexError) {
             indexError = err;
           }
-          if (!model7.$caught) {
-            model7.emit("error", err);
+          if (!model8.$caught) {
+            model8.emit("error", err);
           }
           indexSingleDone(err, indexFields, indexOptions);
           create();
@@ -88641,8 +88641,8 @@ var require_model = __commonJS({
             if (!indexError) {
               indexError = err;
             }
-            if (!model7.$caught) {
-              model7.emit("error", err);
+            if (!model8.$caught) {
+              model8.emit("error", err);
             }
             indexSingleDone(err, indexFields, indexOptions);
             create();
@@ -89695,15 +89695,15 @@ var require_model = __commonJS({
       }
       return _update(this, "replaceOne", conditions, doc, options);
     };
-    function _update(model7, op, conditions, doc, options) {
-      const mq = new model7.Query({}, {}, model7, model7.collection);
+    function _update(model8, op, conditions, doc, options) {
+      const mq = new model8.Query({}, {}, model8, model8.collection);
       if (conditions instanceof Document) {
         conditions = conditions.toObject();
       } else {
         conditions = clone2(conditions);
       }
       options = typeof options === "function" ? options : clone2(options);
-      const versionKey = model7?.schema?.options?.versionKey ?? null;
+      const versionKey = model8?.schema?.options?.versionKey ?? null;
       decorateUpdateWithVersionKey(doc, options, versionKey);
       return mq[op](conditions, doc, options);
     }
@@ -89836,14 +89836,14 @@ var require_model = __commonJS({
     };
     var excludeIdReg = /\s?-_id\s?/;
     var excludeIdRegGlobal = /\s?-_id\s?/g;
-    async function _populatePath(model7, docs, populateOptions) {
+    async function _populatePath(model8, docs, populateOptions) {
       if (populateOptions.strictPopulate == null) {
         if (populateOptions._localModel?.schema._userProvidedOptions.strictPopulate != null) {
           populateOptions.strictPopulate = populateOptions._localModel.schema._userProvidedOptions.strictPopulate;
-        } else if (populateOptions._localModel != null && model7.base.options.strictPopulate != null) {
-          populateOptions.strictPopulate = model7.base.options.strictPopulate;
-        } else if (model7.base.options.strictPopulate != null) {
-          populateOptions.strictPopulate = model7.base.options.strictPopulate;
+        } else if (populateOptions._localModel != null && model8.base.options.strictPopulate != null) {
+          populateOptions.strictPopulate = model8.base.options.strictPopulate;
+        } else if (model8.base.options.strictPopulate != null) {
+          populateOptions.strictPopulate = model8.base.options.strictPopulate;
         }
       }
       if (!Array.isArray(docs)) {
@@ -89852,7 +89852,7 @@ var require_model = __commonJS({
       if (docs.length === 0 || docs.every(utils.isNullOrUndefined)) {
         return;
       }
-      const modelsMap = getModelsMapForPopulate(model7, docs, populateOptions);
+      const modelsMap = getModelsMapForPopulate(model8, docs, populateOptions);
       if (modelsMap instanceof Error) {
         throw modelsMap;
       }
@@ -89876,7 +89876,7 @@ var require_model = __commonJS({
           mod.options.options.lean = true;
         }
         if (ids.length === 0 || ids.every(utils.isNullOrUndefined)) {
-          _assign(model7, [], mod, assignmentOpts);
+          _assign(model8, [], mod, assignmentOpts);
           continue;
         }
         hasOne = true;
@@ -89915,7 +89915,7 @@ var require_model = __commonJS({
           const opts = utils.populate(populateOptions.populate).map((pop) => Object.assign({}, pop, {
             path: populateOptions.path + "." + pop.path
           }));
-          return model7.populate(docs, opts);
+          return model8.populate(docs, opts);
         }
         return;
       }
@@ -89958,7 +89958,7 @@ var require_model = __commonJS({
         for (const val of valsForMod) {
           mod.options._childDocs.push(val);
         }
-        _assign(model7, valsForMod, mod, assignmentOpts);
+        _assign(model8, valsForMod, mod, assignmentOpts);
       }
       if (deferredPopulatesPerParam.size > 0) {
         for (let i = 0; i < params.length; i++) {
@@ -90097,7 +90097,7 @@ var require_model = __commonJS({
         }
       );
     }
-    function _assign(model7, vals, mod, assignmentOpts) {
+    function _assign(model8, vals, mod, assignmentOpts) {
       const options = mod.options;
       const isVirtual = mod.isVirtual;
       const justOne = mod.justOne;
@@ -90165,7 +90165,7 @@ var require_model = __commonJS({
         }
       }
       assignVals({
-        originalModel: model7,
+        originalModel: model8,
         // If virtual, make sure to not mutate original field
         rawIds: mod.isVirtual ? allIds : mod.allIds,
         allIds,
@@ -90193,52 +90193,52 @@ var require_model = __commonJS({
         o[schema2.options.versionKey] = Number;
         schema2.add(o);
       }
-      let model7;
+      let model8;
       if (typeof name === "function" && name.prototype instanceof Model) {
-        model7 = name;
-        name = model7.name;
-        schema2.loadClass(model7, false);
-        model7.prototype.$isMongooseModelPrototype = true;
+        model8 = name;
+        name = model8.name;
+        schema2.loadClass(model8, false);
+        model8.prototype.$isMongooseModelPrototype = true;
       } else {
-        model7 = function model8(doc, fields, skipId) {
-          model8.hooks.execPreSync("createModel", doc);
-          if (!(this instanceof model8)) {
-            return new model8(doc, fields, skipId);
+        model8 = function model9(doc, fields, skipId) {
+          model9.hooks.execPreSync("createModel", doc);
+          if (!(this instanceof model9)) {
+            return new model9(doc, fields, skipId);
           }
-          const discriminatorKey = model8.schema.options.discriminatorKey;
-          if (model8.discriminators == null || doc == null || doc[discriminatorKey] == null) {
+          const discriminatorKey = model9.schema.options.discriminatorKey;
+          if (model9.discriminators == null || doc == null || doc[discriminatorKey] == null) {
             Model.call(this, doc, fields, skipId);
             return;
           }
-          const Discriminator = getDiscriminatorByKey(model8.discriminators, doc[discriminatorKey]) || getDiscriminatorByValue(model8.discriminators, doc[discriminatorKey]);
+          const Discriminator = getDiscriminatorByKey(model9.discriminators, doc[discriminatorKey]) || getDiscriminatorByValue(model9.discriminators, doc[discriminatorKey]);
           if (Discriminator != null) {
             return new Discriminator(doc, fields, skipId);
           }
           Model.call(this, doc, fields, skipId);
         };
       }
-      model7.hooks = schema2.s.hooks.clone();
-      model7.base = base;
-      model7.modelName = name;
-      if (!(model7.prototype instanceof Model)) {
-        Object.setPrototypeOf(model7, Model);
-        Object.setPrototypeOf(model7.prototype, Model.prototype);
+      model8.hooks = schema2.s.hooks.clone();
+      model8.base = base;
+      model8.modelName = name;
+      if (!(model8.prototype instanceof Model)) {
+        Object.setPrototypeOf(model8, Model);
+        Object.setPrototypeOf(model8.prototype, Model.prototype);
       }
-      model7.model = function model8(name2) {
+      model8.model = function model9(name2) {
         return this.db.model(name2);
       };
-      model7.db = connection;
-      model7.prototype.db = connection;
-      model7.prototype[modelDbSymbol] = connection;
-      model7.discriminators = model7.prototype.discriminators = void 0;
-      model7[modelSymbol] = true;
-      model7.events = new EventEmitter();
+      model8.db = connection;
+      model8.prototype.db = connection;
+      model8.prototype[modelDbSymbol] = connection;
+      model8.discriminators = model8.prototype.discriminators = void 0;
+      model8[modelSymbol] = true;
+      model8.events = new EventEmitter();
       schema2._preCompile();
       const _userProvidedOptions = schema2._userProvidedOptions || {};
       const collectionOptions = {
         schemaUserProvidedOptions: _userProvidedOptions,
         capped: schema2.options.capped,
-        Promise: model7.base.Promise,
+        Promise: model8.base.Promise,
         modelName: name
       };
       if (schema2.options.autoCreate !== void 0) {
@@ -90248,26 +90248,26 @@ var require_model = __commonJS({
         collectionName,
         collectionOptions
       );
-      model7.prototype.collection = collection;
-      model7.prototype.$collection = collection;
-      model7.prototype[modelCollectionSymbol] = collection;
-      model7.prototype.$__setSchema(schema2);
-      applyMethods(model7, schema2);
-      applyStatics(model7, schema2);
-      applyHooks(model7, schema2);
-      applyStaticHooks(model7, schema2.s.hooks, schema2.statics);
-      model7.schema = model7.prototype.$__schema;
-      model7.collection = collection;
-      model7.$__collection = collection;
-      model7.Query = function() {
+      model8.prototype.collection = collection;
+      model8.prototype.$collection = collection;
+      model8.prototype[modelCollectionSymbol] = collection;
+      model8.prototype.$__setSchema(schema2);
+      applyMethods(model8, schema2);
+      applyStatics(model8, schema2);
+      applyHooks(model8, schema2);
+      applyStaticHooks(model8, schema2.s.hooks, schema2.statics);
+      model8.schema = model8.prototype.$__schema;
+      model8.collection = collection;
+      model8.$__collection = collection;
+      model8.Query = function() {
         Query.apply(this, arguments);
       };
-      Object.setPrototypeOf(model7.Query.prototype, Query.prototype);
-      model7.Query.base = Query.base;
-      model7.Query.prototype.constructor = Query;
-      model7._applyQueryMiddleware();
-      applyQueryMethods(model7, schema2.query);
-      return model7;
+      Object.setPrototypeOf(model8.Query.prototype, Query.prototype);
+      model8.Query.base = Query.base;
+      model8.Query.prototype.constructor = Query;
+      model8._applyQueryMiddleware();
+      applyQueryMethods(model8, schema2.query);
+      return model8;
     };
     Model.clientEncryption = function clientEncryption() {
       const ClientEncryption = this.base.driver.get().ClientEncryption;
@@ -90305,9 +90305,9 @@ var require_model = __commonJS({
       this.collection = collection;
       this.$__collection = collection;
     };
-    function applyQueryMethods(model7, methods) {
+    function applyQueryMethods(model8, methods) {
       for (const i in methods) {
-        model7.Query.prototype[i] = methods[i];
+        model8.Query.prototype[i] = methods[i];
       }
     }
     Model.__subclass = function subclass(conn, schema2, collection) {
@@ -90574,7 +90574,7 @@ var require_mongoose = __commonJS({
     var Document = require_document2();
     var EventEmitter = require("events").EventEmitter;
     var Kareem = require_kareem();
-    var Schema7 = require_schema2();
+    var Schema8 = require_schema2();
     var SchemaType = require_schemaType();
     var SchemaTypes = require_schema();
     var VirtualType = require_virtualType();
@@ -90626,12 +90626,12 @@ var require_mongoose = __commonJS({
         const _this = this;
         this.Schema = function() {
           this.base = _this;
-          return Schema7.apply(this, arguments);
+          return Schema8.apply(this, arguments);
         };
-        this.Schema.prototype = Object.create(Schema7.prototype);
-        Object.assign(this.Schema, Schema7);
+        this.Schema.prototype = Object.create(Schema8.prototype);
+        Object.assign(this.Schema, Schema8);
         this.Schema.base = this;
-        this.Schema.Types = Object.assign({}, Schema7.Types);
+        this.Schema.Types = Object.assign({}, Schema8.Types);
       } else {
         for (const key of ["Schema", "model"]) {
           this[key] = Mongoose.prototype[key];
@@ -90680,11 +90680,11 @@ var require_mongoose = __commonJS({
       if (oldDefaultConnection == null) {
         return _mongoose;
       }
-      for (const model7 of Object.values(_mongoose.models)) {
-        if (model7.db !== oldDefaultConnection) {
+      for (const model8 of Object.values(_mongoose.models)) {
+        if (model8.db !== oldDefaultConnection) {
           continue;
         }
-        model7.$__updateConnection(_mongoose.connections[0]);
+        model8.$__updateConnection(_mongoose.connections[0]);
       }
       return _mongoose;
     };
@@ -90815,23 +90815,23 @@ var require_mongoose = __commonJS({
       }
       return _mongoose._pluralize;
     };
-    Mongoose.prototype.model = function model7(name, schema2, collection, options) {
+    Mongoose.prototype.model = function model8(name, schema2, collection, options) {
       const _mongoose = this instanceof Mongoose ? this : mongoose3;
       if (typeof schema2 === "string") {
         collection = schema2;
         schema2 = false;
       }
       if (arguments.length === 1) {
-        const model9 = getOwnProperty(_mongoose.models, name);
-        if (!model9) {
+        const model10 = getOwnProperty(_mongoose.models, name);
+        if (!model10) {
           throw new _mongoose.Error.MissingSchemaError(name);
         }
-        return model9;
+        return model10;
       }
-      if (utils.isObject(schema2) && !(schema2 instanceof Schema7)) {
-        schema2 = new Schema7(schema2);
+      if (utils.isObject(schema2) && !(schema2 instanceof Schema8)) {
+        schema2 = new Schema8(schema2);
       }
-      if (schema2 && !(schema2 instanceof Schema7)) {
+      if (schema2 && !(schema2 instanceof Schema8)) {
         throw new _mongoose.Error("The 2nd parameter to `mongoose.model()` should be a schema or a POJO");
       }
       options = options || {};
@@ -90848,9 +90848,9 @@ var require_mongoose = __commonJS({
           throw new _mongoose.Error.OverwriteModelError(name);
         }
         if (collection && collection !== _mongoose.models[name].collection.name) {
-          const model9 = _mongoose.models[name];
-          schema2 = model9.prototype.schema;
-          const sub = model9.__subclass(_mongoose.connection, schema2, collection);
+          const model10 = _mongoose.models[name];
+          schema2 = model10.prototype.schema;
+          const sub = model10.__subclass(_mongoose.connection, schema2, collection);
           return sub;
         }
         return _mongoose.models[name];
@@ -90858,18 +90858,18 @@ var require_mongoose = __commonJS({
       if (schema2 == null) {
         throw new _mongoose.Error.MissingSchemaError(name);
       }
-      const model8 = _mongoose._model(name, schema2, collection, options);
-      _mongoose.connection.models[name] = model8;
-      _mongoose.models[name] = model8;
-      return model8;
+      const model9 = _mongoose._model(name, schema2, collection, options);
+      _mongoose.connection.models[name] = model9;
+      _mongoose.models[name] = model9;
+      return model9;
     };
     Mongoose.prototype._model = function _model(name, schema2, collection, options) {
       const _mongoose = this instanceof Mongoose ? this : mongoose3;
-      let model7;
+      let model8;
       if (typeof name === "function") {
-        model7 = name;
-        name = model7.name;
-        if (!(model7.prototype instanceof Model)) {
+        model8 = name;
+        name = model8.name;
+        if (!(model8.prototype instanceof Model)) {
           throw new _mongoose.Error("The provided class " + name + " must extend Model");
         }
       }
@@ -90890,20 +90890,20 @@ var require_mongoose = __commonJS({
       }
       applyEmbeddedDiscriminators(schema2);
       const connection = options.connection || _mongoose.connection;
-      model7 = _mongoose.Model.compile(model7 || name, schema2, collection, connection, _mongoose);
-      model7.init().catch(function $modelInitNoop() {
+      model8 = _mongoose.Model.compile(model8 || name, schema2, collection, connection, _mongoose);
+      model8.init().catch(function $modelInitNoop() {
       });
-      connection.emit("model", model7);
+      connection.emit("model", model8);
       if (schema2._applyDiscriminators != null) {
         for (const disc of schema2._applyDiscriminators.keys()) {
           const {
             schema: discriminatorSchema,
             options: options2
           } = schema2._applyDiscriminators.get(disc);
-          model7.discriminator(disc, discriminatorSchema, options2);
+          model8.discriminator(disc, discriminatorSchema, options2);
         }
       }
-      return model7;
+      return model8;
     };
     Mongoose.prototype.deleteModel = function deleteModel(name) {
       const _mongoose = this instanceof Mongoose ? this : mongoose3;
@@ -90963,9 +90963,9 @@ var require_mongoose = __commonJS({
     Mongoose.prototype.BaseConnection = require_connection2();
     Mongoose.prototype.version = pkg.version;
     Mongoose.prototype.Mongoose = Mongoose;
-    Mongoose.prototype.Schema = Schema7;
+    Mongoose.prototype.Schema = Schema8;
     Mongoose.prototype.SchemaType = SchemaType;
-    Mongoose.prototype.SchemaTypes = Schema7.Types;
+    Mongoose.prototype.SchemaTypes = Schema8.Types;
     Mongoose.prototype.VirtualType = VirtualType;
     Mongoose.prototype.Types = Types2;
     Mongoose.prototype.Query = Query;
@@ -97410,7 +97410,7 @@ __export(app_exports, {
 });
 module.exports = __toCommonJS(app_exports);
 var import_cors = __toESM(require_lib());
-var import_express9 = __toESM(require_express2());
+var import_express10 = __toESM(require_express2());
 
 // node_modules/express-rate-limit/dist/index.mjs
 var import_node_buffer = require("node:buffer");
@@ -102412,14 +102412,14 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
       const isOptionalOut = schema2?._zod?.optout === "optional";
       doc.write(`const ${id} = ${parseStr(k)};`);
       if (isOptionalIn && isOptionalOut) {
-        const assign = optin === "optional" ? `${id}_present` : `${id}.value !== undefined || ${id}_present`;
+        const assign2 = optin === "optional" ? `${id}_present` : `${id}.value !== undefined || ${id}_present`;
         doc.write(`
         const ${id}_present = ${isPresent};
         if (!${id}.issues.length || ${id}_present) {
           if (${id}.issues.length) {${prefixStr(id, k)}
           }
 
-          if (${assign}) {
+          if (${assign2}) {
             newResult[${k}] = ${id}.value;
           }
         }
@@ -118529,6 +118529,10 @@ var rep = [
   "lead:view",
   "lead:create",
   "lead:edit",
+  "lead:convert",
+  "customer:view",
+  "customer:create",
+  "customer:edit",
   "followup:view",
   "followup:create",
   "followup:edit",
@@ -118542,6 +118546,8 @@ var manager = [
   "lead:delete",
   "lead:assign",
   "lead:bulk",
+  "customer:delete",
+  "customer:assign",
   "team:view",
   "data:import",
   "data:export"
@@ -118573,6 +118579,7 @@ var jsonOptions = {
   transform: (_doc, ret) => {
     ret.id = String(ret._id);
     delete ret._id;
+    if (ret.owner !== void 0) ret.ownerId = String(ret.owner);
     delete ret.owner;
     delete ret.organizationId;
     delete ret.passwordHash;
@@ -118692,6 +118699,7 @@ var activitySchema = new import_mongoose4.Schema(
     organizationId: { type: import_mongoose4.Schema.Types.ObjectId, ref: "Organization", required: true },
     owner: { type: import_mongoose4.Schema.Types.ObjectId, ref: "User", required: true },
     leadId: { type: import_mongoose4.Schema.Types.ObjectId, ref: "Lead", required: true },
+    customerId: { type: import_mongoose4.Schema.Types.ObjectId, ref: "Customer" },
     type: { type: String, enum: ACTIVITY_TYPES, required: true },
     description: { type: String, required: true, maxlength: 300 }
   },
@@ -118699,15 +118707,54 @@ var activitySchema = new import_mongoose4.Schema(
 );
 activitySchema.index({ organizationId: 1, createdAt: -1 });
 activitySchema.index({ organizationId: 1, leadId: 1, createdAt: -1 });
+activitySchema.index({ organizationId: 1, customerId: 1, createdAt: -1 });
 var Activity = (0, import_mongoose4.model)("Activity", activitySchema);
 
-// src/models/FollowUp.ts
+// src/models/Customer.ts
 var import_mongoose5 = __toESM(require_mongoose2());
-var followUpSchema = new import_mongoose5.Schema(
+var contactSchema = new import_mongoose5.Schema(
+  {
+    name: { type: String, required: true, trim: true, maxlength: 100 },
+    email: { type: String, default: "", lowercase: true, trim: true, maxlength: 200 },
+    phone: { type: String, default: "", trim: true, maxlength: 40 },
+    title: { type: String, default: "", trim: true, maxlength: 80 }
+  },
+  { _id: false }
+);
+var customerSchema = new import_mongoose5.Schema(
   {
     organizationId: { type: import_mongoose5.Schema.Types.ObjectId, ref: "Organization", required: true },
     owner: { type: import_mongoose5.Schema.Types.ObjectId, ref: "User", required: true },
-    leadId: { type: import_mongoose5.Schema.Types.ObjectId, ref: "Lead", required: true },
+    name: { type: String, required: true, trim: true, maxlength: 100 },
+    company: { type: String, default: "", trim: true, maxlength: 120 },
+    email: { type: String, default: "", lowercase: true, trim: true, maxlength: 200 },
+    phone: { type: String, default: "", trim: true, maxlength: 40 },
+    source: { type: String, enum: LEAD_SOURCES, default: "Website" },
+    tags: { type: [{ type: String, trim: true, lowercase: true, maxlength: 30 }], default: [] },
+    notes: { type: String, default: "", maxlength: 1e3 },
+    contacts: { type: [contactSchema], default: [] },
+    leadId: { type: import_mongoose5.Schema.Types.ObjectId, ref: "Lead" },
+    deletedAt: { type: Date, default: null }
+  },
+  { timestamps: true, toJSON: jsonOptions }
+);
+customerSchema.index({ organizationId: 1, deletedAt: 1, createdAt: -1 });
+customerSchema.index({ organizationId: 1, owner: 1, createdAt: -1 });
+customerSchema.index({ organizationId: 1, tags: 1 });
+customerSchema.index({ organizationId: 1, email: 1 });
+customerSchema.index(
+  { organizationId: 1, leadId: 1 },
+  { unique: true, partialFilterExpression: { leadId: { $type: "objectId" } } }
+);
+var Customer = (0, import_mongoose5.model)("Customer", customerSchema);
+
+// src/models/FollowUp.ts
+var import_mongoose6 = __toESM(require_mongoose2());
+var followUpSchema = new import_mongoose6.Schema(
+  {
+    organizationId: { type: import_mongoose6.Schema.Types.ObjectId, ref: "Organization", required: true },
+    owner: { type: import_mongoose6.Schema.Types.ObjectId, ref: "User", required: true },
+    leadId: { type: import_mongoose6.Schema.Types.ObjectId, ref: "Lead", required: true },
     scheduledAt: { type: Date, required: true },
     notes: { type: String, default: "", maxlength: 500 },
     priority: { type: String, enum: PRIORITIES, default: "medium" },
@@ -118717,17 +118764,17 @@ var followUpSchema = new import_mongoose5.Schema(
 );
 followUpSchema.index({ organizationId: 1, scheduledAt: 1 });
 followUpSchema.index({ organizationId: 1, leadId: 1 });
-var FollowUp = (0, import_mongoose5.model)("FollowUp", followUpSchema);
+var FollowUp = (0, import_mongoose6.model)("FollowUp", followUpSchema);
 
 // src/models/Invite.ts
-var import_mongoose6 = __toESM(require_mongoose2());
-var inviteSchema = new import_mongoose6.Schema(
+var import_mongoose7 = __toESM(require_mongoose2());
+var inviteSchema = new import_mongoose7.Schema(
   {
-    organizationId: { type: import_mongoose6.Schema.Types.ObjectId, ref: "Organization", required: true },
+    organizationId: { type: import_mongoose7.Schema.Types.ObjectId, ref: "Organization", required: true },
     email: { type: String, required: true, lowercase: true, trim: true, maxlength: 200 },
     role: { type: String, enum: INVITE_ROLES, required: true },
     tokenHash: { type: String, required: true, unique: true },
-    invitedBy: { type: import_mongoose6.Schema.Types.ObjectId, ref: "User", required: true },
+    invitedBy: { type: import_mongoose7.Schema.Types.ObjectId, ref: "User", required: true },
     expiresAt: { type: Date, required: true },
     acceptedAt: { type: Date, default: null },
     revokedAt: { type: Date, default: null }
@@ -118736,38 +118783,40 @@ var inviteSchema = new import_mongoose6.Schema(
 );
 inviteSchema.index({ organizationId: 1, createdAt: -1 });
 inviteSchema.index({ organizationId: 1, email: 1 });
-var Invite = (0, import_mongoose6.model)("Invite", inviteSchema);
+var Invite = (0, import_mongoose7.model)("Invite", inviteSchema);
 
 // src/models/Lead.ts
-var import_mongoose7 = __toESM(require_mongoose2());
-var leadSchema = new import_mongoose7.Schema(
+var import_mongoose8 = __toESM(require_mongoose2());
+var leadSchema = new import_mongoose8.Schema(
   {
-    organizationId: { type: import_mongoose7.Schema.Types.ObjectId, ref: "Organization", required: true },
-    owner: { type: import_mongoose7.Schema.Types.ObjectId, ref: "User", required: true },
+    organizationId: { type: import_mongoose8.Schema.Types.ObjectId, ref: "Organization", required: true },
+    owner: { type: import_mongoose8.Schema.Types.ObjectId, ref: "User", required: true },
     name: { type: String, required: true, trim: true, maxlength: 100 },
     email: { type: String, required: true, lowercase: true, trim: true, maxlength: 200 },
     phone: { type: String, default: "", trim: true, maxlength: 40 },
     company: { type: String, required: true, trim: true, maxlength: 120 },
     source: { type: String, enum: LEAD_SOURCES, default: "Website" },
     status: { type: String, enum: LEAD_STATUSES, default: "new" },
-    notes: { type: String, default: "", maxlength: 500 }
+    notes: { type: String, default: "", maxlength: 500 },
+    convertedAt: { type: Date, default: null },
+    convertedCustomerId: { type: import_mongoose8.Schema.Types.ObjectId, ref: "Customer", default: null }
   },
   { timestamps: true, toJSON: jsonOptions }
 );
 leadSchema.index({ organizationId: 1, createdAt: -1 });
 leadSchema.index({ organizationId: 1, status: 1 });
 leadSchema.index({ organizationId: 1, owner: 1, createdAt: -1 });
-var Lead = (0, import_mongoose7.model)("Lead", leadSchema);
+var Lead = (0, import_mongoose8.model)("Lead", leadSchema);
 
 // src/utils/objectId.ts
-var import_mongoose8 = __toESM(require_mongoose2());
-var oid = (id) => new import_mongoose8.Types.ObjectId(id);
+var import_mongoose9 = __toESM(require_mongoose2());
+var oid = (id) => new import_mongoose9.Types.ObjectId(id);
 var escapeRegex2 = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // src/repositories/tenantRepository.ts
 var TenantRepository = class {
-  constructor(model7, organizationId) {
-    this.model = model7;
+  constructor(model8, organizationId) {
+    this.model = model8;
     this.organizationId = organizationId;
   }
   /** Spread first, tenant last: a caller-supplied organizationId can never win. */
@@ -118804,6 +118853,9 @@ var TenantRepository = class {
   deleteMany(filter) {
     return this.model.deleteMany(this.scope(filter));
   }
+  updateMany(filter = {}, update) {
+    return this.model.updateMany(this.scope(filter), update);
+  }
   aggregate(pipeline) {
     return this.model.aggregate([{ $match: { organizationId: this.organizationId } }, ...pipeline]);
   }
@@ -118814,6 +118866,7 @@ function repositoriesFor(organizationId) {
   const id = oid(organizationId);
   return {
     leads: new TenantRepository(Lead, id),
+    customers: new TenantRepository(Customer, id),
     followUps: new TenantRepository(FollowUp, id),
     activities: new TenantRepository(Activity, id),
     users: new TenantRepository(User, id),
@@ -118894,16 +118947,16 @@ activityRoutes.get("/", requirePermission("activity:view"), validate2(activityQu
 var import_express2 = __toESM(require_express2());
 
 // src/models/Organization.ts
-var import_mongoose9 = __toESM(require_mongoose2());
-var organizationSchema = new import_mongoose9.Schema(
+var import_mongoose10 = __toESM(require_mongoose2());
+var organizationSchema = new import_mongoose10.Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 120 },
     plan: { type: String, enum: PLANS, default: "free" },
-    createdBy: { type: import_mongoose9.Schema.Types.ObjectId, ref: "User", index: true }
+    createdBy: { type: import_mongoose10.Schema.Types.ObjectId, ref: "User", index: true }
   },
   { timestamps: true, toJSON: jsonOptions }
 );
-var Organization = (0, import_mongoose9.model)("Organization", organizationSchema);
+var Organization = (0, import_mongoose10.model)("Organization", organizationSchema);
 
 // src/controllers/admin.controller.ts
 var userListQuery = external_exports.object({
@@ -119341,11 +119394,12 @@ teamRoutes.delete("/invites/:id", requirePermission("team:invite"), asyncHandler
 var import_express7 = __toESM(require_express2());
 
 // src/services/activity.ts
-var logActivity = (tenant, leadId, type, description) => repositoriesFor(tenant.organizationId).activities.create({
+var logActivity = (tenant, leadId, type, description, customerId) => repositoriesFor(tenant.organizationId).activities.create({
   owner: oid(tenant.userId),
   leadId,
   type,
-  description
+  description,
+  ...customerId ? { customerId } : {}
 });
 function statusChangeEvent(lead, from, to) {
   if (from !== to && to === "converted") return { type: "lead_converted", description: `${lead.name} converted to a customer` };
@@ -119420,6 +119474,68 @@ followUpRoutes.delete("/:id", requirePermission("followup:delete"), asyncHandler
 // src/routes/lead.routes.ts
 var import_express8 = __toESM(require_express2());
 
+// src/services/assignment.service.ts
+async function assertAssignee(tenant, ownerId) {
+  const { users } = repositoriesFor(tenant.organizationId);
+  const user = await users.findOne({ _id: ownerId, isActive: { $ne: false } });
+  if (!user) throw new AppError(404, "That person is not an active member of your team.");
+  return user;
+}
+async function assignLead(tenant, leadId, ownerId) {
+  const assignee = await assertAssignee(tenant, ownerId);
+  const { leads } = repositoriesFor(tenant.organizationId);
+  const lead = await leads.findOne({ _id: leadId, ...ownerScope(tenant) });
+  if (!lead) throw new AppError(404, "Lead not found.");
+  lead.owner = assignee._id;
+  await lead.save();
+  await logActivity(tenant, lead._id, "lead_updated", `${lead.name} was assigned to ${assignee.name}`, lead.convertedCustomerId);
+  return lead;
+}
+
+// src/services/conversion.service.ts
+var isDuplicateKey = (err) => err.code === 11e3;
+async function convertLead(tenant, lead) {
+  const repos = repositoriesFor(tenant.organizationId);
+  if (lead.convertedCustomerId) {
+    const existing = await repos.customers.findById(String(lead.convertedCustomerId));
+    if (existing) return { lead, customer: existing, created: false };
+  }
+  let created = false;
+  let customer = await repos.customers.findOne({ leadId: lead._id });
+  if (!customer) {
+    try {
+      customer = await repos.customers.create({
+        owner: lead.owner,
+        name: lead.name,
+        company: lead.company,
+        email: lead.email,
+        phone: lead.phone,
+        source: lead.source,
+        notes: lead.notes,
+        leadId: lead._id
+      });
+      created = true;
+    } catch (err) {
+      if (!isDuplicateKey(err)) throw err;
+      customer = await repos.customers.findOne({ leadId: lead._id });
+    }
+  }
+  if (!customer) throw new AppError(500, "Could not turn this lead into a customer. Try again.");
+  lead.status = "converted";
+  lead.convertedAt = lead.convertedAt ?? /* @__PURE__ */ new Date();
+  lead.convertedCustomerId = customer._id;
+  await lead.save();
+  if (created) await logActivity(tenant, lead._id, "lead_converted", `${lead.name} converted to a customer`);
+  await repos.activities.updateMany({ leadId: lead._id }, { customerId: customer._id });
+  return { lead, customer, created };
+}
+async function convertLeadById(tenant, id) {
+  const { leads } = repositoriesFor(tenant.organizationId);
+  const lead = await leads.findOne({ _id: id, ...ownerScope(tenant) });
+  if (!lead) throw new AppError(404, "Lead not found.");
+  return convertLead(tenant, lead);
+}
+
 // src/controllers/lead.controller.ts
 var notFound3 = () => new AppError(404, "Lead not found.");
 async function listLeads(req, res) {
@@ -119449,7 +119565,8 @@ async function getLead(req, res) {
 async function createLead(req, res) {
   const tenant = currentTenant(req);
   const { leads } = repositoriesFor(tenant.organizationId);
-  const lead = await leads.create({ ...req.body, owner: oid(tenant.userId) });
+  const body = req.body;
+  const lead = await leads.create({ ...body, status: body.status === "converted" ? "new" : body.status, owner: oid(tenant.userId) });
   await logActivity(tenant, lead._id, "lead_created", `${lead.name} was added as a new lead`);
   res.status(201).json({ lead });
 }
@@ -119458,11 +119575,20 @@ async function updateLead(req, res) {
   const { leads } = repositoriesFor(tenant.organizationId);
   const lead = await leads.findOne({ _id: String(req.params.id), ...ownerScope(tenant) });
   if (!lead) throw notFound3();
+  const body = req.body;
   const previous = lead.status;
-  lead.set(req.body);
+  if (previous === "converted" && body.status !== "converted") {
+    throw new AppError(409, "This lead is already a customer and can\xE2\u20AC\u2122t go back to being a lead.");
+  }
+  const wantsConversion = previous !== "converted" && body.status === "converted";
+  lead.set(wantsConversion ? { ...body, status: previous } : body);
   await lead.save();
-  const event = statusChangeEvent(lead, previous, lead.status);
-  await logActivity(tenant, lead._id, event.type, event.description);
+  if (wantsConversion) {
+    await convertLead(tenant, lead);
+  } else {
+    const event = statusChangeEvent(lead, previous, lead.status);
+    await logActivity(tenant, lead._id, event.type, event.description, lead.convertedCustomerId);
+  }
   res.json({ lead });
 }
 async function removeLeads(tenant, ids) {
@@ -119472,7 +119598,8 @@ async function removeLeads(tenant, ids) {
   if (leadIds.length === 0) return 0;
   await Promise.all([
     repos.followUps.deleteMany({ leadId: { $in: leadIds } }),
-    repos.activities.deleteMany({ leadId: { $in: leadIds } }),
+    // Activity already linked to a customer is that customer's history, so it stays.
+    repos.activities.deleteMany({ leadId: { $in: leadIds }, customerId: null }),
     repos.leads.deleteMany({ _id: { $in: leadIds } })
   ]);
   return leadIds.length;
@@ -119487,20 +119614,42 @@ async function bulkUpdateStatus(req, res) {
   const { leads } = repositoriesFor(tenant.organizationId);
   const { ids, status } = req.body;
   const found = await leads.find({ _id: { $in: ids }, ...ownerScope(tenant) });
+  let updated = 0;
+  let skipped = 0;
   for (const lead of found) {
     const previous = lead.status;
+    if (previous === "converted" && status !== "converted") {
+      skipped += 1;
+      continue;
+    }
+    updated += 1;
     if (previous === status) continue;
+    if (status === "converted") {
+      await convertLead(tenant, lead);
+      continue;
+    }
     lead.status = status;
     await lead.save();
     const event = statusChangeEvent(lead, previous, status);
-    await logActivity(tenant, lead._id, event.type, event.description);
+    await logActivity(tenant, lead._id, event.type, event.description, lead.convertedCustomerId);
   }
-  res.json({ updated: found.length });
+  res.json({ updated, skipped });
 }
 async function bulkDelete(req, res) {
   const deleted = await removeLeads(currentTenant(req), req.body.ids);
   res.json({ deleted });
 }
+async function convert(req, res) {
+  const { lead, customer, created } = await convertLeadById(currentTenant(req), String(req.params.id));
+  res.status(created ? 201 : 200).json({ lead, customer });
+}
+async function assign(req, res) {
+  const { ownerId } = req.body;
+  res.json({ lead: await assignLead(currentTenant(req), String(req.params.id), ownerId) });
+}
+
+// src/schemas/assign.schema.ts
+var assignSchema = external_exports.object({ ownerId: objectId });
 
 // src/routes/lead.routes.ts
 var leadRoutes = (0, import_express8.Router)();
@@ -119510,16 +119659,158 @@ leadRoutes.patch("/bulk/status", requirePermission("lead:bulk"), validate2(bulkS
 leadRoutes.delete("/bulk", requirePermission("lead:bulk"), validate2(bulkDeleteSchema), asyncHandler(bulkDelete));
 leadRoutes.get("/:id", requirePermission("lead:view"), asyncHandler(getLead));
 leadRoutes.put("/:id", requirePermission("lead:edit"), validate2(leadBodySchema), asyncHandler(updateLead));
+leadRoutes.post("/:id/convert", requirePermission("lead:convert"), asyncHandler(convert));
+leadRoutes.patch("/:id/assign", requirePermission("lead:assign"), validate2(assignSchema), asyncHandler(assign));
 leadRoutes.delete("/:id", requirePermission("lead:delete"), asyncHandler(deleteLead));
 
+// src/routes/customer.routes.ts
+var import_express9 = __toESM(require_express2());
+
+// src/services/customer.service.ts
+var notFound4 = () => new AppError(404, "Customer not found.");
+var visible = (tenant) => ({ ...ownerScope(tenant), deletedAt: null });
+async function load(tenant, id) {
+  const { customers } = repositoriesFor(tenant.organizationId);
+  const customer = await customers.findOne({ _id: id, ...visible(tenant) });
+  if (!customer) throw notFound4();
+  return customer;
+}
+async function listCustomers(tenant, query) {
+  const { customers } = repositoriesFor(tenant.organizationId);
+  const { q, tag, owner: owner2, sort, order, page, limit } = query;
+  const rx = q ? new RegExp(escapeRegex2(q), "i") : null;
+  const clauses = [visible(tenant)];
+  if (tag) clauses.push({ tags: tag.toLowerCase() });
+  if (owner2) clauses.push({ owner: oid(owner2) });
+  if (rx) clauses.push({ $or: [{ name: rx }, { email: rx }, { company: rx }, { tags: rx }] });
+  const filter = clauses.length === 1 ? clauses[0] : { $and: clauses };
+  const [data, total] = await Promise.all([
+    customers.find(filter).sort({ [sort]: order === "asc" ? 1 : -1, _id: -1 }).skip((page - 1) * limit).limit(limit),
+    customers.count(filter)
+  ]);
+  return { data, meta: { total, page, limit, totalPages: Math.max(1, Math.ceil(total / limit)) } };
+}
+var getCustomer = (tenant, id) => load(tenant, id);
+async function createCustomer(tenant, body) {
+  const { customers } = repositoriesFor(tenant.organizationId);
+  return customers.create({ ...body, owner: oid(tenant.userId) });
+}
+async function updateCustomer(tenant, id, body) {
+  const customer = await load(tenant, id);
+  customer.set(body);
+  await customer.save();
+  return customer;
+}
+async function deleteCustomer(tenant, id) {
+  const customer = await load(tenant, id);
+  customer.deletedAt = /* @__PURE__ */ new Date();
+  await customer.save();
+}
+async function assignCustomer(tenant, id, ownerId) {
+  const assignee = await assertAssignee(tenant, ownerId);
+  const customer = await load(tenant, id);
+  customer.owner = assignee._id;
+  await customer.save();
+  return customer;
+}
+async function listTags(tenant) {
+  const { customers } = repositoriesFor(tenant.organizationId);
+  const rows = await customers.aggregate([
+    { $match: visible(tenant) },
+    { $unwind: "$tags" },
+    { $group: { _id: "$tags", count: { $sum: 1 } } },
+    { $sort: { _id: 1 } },
+    { $limit: 100 }
+  ]);
+  return rows.map((r) => ({ tag: r._id, count: r.count }));
+}
+async function getTimeline(tenant, id, limit) {
+  const customer = await load(tenant, id);
+  const { activities } = repositoriesFor(tenant.organizationId);
+  return activities.find({ customerId: customer._id }).sort({ createdAt: -1 }).limit(limit);
+}
+
+// src/controllers/customer.controller.ts
+async function listCustomers2(req, res) {
+  res.json(await listCustomers(currentTenant(req), res.locals.query));
+}
+async function listTags2(req, res) {
+  res.json({ data: await listTags(currentTenant(req)) });
+}
+async function getCustomer2(req, res) {
+  res.json({ customer: await getCustomer(currentTenant(req), String(req.params.id)) });
+}
+async function getTimeline2(req, res) {
+  const { limit } = res.locals.query;
+  res.json({ data: await getTimeline(currentTenant(req), String(req.params.id), limit) });
+}
+async function createCustomer2(req, res) {
+  res.status(201).json({ customer: await createCustomer(currentTenant(req), req.body) });
+}
+async function updateCustomer2(req, res) {
+  res.json({ customer: await updateCustomer(currentTenant(req), String(req.params.id), req.body) });
+}
+async function assignCustomer2(req, res) {
+  const { ownerId } = req.body;
+  res.json({ customer: await assignCustomer(currentTenant(req), String(req.params.id), ownerId) });
+}
+async function deleteCustomer2(req, res) {
+  await deleteCustomer(currentTenant(req), String(req.params.id));
+  res.status(204).end();
+}
+
+// src/schemas/customer.schema.ts
+var emailOrBlank = external_exports.union([external_exports.literal(""), external_exports.string().trim().toLowerCase().email("Enter a valid email.").max(200)]).default("");
+var phone = external_exports.string().trim().max(40).regex(/^$|^[+\d][\d\s().-]{6,}$/, "Use digits, spaces, and an optional leading +.").default("");
+var contactSchema2 = external_exports.object({
+  name: external_exports.string().trim().min(1, "Enter the contact\xE2\u20AC\u2122s name.").max(100),
+  email: emailOrBlank,
+  phone,
+  title: external_exports.string().trim().max(80).default("")
+});
+var tagsSchema = external_exports.array(external_exports.string().trim().min(1).max(30)).max(20, "Use 20 tags or fewer.").default([]).transform((tags) => [...new Set(tags.map((t) => t.toLowerCase()))]);
+var customerBodySchema = external_exports.object({
+  name: external_exports.string().trim().min(2, "Enter the customer\xE2\u20AC\u2122s full name.").max(100),
+  company: external_exports.string().trim().max(120).default(""),
+  email: emailOrBlank,
+  phone,
+  source: external_exports.enum(LEAD_SOURCES).default("Website"),
+  tags: tagsSchema,
+  notes: external_exports.string().max(1e3, "Keep notes under 1000 characters.").default(""),
+  contacts: external_exports.array(contactSchema2).max(20, "Use 20 contacts or fewer.").default([])
+});
+var customerQuerySchema = external_exports.object({
+  q: external_exports.string().trim().max(100).optional(),
+  tag: external_exports.string().trim().max(30).optional(),
+  owner: objectId.optional(),
+  sort: external_exports.enum(["name", "company", "createdAt"]).default("createdAt"),
+  order: external_exports.enum(["asc", "desc"]).default("desc"),
+  page: external_exports.coerce.number().int().min(1).default(1),
+  limit: external_exports.coerce.number().int().min(1).max(100).default(10)
+});
+var timelineQuerySchema = external_exports.object({
+  limit: external_exports.coerce.number().int().min(1).max(100).default(50)
+});
+
+// src/routes/customer.routes.ts
+var customerRoutes = (0, import_express9.Router)();
+customerRoutes.get("/", requirePermission("customer:view"), validate2(customerQuerySchema, "query"), asyncHandler(listCustomers2));
+customerRoutes.get("/tags", requirePermission("customer:view"), asyncHandler(listTags2));
+customerRoutes.post("/", requirePermission("customer:create"), validate2(customerBodySchema), asyncHandler(createCustomer2));
+customerRoutes.get("/:id", requirePermission("customer:view"), asyncHandler(getCustomer2));
+customerRoutes.get("/:id/timeline", requirePermission("customer:view"), validate2(timelineQuerySchema, "query"), asyncHandler(getTimeline2));
+customerRoutes.put("/:id", requirePermission("customer:edit"), validate2(customerBodySchema), asyncHandler(updateCustomer2));
+customerRoutes.patch("/:id/assign", requirePermission("customer:assign"), validate2(assignSchema), asyncHandler(assignCustomer2));
+customerRoutes.delete("/:id", requirePermission("customer:delete"), asyncHandler(deleteCustomer2));
+
 // src/app.ts
-var app = (0, import_express9.default)();
+var app = (0, import_express10.default)();
 app.set("trust proxy", 1);
 app.use(helmet());
 app.use((0, import_cors.default)({ origin: env.CLIENT_ORIGIN }));
-app.use(import_express9.default.json({ limit: "100kb" }));
+app.use(import_express10.default.json({ limit: "100kb" }));
 app.use(lib_default({ windowMs: 15 * 60 * 1e3, limit: 600, standardHeaders: true, legacyHeaders: false }));
-var api = (0, import_express9.Router)();
+var api = (0, import_express10.Router)();
 api.get("/health", (_req, res) => {
   res.json({ status: "ok" });
 });
@@ -119530,6 +119821,7 @@ api.use("/auth", authRoutes);
 api.use("/invites", inviteRoutes);
 api.use("/team", requireAuth, teamRoutes);
 api.use("/leads", requireAuth, leadRoutes);
+api.use("/customers", requireAuth, customerRoutes);
 api.use("/follow-ups", requireAuth, followUpRoutes);
 api.use("/activities", requireAuth, activityRoutes);
 api.use("/analytics", requireAuth, analyticsRoutes);
