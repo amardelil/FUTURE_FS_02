@@ -15,6 +15,7 @@ import { inviteRoutes } from './routes/invite.routes.js'
 import { teamRoutes } from './routes/team.routes.js'
 import { followUpRoutes } from './routes/followUp.routes.js'
 import { leadRoutes } from './routes/lead.routes.js'
+import { customerRoutes } from './routes/customer.routes.js'
 
 export const app = express()
 
@@ -36,6 +37,7 @@ api.use('/auth', authRoutes)
 api.use('/invites', inviteRoutes)
 api.use('/team', requireAuth, teamRoutes)
 api.use('/leads', requireAuth, leadRoutes)
+api.use('/customers', requireAuth, customerRoutes)
 api.use('/follow-ups', requireAuth, followUpRoutes)
 api.use('/activities', requireAuth, activityRoutes)
 api.use('/analytics', requireAuth, analyticsRoutes)
