@@ -76,7 +76,7 @@ export interface CustomersCopy {
 }
 
 export interface Copy {
-  customers: CustomersCopy
+  customers: CustomersCopy,
   team: TeamCopy
   brand: { name: string; tagline: string }
   nav: {
@@ -85,7 +85,7 @@ export interface Copy {
     plan: string; help: string; settings: string; hideSidebar: string; showSidebar: string
   }
   common: {
-    addProspect: string addCustomer: string; viewReports: string; searchCustomers: string }
+    addProspect: string; addCustomer: string; viewReports: string; searchCustomers: string }
   summary: { welcomeBadge: string; heroTitle: string; heroBody: string }
   status: Record<LeadStatus, string>
   statusHelp: Record<LeadStatus, string>
