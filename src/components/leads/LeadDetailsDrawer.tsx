@@ -1,4 +1,7 @@
-import { Building2, CalendarPlus, Mail, Pencil, Phone, Tag, Trash2, UserCircle } from 'lucide-react'
+import { Building2, CalendarPlus, Mail, Pencil, Phone, Tag, Trash2, UserCircle , UserCheck } from 'lucide-react'
+import { useLanguage } from '@/context/LanguageContext'
+import { useUi } from '@/context/UiContext'
+import { useMembers } from '@/hooks/useMembers'
 import { usePermission } from '@/hooks/usePermission'
 import { Overlay } from '@/components/ui/Overlay'
 import { Avatar } from '@/components/ui/Avatar'
@@ -33,7 +36,7 @@ const Section = ({ title, action, children }: { title: string; action?: ReactNod
 
 export function LeadDetailsDrawer({ lead, followUps, activities, onClose, onEdit, onDelete }: Props) {
   const { can } = usePermission()
-  const { toggleFollowUp, deleteFollowUp, addFollowUp } = useCrm()
+  const { toggleFollowUp, deleteFollowUp, addFollowUp , convertLead, assignLead } = useCrm()
   const [scheduling, setScheduling] = useState(false)
   useEffect(() => setScheduling(false), [lead?.id])
 
