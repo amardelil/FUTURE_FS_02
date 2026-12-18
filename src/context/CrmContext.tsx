@@ -19,6 +19,8 @@ interface CrmValue {
   addFollowUp: (input: FollowUpInput) => Promise<boolean>
   toggleFollowUp: (id: string) => Promise<boolean>
   deleteFollowUp: (id: string) => Promise<boolean>
+  convertLead: (id: string) => Promise<boolean>
+  assignLead: (id: string, ownerId: string) => Promise<boolean>
 }
 
 const CrmContext = createContext<CrmValue | null>(null)
@@ -67,7 +69,20 @@ export function CrmProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => { void load() }, [load])
 
-  const refreshActivities = useCallback(async () => {
+  
+  const convertLead = useCallback((id: string) => run(async () => {
+    const { lead } = await api.post<{ lead: Lead }>(`/leads/${id}/convert`)
+    setLeads((prev) => prev.map((l) => (l.id === id ? lead : l)))
+    await refreshActivities()
+  }), [run, refreshActivities])
+
+  const assignLead = useCallback((id: string, ownerId: string) => run(async () => {
+    const { lead } = await api.patch<{ lead: Lead }>(`/leads/${id}/assign`, { ownerId })
+    setLeads((prev) => prev.map((l) => (l.id === id ? lead : l)))
+    await refreshActivities()
+  }), [run, refreshActivities])
+
+const refreshActivities = useCallback(async () => {
     try {
       setActivities((await api.get<{ data: Activity[] }>('/activities?limit=100')).data)
     } catch { /* the timeline refreshes on the next successful action */ }
