@@ -21,6 +21,8 @@ export function Header() {
   const navLabel: Record<string, string> = {
     summary: t.nav.summary, customers: t.nav.customers, reminders: t.nav.reminders, reports: t.nav.reports,
     plan: t.nav.plan, guide: t.nav.help, settings: t.nav.settings,
+    leads: t.nav.prospects,
+    customers: t.nav.customers,
     team: t.team.title
   }
   const title = navLabel[route] ?? t.nav.summary
@@ -63,8 +65,8 @@ export function Header() {
           )}
         </Popover>
 
-        <Button variant="primary" onClick={() => openLeadForm()} aria-label={t.common.addCustomer}>
-          <Plus className="size-4" aria-hidden="true" /><span className="hidden sm:inline">{t.common.addCustomer}</span>
+        <Button variant="primary" onClick={() => openLeadForm()} aria-label={t.common.addProspect}>
+          <Plus className="size-4" aria-hidden="true" /><span className="hidden sm:inline">{t.common.addProspect}</span>
         </Button>
 
         <Popover label="Account menu" trigger={<Avatar name={user?.name ?? ''} />}>
