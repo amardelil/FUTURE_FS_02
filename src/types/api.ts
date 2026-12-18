@@ -34,3 +34,28 @@ export interface TeamInvite {
   expiresAt: string
   createdAt: string
 }
+
+export interface CustomerContact {
+  name: string
+  email: string
+  phone: string
+  title: string
+}
+
+export interface Customer {
+  id: string
+  ownerId: string
+  name: string
+  company: string
+  email: string
+  phone: string
+  source: string
+  tags: string[]
+  notes: string
+  contacts: CustomerContact[]
+  leadId?: string
+  createdAt: string
+  updatedAt: string
+}
+
+export type CustomerInput = Pick<Customer, 'name' | 'company' | 'email' | 'phone' | 'tags' | 'notes' | 'contacts'>
