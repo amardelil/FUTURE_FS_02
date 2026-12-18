@@ -56,6 +56,10 @@ export class TenantRepository<T extends Tenanted> {
     return this.model.deleteMany(this.scope(filter))
   }
 
+  updateMany(filter: Record<string, unknown> = {}, update: UpdateQuery<T>) {
+    return this.model.updateMany(this.scope(filter), update)
+  }
+
   aggregate<R>(pipeline: PipelineStage[]) {
     return this.model.aggregate<R>([{ $match: { organizationId: this.organizationId } }, ...pipeline])
   }
