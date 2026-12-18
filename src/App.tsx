@@ -9,6 +9,7 @@ import { AcceptInvitePage } from '@/pages/AcceptInvitePage'
 import { TeamPage } from '@/pages/TeamPage'
 import { FollowUpsPage } from '@/pages/FollowUpsPage'
 import { LeadsPage } from '@/pages/LeadsPage'
+import { CustomersPage } from '@/pages/CustomersPage'
 import { OverviewPage } from '@/pages/OverviewPage'
 import { SettingsPage } from '@/pages/SettingsPage'
 import { PlanPage } from '@/pages/PlanPage'
@@ -31,7 +32,8 @@ function Content() {
   }
 
   switch (route) {
-    case 'customers': return <LeadsPage />
+    case 'leads': return <LeadsPage />
+    case 'customers': return <CustomersPage />
     case 'reminders': return <FollowUpsPage />
     case 'reports': return <AnalyticsPage />
     case 'plan': return <PlanPage />
