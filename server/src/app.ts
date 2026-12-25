@@ -8,6 +8,8 @@ import { requireAdmin } from './middleware/admin.js'
 import { requireAuth } from './middleware/auth.js'
 import { errorHandler, notFound } from './middleware/errorHandler.js'
 import { activityRoutes } from './routes/activity.routes.js'
+import { taskRoutes } from './routes/task.routes.js'
+import { notificationRoutes } from './routes/notification.routes.js'
 import { adminRoutes } from './routes/admin.routes.js'
 import { analyticsRoutes } from './routes/analytics.routes.js'
 import { authRoutes } from './routes/auth.routes.js'
@@ -44,6 +46,8 @@ api.use('/deals', requireAuth, dealRoutes)
 api.use('/pipeline', requireAuth, pipelineRoutes)
 api.use('/follow-ups', requireAuth, followUpRoutes)
 api.use('/activities', requireAuth, activityRoutes)
+api.use('/tasks', requireAuth, taskRoutes)
+api.use('/notifications', requireAuth, notificationRoutes)
 api.use('/analytics', requireAuth, analyticsRoutes)
 api.use('/admin', requireAuth, requireAdmin, adminRoutes)
 
