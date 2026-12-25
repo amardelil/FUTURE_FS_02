@@ -1,4 +1,5 @@
 import { Bell, LogOut, Menu, Plus, Settings, User } from 'lucide-react'
+import { NotificationsBell } from '@/components/layout/NotificationsBell'
 import { useAuth } from '@/context/AuthContext'
 import { useCrm } from '@/context/CrmContext'
 import { useUi } from '@/context/UiContext'
@@ -18,7 +19,8 @@ export function Header() {
   const { t } = useLanguage()
   const overdue = groupFollowUps(followUps).overdue
   
-  const navLabel: Record<string, string> = { deals: t.deals.title,
+  const navLabel: Record<string, string> = {
+    tasks: t.tasks.title, deals: t.deals.title,
     summary: t.nav.summary, reminders: t.nav.reminders, reports: t.nav.reports,
     plan: t.nav.plan, guide: t.nav.help, settings: t.nav.settings,
 leads: t.nav.prospects,
@@ -43,7 +45,8 @@ customers: t.nav.customers,
           className="hidden w-56 sm:block lg:w-72"
         />
 
-        <div className="hidden sm:block"><LanguageToggle /></div>
+        <div className="hidden sm:block"><NotificationsBell />
+          <LanguageToggle /></div>
 
         <Popover label="Notifications" width="w-80" trigger={
           <span className="relative flex size-9 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100">
