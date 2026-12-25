@@ -1,4 +1,4 @@
-import { BarChart3, CheckSquare, CreditCard, HelpCircle, LayoutDashboard, Settings, Users, ShieldCheck , Building2 } from 'lucide-react'
+import { BarChart3, CheckSquare, CreditCard, HelpCircle, LayoutDashboard, Settings, Users, ShieldCheck , Building2, Briefcase } from 'lucide-react'
 import { usePermission } from '@/hooks/usePermission'
 import { useUi } from '@/context/UiContext'
 import { useLanguage } from '@/context/LanguageContext'
@@ -17,6 +17,7 @@ export function Sidebar() {
     { id: 'summary', label: t.nav.summary, icon: LayoutDashboard },
     { id: 'leads', label: t.nav.prospects, icon: Users },
     { id: 'customers', label: t.nav.customers, icon: Building2 },
+    { id: 'deals' as const, label: 'Deals', icon: Briefcase },
     { id: 'reminders', label: t.nav.reminders, icon: CheckSquare },
     { id: 'reports', label: t.nav.reports, icon: BarChart3 },
     { id: 'plan', label: t.nav.plan, icon: CreditCard },

@@ -16,6 +16,7 @@ import { PlanPage } from '@/pages/PlanPage'
 import { HelpPage } from '@/pages/HelpPage'
 import { WelcomeModal } from '@/components/layout/WelcomeModal'
 import { AdminPage } from '@/pages/AdminPage'
+import { DealsPage } from '@/pages/DealsPage'
 
 function Content() {
   const { loading, loadError, reload } = useCrm()
@@ -33,6 +34,7 @@ function Content() {
 
   switch (route) {
     case 'leads': return <LeadsPage />
+    case 'deals': return <DealsPage />
     case 'customers': return <CustomersPage />
     case 'reminders': return <FollowUpsPage />
     case 'reports': return <AnalyticsPage />

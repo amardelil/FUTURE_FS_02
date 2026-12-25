@@ -18,7 +18,7 @@ export function Header() {
   const { t } = useLanguage()
   const overdue = groupFollowUps(followUps).overdue
   
-  const navLabel: Record<string, string> = {
+  const navLabel: Record<string, string> = { deals: t.deals.title,
     summary: t.nav.summary, reminders: t.nav.reminders, reports: t.nav.reports,
     plan: t.nav.plan, guide: t.nav.help, settings: t.nav.settings,
 leads: t.nav.prospects,
