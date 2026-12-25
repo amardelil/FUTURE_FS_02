@@ -12,3 +12,10 @@ export const PLANS = ['free', 'pro'] as const
 
 export type Plan = (typeof PLANS)[number]
 export { ORG_ROLES, type OrgRole } from './permissions.js'
+
+export const CURRENCIES = ['ETB', 'USD', 'EUR'] as const
+export const DEFAULT_CURRENCY = 'ETB'
+export const DEAL_STATUSES = ['open', 'won', 'lost'] as const
+
+export type Currency = (typeof CURRENCIES)[number]
+export type DealStatus = (typeof DEAL_STATUSES)[number]

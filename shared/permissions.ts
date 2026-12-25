@@ -14,6 +14,13 @@ export const PERMISSIONS = [
   'customer:edit',
   'customer:delete',
   'customer:assign',
+  'deal:view',
+  'deal:create',
+  'deal:edit',
+  'deal:delete',
+  'deal:assign',
+  'pipeline:manage',
+
   'followup:view',
   'followup:create',
   'followup:edit',
@@ -33,6 +40,10 @@ export const PERMISSIONS = [
 export type Permission = (typeof PERMISSIONS)[number]
 
 const rep: Permission[] = [
+  'deal:view',
+  'deal:create',
+  'deal:edit',
+
   'lead:view',
   'lead:create',
   'lead:edit',
@@ -50,6 +61,9 @@ const rep: Permission[] = [
 ]
 
 const manager: Permission[] = [
+  'deal:delete',
+  'deal:assign',
+
   ...rep,
   'lead:delete',
   'lead:assign',
@@ -61,7 +75,7 @@ const manager: Permission[] = [
   'data:export',
 ]
 
-const admin: Permission[] = [...manager, 'team:invite', 'team:manage', 'audit:view', 'org:edit']
+const admin: Permission[] = [...manager, 'team:invite', 'team:manage', 'audit:view', 'org:edit', 'pipeline:manage']
 
 const owner: Permission[] = [...admin, 'billing:manage']
 
