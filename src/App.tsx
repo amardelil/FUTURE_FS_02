@@ -10,6 +10,7 @@ import { TeamPage } from '@/pages/TeamPage'
 import { FollowUpsPage } from '@/pages/FollowUpsPage'
 import { LeadsPage } from '@/pages/LeadsPage'
 import { CustomersPage } from '@/pages/CustomersPage'
+import { TasksPage } from '@/pages/TasksPage'
 import { OverviewPage } from '@/pages/OverviewPage'
 import { SettingsPage } from '@/pages/SettingsPage'
 import { PlanPage } from '@/pages/PlanPage'
@@ -37,6 +38,7 @@ function Content() {
     case 'deals': return <DealsPage />
     case 'customers': return <CustomersPage />
     case 'reminders': return <FollowUpsPage />
+    case 'tasks': return <TasksPage />
     case 'reports': return <AnalyticsPage />
     case 'plan': return <PlanPage />
     case 'guide': return <HelpPage />
