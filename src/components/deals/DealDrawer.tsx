@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { DealActivitySection } from '@/components/deals/DealActivitySection'
 import { Pencil, RotateCcw, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Overlay } from '@/components/ui/Overlay'
@@ -147,6 +148,8 @@ export function DealDrawer({ dealId, reloadKey, stages, onClose, onEdit, onDelet
           )}
         </div>
       )}
-    </Overlay>
+    
+        {deal && <DealActivitySection dealId={deal.id} dealTitle={deal.title} />}
+      </Overlay>
   )
 }
