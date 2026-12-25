@@ -1,4 +1,4 @@
-export type RouteId = 'deals' | 'leads' | 'summary' | 'customers' | 'reminders' | 'reports' | 'plan' | 'guide' | 'settings'| 'admin' | 'team'
+export type RouteId = 'tasks' | 'deals' | 'leads' | 'summary' | 'customers' | 'reminders' | 'reports' | 'plan' | 'guide' | 'settings'| 'admin' | 'team'
 
 export type LeadStatus = 'new' | 'contacted' | 'converted'
 export type LeadSource = 'Website' | 'Referral' | 'LinkedIn' | 'Cold email' | 'Event' | 'Social media'
