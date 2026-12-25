@@ -3,6 +3,7 @@ import { repositoriesFor } from '../repositories/index.js'
 import { AppError } from '../utils/AppError.js'
 import { ownerScope } from './access.js'
 import { logActivity } from './activity.js'
+import { notify } from './notification.service.js'
 
 /** The assignee must be an active member of the same organization. */
 export async function assertAssignee(tenant: Tenant, ownerId: string) {
@@ -21,5 +22,6 @@ export async function assignLead(tenant: Tenant, leadId: string, ownerId: string
   lead.owner = assignee._id
   await lead.save()
   await logActivity(tenant, lead._id, 'lead_updated', `${lead.name} was assigned to ${assignee.name}`, lead.convertedCustomerId)
+  await notify(tenant, String(assignee._id), { kind: 'lead_assigned', subject: lead.name, refType: 'lead', refId: lead._id })
   return lead
 }
