@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { HistoryTimeline } from '@/components/history/HistoryTimeline'
+import { LogActivityForm } from '@/components/history/LogActivityForm'
+import { TasksSection } from '@/components/tasks/TasksSection'
 import { Building2, Mail, Pencil, Phone, Trash2, Plus } from 'lucide-react'
-import { ActivityTimeline } from '@/components/activity/ActivityTimeline'
 import { Avatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
 import { Overlay } from '@/components/ui/Overlay'
@@ -162,7 +164,11 @@ export function CustomerDrawer({ customerId, reloadKey, onClose, onEdit, onDelet
             )}
           </Section>
           <Section title={c.fields.notes}><p className="whitespace-pre-wrap text-sm text-slate-600">{customer.notes || '-'}</p></Section>
-          <Section title={c.timeline}><ActivityTimeline activities={timeline} emptyText={c.noTimeline} /></Section>
+          <Section title={c.timeline}><LogActivityForm customerId={customer.id} onLogged={() => { void load(); onChanged() }} />
+            <HistoryTimeline entries={timeline as unknown as import('@/types/api').TimelineEntry[]} emptyText={c.noTimeline} onDeleted={() => { void load(); onChanged() }} />
+          </Section>
+          <Section title={t.tasks.section}>
+            <TasksSection customerId={customer.id} linkLabel={customer.name} onChanged={() => { void load(); onChanged() }} /></Section>
         </>
       )}
     {customer && (
