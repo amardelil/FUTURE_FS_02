@@ -1,5 +1,6 @@
 import { Activity } from '../models/Activity.js'
 import { Customer } from '../models/Customer.js'
+import { Deal } from '../models/Deal.js'
 import { FollowUp } from '../models/FollowUp.js'
 import { Invite } from '../models/Invite.js'
 import { Lead } from '../models/Lead.js'
@@ -12,6 +13,7 @@ export function repositoriesFor(organizationId: string) {
   return {
     leads: new TenantRepository(Lead, id),
     customers: new TenantRepository(Customer, id),
+    deals: new TenantRepository(Deal, id),
     followUps: new TenantRepository(FollowUp, id),
     activities: new TenantRepository(Activity, id),
     users: new TenantRepository(User, id),
@@ -21,3 +23,4 @@ export function repositoriesFor(organizationId: string) {
 
 export type Repositories = ReturnType<typeof repositoriesFor>
 export type LeadDoc = NonNullable<Awaited<ReturnType<Repositories['leads']['findOne']>>>
+export type DealDoc = NonNullable<Awaited<ReturnType<Repositories['deals']['findOne']>>>
