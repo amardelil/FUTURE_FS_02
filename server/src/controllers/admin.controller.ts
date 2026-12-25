@@ -5,6 +5,8 @@ import { currentUserId } from '../middleware/auth.js'
 import { Activity } from '../models/Activity.js'
 import { FollowUp } from '../models/FollowUp.js'
 import { Invite } from '../models/Invite.js'
+import { Notification } from '../models/Notification.js'
+import { Task } from '../models/Task.js'
 import { Lead } from '../models/Lead.js'
 import { Organization } from '../models/Organization.js'
 import { User } from '../models/User.js'
@@ -69,6 +71,8 @@ export async function deleteUser(req: Request, res: Response) {
       FollowUp.deleteMany({ organizationId }),
       Activity.deleteMany({ organizationId }),
       Invite.deleteMany({ organizationId }),
+      Task.deleteMany({ organizationId }),
+      Notification.deleteMany({ organizationId }),
       User.deleteMany({ organizationId }),
     ])
     await Organization.deleteOne({ _id: organizationId })
@@ -81,7 +85,8 @@ export async function deleteUser(req: Request, res: Response) {
         Deal.updateMany({ owner: target._id }, { owner: owner._id }),
         FollowUp.updateMany({ owner: target._id }, { owner: owner._id }),
         Activity.updateMany({ owner: target._id }, { owner: owner._id }),
-      ])
+        Task.updateMany({ owner: target._id }, { owner: owner._id }),
+        Notification.deleteMany({ userId: target._id }),      ])
     }
     await User.deleteOne({ _id: target._id })
   }
