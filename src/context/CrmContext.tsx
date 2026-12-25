@@ -70,18 +70,6 @@ export function CrmProvider({ children }: { children: ReactNode }) {
   useEffect(() => { void load() }, [load])
 
   
-  const convertLead = useCallback((id: string) => run(async () => {
-    const { lead } = await api.post<{ lead: Lead }>(`/leads/${id}/convert`)
-    setLeads((prev) => prev.map((l) => (l.id === id ? lead : l)))
-    await refreshActivities()
-  }), [run, refreshActivities])
-
-  const assignLead = useCallback((id: string, ownerId: string) => run(async () => {
-    const { lead } = await api.patch<{ lead: Lead }>(`/leads/${id}/assign`, { ownerId })
-    setLeads((prev) => prev.map((l) => (l.id === id ? lead : l)))
-    await refreshActivities()
-  }), [run, refreshActivities])
-
 const refreshActivities = useCallback(async () => {
     try {
       setActivities((await api.get<{ data: Activity[] }>('/activities?limit=100')).data)
@@ -97,6 +85,19 @@ const refreshActivities = useCallback(async () => {
       return false
     }
   }, [showToast])
+
+  const convertLead = useCallback((id: string) => run(async () => {
+    const { lead } = await api.post<{ lead: Lead }>(`/leads/${id}/convert`)
+    setLeads((prev) => prev.map((l) => (l.id === id ? lead : l)))
+    await refreshActivities()
+  }), [run, refreshActivities])
+
+  const assignLead = useCallback((id: string, ownerId: string) => run(async () => {
+    const { lead } = await api.patch<{ lead: Lead }>(`/leads/${id}/assign`, { ownerId })
+    setLeads((prev) => prev.map((l) => (l.id === id ? lead : l)))
+    await refreshActivities()
+  }), [run, refreshActivities])
+
 
   const addLead = useCallback((values: LeadFormValues) => run(async () => {
     const { lead } = await api.post<{ lead: Lead }>('/leads', values)
@@ -144,6 +145,8 @@ const refreshActivities = useCallback(async () => {
 
   const value = useMemo(
     () => ({
+    convertLead,
+    assignLead,
       leads, followUps, activities, loading, loadError, reload: () => { void load() },
       addLead, updateLead, deleteLeads, setStatus, addFollowUp, toggleFollowUp, deleteFollowUp,
     }),
