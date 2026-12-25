@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import { Building2, Mail, Pencil, Phone, Trash2 } from 'lucide-react'
+import { Building2, Mail, Pencil, Phone, Trash2, Plus } from 'lucide-react'
 import { ActivityTimeline } from '@/components/activity/ActivityTimeline'
 import { Avatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
@@ -11,7 +11,9 @@ import { usePermission } from '@/hooks/usePermission'
 import { api } from '@/lib/api'
 import { errorMessage } from '@/lib/errors'
 import type { Activity } from '@/types'
-import type { Customer } from '@/types/api'
+import type { Customer, Deal } from '@/types/api'
+import { DealFormModal } from '@/components/deals/DealFormModal'
+import { formatMoney } from '@/lib/money'
 
 interface Props {
   customerId: string | null
@@ -30,7 +32,7 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 )
 
 export function CustomerDrawer({ customerId, reloadKey, onClose, onEdit, onDelete, onChanged }: Props) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const c = t.customers
   const { showToast } = useUi()
   const { can } = usePermission()
@@ -39,13 +41,17 @@ export function CustomerDrawer({ customerId, reloadKey, onClose, onEdit, onDelet
   const [timeline, setTimeline] = useState<Activity[]>([])
   const [error, setError] = useState<string | null>(null)
 
+  const [deals, setDeals] = useState<Deal[]>([])
+  const [dealFormOpen, setDealFormOpen] = useState(false)
   const load = useCallback(async () => {
     if (!customerId) return
     try {
-      const [profile, history] = await Promise.all([
+      const [profile, history, dealList] = await Promise.all([
         api.get<{ customer: Customer }>(`/customers/${customerId}`),
         api.get<{ data: Activity[] }>(`/customers/${customerId}/timeline`),
+        api.get<{ data: Deal[] }>(`/deals?customerId=${customerId}&limit=20`),
       ])
+      setDeals(dealList.data)
       setCustomer(profile.customer)
       setTimeline(history.data)
       setError(null)
@@ -56,6 +62,7 @@ export function CustomerDrawer({ customerId, reloadKey, onClose, onEdit, onDelet
 
   useEffect(() => {
     setCustomer(null)
+    setDeals([])
     setTimeline([])
     void load()
   }, [load, reloadKey])
@@ -137,9 +144,35 @@ export function CustomerDrawer({ customerId, reloadKey, onClose, onEdit, onDelet
             </Section>
           )}
 
+          <Section title={t.deals.profileTitle}>
+            {deals.length === 0 ? (
+              <p className="text-sm text-slate-500">{t.deals.noDeals}</p>
+            ) : (
+              <ul className="space-y-2">
+                {deals.map((x) => (
+                  <li key={x.id} className="flex items-center justify-between gap-2 rounded-md border border-slate-200 p-2.5 text-sm">
+                    <span className="min-w-0"><span className="block truncate font-medium text-slate-900">{x.title}</span><span className="text-xs text-slate-500">{t.deals.status[x.status]}</span></span>
+                    <span className="font-semibold text-slate-900">{formatMoney(x.value, x.currency, language)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {can('deal:create') && (
+              <Button className="mt-3" onClick={() => setDealFormOpen(true)}><Plus className="size-4" aria-hidden="true" />{t.deals.add}</Button>
+            )}
+          </Section>
           <Section title={c.fields.notes}><p className="whitespace-pre-wrap text-sm text-slate-600">{customer.notes || '-'}</p></Section>
           <Section title={c.timeline}><ActivityTimeline activities={timeline} emptyText={c.noTimeline} /></Section>
         </>
+      )}
+    {customer && (
+        <DealFormModal
+          open={dealFormOpen}
+          deal={null}
+          presetCustomer={{ id: customer.id, name: customer.name }}
+          onClose={() => setDealFormOpen(false)}
+          onSaved={() => { setDealFormOpen(false); void load() }}
+        />
       )}
     </Overlay>
   )
