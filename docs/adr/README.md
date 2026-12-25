@@ -14,6 +14,7 @@ One short file per major decision. Later parts add more.
 | 0008 | Invite tokens and email delivery | Accepted |
 | 0009 | Leads and customers are separate entities | Accepted |
 | 0010 | Deals and pipeline | Accepted |
+| 0011 | Activities, tasks, and notifications | Accepted |
 
 ## Template
 
