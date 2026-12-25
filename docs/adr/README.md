@@ -13,6 +13,7 @@ One short file per major decision. Later parts add more.
 | 0007 | Role-based access control | Accepted |
 | 0008 | Invite tokens and email delivery | Accepted |
 | 0009 | Leads and customers are separate entities | Accepted |
+| 0010 | Deals and pipeline | Accepted |
 
 ## Template
 
