@@ -185,11 +185,13 @@ export const en: Copy = {
   },
   brand: { name: 'CustomerFlow', tagline: 'Every customer matters. Every opportunity grows.' },
   nav: {
+    prospects: 'Prospects',
     summary: 'Summary', customers: 'Customers', reminders: 'Reminders', reports: 'Reports',
     plan: 'My Plan', help: 'Help & Guide', settings: 'Settings',
     hideSidebar: 'Hide sidebar', showSidebar: 'Show sidebar',
   },
-  common: { addCustomer: 'Add Customer', viewReports: 'View Reports', searchCustomers: 'Search customers' },
+  common: {
+    addProspect: 'Add prospect', addCustomer: 'Add Customer', viewReports: 'View Reports', searchCustomers: 'Search customers' },
   summary: {
     welcomeBadge: 'Welcome to your dashboard',
     heroTitle: 'Grow your business, one customer at a time.',
@@ -308,11 +310,13 @@ export const am: Copy = {
   },
   brand: { name: 'CustomerFlow', tagline: 'እያንዳንዱ ደንበኛ ዋጋ አለው። እያንዳንዱ ዕድል ያድጋል።' },
   nav: {
+    prospects: 'ተስፋ ያላቸው ደንበኞች',
     summary: 'ማጠቃለያ', customers: 'ደንበኞች', reminders: 'ማሳሰቢያዎች', reports: 'ሪፖርቶች',
     plan: 'የእኔ እቅድ', help: 'እገዛ እና መመሪያ', settings: 'ቅንብሮች',
     hideSidebar: 'የጎን ምናሌን ደብቅ', showSidebar: 'የጎን ምናሌን አሳይ',
   },
-  common: { addCustomer: 'ደንበኛ ጨምር', viewReports: 'ሪፖርቶችን ይመልከቱ', searchCustomers: 'ደንበኞችን ፈልግ' },
+  common: {
+    addProspect: 'ተስፋ ያለው ደንበኛ ጨምር', addCustomer: 'ደንበኛ ጨምር', viewReports: 'ሪፖርቶችን ይመልከቱ', searchCustomers: 'ደንበኞችን ፈልግ' },
   summary: {
     welcomeBadge: 'ወደ ዳሽቦርድዎ እንኳን ደህና መጡ',
     heroTitle: 'ንግድዎን አንድ ደንበኛ በአንድ ጊዜ ያሳድጉ።',
