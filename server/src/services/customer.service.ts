@@ -5,6 +5,7 @@ import { AppError } from '../utils/AppError.js'
 import { escapeRegex, oid } from '../utils/objectId.js'
 import { ownerScope } from './access.js'
 import { assertAssignee } from './assignment.service.js'
+import { notify } from './notification.service.js'
 
 const notFound = () => new AppError(404, 'Customer not found.')
 
@@ -70,6 +71,7 @@ export async function assignCustomer(tenant: Tenant, id: string, ownerId: string
   const customer = await load(tenant, id)
   customer.owner = assignee._id
   await customer.save()
+  await notify(tenant, String(assignee._id), { kind: 'customer_assigned', subject: customer.name, refType: 'customer', refId: customer._id })
   return customer
 }
 
