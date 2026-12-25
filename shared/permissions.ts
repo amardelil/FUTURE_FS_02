@@ -26,6 +26,13 @@ export const PERMISSIONS = [
   'followup:edit',
   'followup:delete',
   'activity:view',
+  'activity:create',
+  'activity:delete',
+  'task:view',
+  'task:create',
+  'task:edit',
+  'task:delete',
+  'task:assign',
   'analytics:view',
   'team:view',
   'team:invite',
@@ -58,6 +65,11 @@ const rep: Permission[] = [
   'activity:view',
   'analytics:view',
   'ai:use',
+  'activity:create',
+  'task:view',
+  'task:create',
+  'task:edit',
+  'task:delete',
 ]
 
 const manager: Permission[] = [
@@ -73,6 +85,8 @@ const manager: Permission[] = [
   'team:view',
   'data:import',
   'data:export',
+  'activity:delete',
+  'task:assign',
 ]
 
 const admin: Permission[] = [...manager, 'team:invite', 'team:manage', 'audit:view', 'org:edit', 'pipeline:manage']
