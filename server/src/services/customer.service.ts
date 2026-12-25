@@ -58,6 +58,9 @@ export async function updateCustomer(tenant: Tenant, id: string, body: CustomerB
 
 export async function deleteCustomer(tenant: Tenant, id: string): Promise<void> {
   const customer = await load(tenant, id)
+  const { deals } = repositoriesFor(tenant.organizationId)
+  const open = await deals.count({ customerId: customer._id, status: 'open', deletedAt: null })
+  if (open > 0) throw new AppError(409, `Close or delete this customer’s ${open} open deal(s) first.`)
   customer.deletedAt = new Date()
   await customer.save()
 }
