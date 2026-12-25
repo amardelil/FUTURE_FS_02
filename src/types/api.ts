@@ -1,3 +1,4 @@
+import type { Priority } from '@/types'
 import type { OrgRole } from '@/lib/permissions'
 import type { FollowUp } from './index'
 
@@ -104,4 +105,54 @@ export interface DealInput {
   expectedCloseDate: string | null
   probability?: number
   notes: string
+}
+
+export type ActivityKind = 'call' | 'meeting' | 'email' | 'note'
+
+export interface TimelineEntry {
+  id: string
+  type: string
+  description: string
+  ownerId: string
+  leadId?: string
+  customerId?: string
+  dealId?: string
+  meta?: Record<string, unknown>
+  createdAt: string
+}
+
+export interface Task {
+  id: string
+  ownerId: string
+  title: string
+  notes: string
+  dueAt: string
+  priority: Priority
+  completedAt: string | null
+  customerId?: string
+  dealId?: string
+  customerName: string
+  dealTitle: string
+  overdue: boolean
+  createdAt: string
+}
+
+export interface TaskSummary {
+  open: number
+  overdue: number
+  dueSoon: number
+}
+
+export type NotificationKind =
+  | 'task_assigned' | 'task_overdue' | 'deal_assigned' | 'lead_assigned' | 'customer_assigned' | 'followup_overdue'
+
+export interface NotificationItem {
+  id: string
+  kind: NotificationKind
+  subject: string
+  actorName: string
+  refType: 'task' | 'deal' | 'lead' | 'customer' | 'followup'
+  refId: string
+  readAt: string | null
+  createdAt: string
 }
