@@ -1,3 +1,4 @@
+import type { TimelineQuery } from '../schemas/customer.schema.js'
 import type { Request, Response } from 'express'
 import { currentTenant } from '../middleware/tenant.js'
 import type { AssignBody } from '../schemas/assign.schema.js'
@@ -46,4 +47,9 @@ export async function assignDeal(req: Request, res: Response) {
 export async function deleteDeal(req: Request, res: Response) {
   await dealService.deleteDeal(currentTenant(req), id(req))
   res.status(204).end()
+}
+
+export async function getTimeline(req: Request, res: Response) {
+  const { limit } = res.locals.query as TimelineQuery
+  res.json({ data: await dealService.getDealTimeline(currentTenant(req), String(req.params.id), limit) })
 }
