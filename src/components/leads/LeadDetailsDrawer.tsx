@@ -37,6 +37,9 @@ const Section = ({ title, action, children }: { title: string; action?: ReactNod
 export function LeadDetailsDrawer({ lead, followUps, activities, onClose, onEdit, onDelete }: Props) {
   const { can } = usePermission()
   const { toggleFollowUp, deleteFollowUp, addFollowUp , convertLead, assignLead } = useCrm()
+  const { t } = useLanguage()
+  const { showToast } = useUi()
+  const { members } = useMembers()
   const [scheduling, setScheduling] = useState(false)
   useEffect(() => setScheduling(false), [lead?.id])
 
@@ -51,6 +54,11 @@ export function LeadDetailsDrawer({ lead, followUps, activities, onClose, onEdit
           {can('lead:delete') && (
   <Button variant="ghost" className="mr-auto text-rose-700 hover:bg-rose-50" onClick={() => onDelete(lead)}><Trash2 className="size-4 mr-2" />Remove</Button>
 )}
+          {can('lead:convert') && lead.status !== 'converted' && (
+            <Button onClick={() => void (async () => { if (await convertLead(lead.id)) showToast(t.customers.convertedDone(lead.name)) })()}>
+              <UserCheck className="size-4 mr-2" />{t.customers.convertButton}
+            </Button>
+          )}
           <Button variant="primary" onClick={() => onEdit(lead)}><Pencil className="size-4 mr-2" />Edit Customer</Button>
         </>
       )}
@@ -69,6 +77,18 @@ export function LeadDetailsDrawer({ lead, followUps, activities, onClose, onEdit
             </div>
           </div>
 
+          {can('lead:assign') && (
+            <Section title={t.customers.assignedTo}>
+              <select
+                aria-label={t.customers.assignedTo}
+                className="h-9 w-full rounded-md border border-slate-300 bg-white px-3 text-sm"
+                value={lead.ownerId ?? ''}
+                onChange={(e) => { const ownerId = e.target.value; void (async () => { if (await assignLead(lead.id, ownerId)) showToast(t.customers.assignDone) })() }}
+              >
+                {members.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+              </select>
+            </Section>
+          )}
           <Section title="Contact Information">
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="flex items-center gap-3 rounded-lg border border-slate-100 bg-slate-50 p-3 text-sm text-slate-700">
