@@ -23,7 +23,7 @@ export function Sidebar() {
     { id: 'guide', label: t.nav.help, icon: HelpCircle },
     // Add Admin item only for admins, placed before Settings
     ...(user?.role === 'admin' ? [{ id: 'admin' as const, label: 'Admin', icon: ShieldCheck }] : []),
-    ...(can('team:view') ? [{ id: 'team' as const, label: 'Team', icon: Users }] : []),
+    ...(can('team:view') ? [{ id: 'team' as const, label: t.team.title, icon: Users }] : []),
     { id: 'settings', label: t.nav.settings, icon: Settings },
   ]
 
