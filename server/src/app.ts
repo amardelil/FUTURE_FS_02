@@ -16,6 +16,8 @@ import { teamRoutes } from './routes/team.routes.js'
 import { followUpRoutes } from './routes/followUp.routes.js'
 import { leadRoutes } from './routes/lead.routes.js'
 import { customerRoutes } from './routes/customer.routes.js'
+import { dealRoutes } from './routes/deal.routes.js'
+import { pipelineRoutes } from './routes/pipeline.routes.js'
 
 export const app = express()
 
@@ -38,6 +40,8 @@ api.use('/invites', inviteRoutes)
 api.use('/team', requireAuth, teamRoutes)
 api.use('/leads', requireAuth, leadRoutes)
 api.use('/customers', requireAuth, customerRoutes)
+api.use('/deals', requireAuth, dealRoutes)
+api.use('/pipeline', requireAuth, pipelineRoutes)
 api.use('/follow-ups', requireAuth, followUpRoutes)
 api.use('/activities', requireAuth, activityRoutes)
 api.use('/analytics', requireAuth, analyticsRoutes)

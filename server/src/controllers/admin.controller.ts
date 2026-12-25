@@ -10,6 +10,8 @@ import { Organization } from '../models/Organization.js'
 import { User } from '../models/User.js'
 import { AppError } from '../utils/AppError.js'
 import { escapeRegex } from '../utils/objectId.js'
+import { Customer } from '../models/Customer.js'
+import { Deal } from '../models/Deal.js'
 
 export const userListQuery = z.object({
   q: z.string().trim().max(100).optional(),
@@ -51,17 +53,19 @@ export async function listUsers(_req: Request, res: Response) {
 
 export async function deleteUser(req: Request, res: Response) {
   const id = String(req.params.id)
-  if (id === currentUserId(req)) throw new AppError(400, 'You canâ€™t remove your own account.')
+  if (id === currentUserId(req)) throw new AppError(400, 'You can’t remove your own account.')
 
   const target = await User.findById(id).select('role orgRole organizationId')
   if (!target) throw new AppError(404, 'Account not found.')
-  if (target.role === 'admin') throw new AppError(400, 'Admin accounts canâ€™t be removed here.')
+  if (target.role === 'admin') throw new AppError(400, 'Admin accounts can’t be removed here.')
 
   const organizationId = target.organizationId
 
   if (target.orgRole === 'owner' && organizationId) {
     await Promise.all([
       Lead.deleteMany({ organizationId }),
+      Customer.deleteMany({ organizationId }),
+      Deal.deleteMany({ organizationId }),
       FollowUp.deleteMany({ organizationId }),
       Activity.deleteMany({ organizationId }),
       Invite.deleteMany({ organizationId }),
@@ -73,6 +77,8 @@ export async function deleteUser(req: Request, res: Response) {
     if (owner) {
       await Promise.all([
         Lead.updateMany({ owner: target._id }, { owner: owner._id }),
+        Customer.updateMany({ owner: target._id }, { owner: owner._id }),
+        Deal.updateMany({ owner: target._id }, { owner: owner._id }),
         FollowUp.updateMany({ owner: target._id }, { owner: owner._id }),
         Activity.updateMany({ owner: target._id }, { owner: owner._id }),
       ])
