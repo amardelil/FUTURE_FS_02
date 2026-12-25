@@ -125,7 +125,71 @@ export interface DealsCopy {
   loading: string
 }
 
+export interface ActivityCopy {
+  logTitle: string
+  typeLabel: string
+  textLabel: string
+  logButton: string
+  logging: string
+  types: { call: string; meeting: string; email: string; note: string }
+  deleteEntry: string
+  events: {
+    deal_created: (title: string) => string
+    deal_stage_changed: (title: string, from: string, to: string) => string
+    deal_won: (title: string) => string
+    deal_lost: (title: string, reason: string) => string
+    deal_reopened: (title: string) => string
+    task_completed: (title: string) => string
+  }
+  toast: { logged: string; deleted: string }
+}
+
+export interface TasksCopy {
+  title: string
+  subtitle: string
+  section: string
+  noTasks: string
+  add: string
+  editTitle: string
+  tabs: { open: string; overdue: string; done: string }
+  searchPlaceholder: string
+  allPeople: string
+  allPriorities: string
+  fields: { title: string; notes: string; due: string; priority: string; assignee: string; customer: string }
+  notLinked: string
+  overdue: string
+  dueLabel: string
+  empty: { open: string; overdue: string; done: string }
+  markDone: string
+  markNotDone: string
+  delete: string
+  deleteTitle: string
+  deleteBody: (title: string) => string
+  save: string
+  saving: string
+  cancel: string
+  toast: { added: string; saved: string; done: string; reopened: string; deleted: string }
+  loading: string
+}
+
+export interface NotificationsCopy {
+  title: string
+  empty: string
+  markAll: string
+  kinds: {
+    task_assigned: (actor: string, subject: string) => string
+    task_overdue: (actor: string, subject: string) => string
+    deal_assigned: (actor: string, subject: string) => string
+    lead_assigned: (actor: string, subject: string) => string
+    customer_assigned: (actor: string, subject: string) => string
+    followup_overdue: (actor: string, subject: string) => string
+  }
+}
+
 export interface Copy {
+  activity: ActivityCopy
+  tasks: TasksCopy
+  notifications: NotificationsCopy
   deals: DealsCopy
   customers: CustomersCopy,
   team: TeamCopy
@@ -160,6 +224,65 @@ export interface Copy {
 }
 
 export const en: Copy = {
+  activity: {
+    logTitle: 'Log an activity',
+    typeLabel: 'Type',
+    textLabel: 'What happened?',
+    logButton: 'Log it',
+    logging: 'Saving...',
+    types: { call: 'Call', meeting: 'Meeting', email: 'Email', note: 'Note' },
+    deleteEntry: 'Delete this entry',
+    events: {
+      deal_created: (title) => `Deal "${title}" was created`,
+      deal_stage_changed: (title, from, to) => `Deal "${title}" moved from ${from} to ${to}`,
+      deal_won: (title) => `Deal "${title}" was won`,
+      deal_lost: (title, reason) => `Deal "${title}" was lost${reason ? `: ${reason}` : ''}`,
+      deal_reopened: (title) => `Deal "${title}" was reopened`,
+      task_completed: (title) => `Task done: ${title}`,
+    },
+    toast: { logged: 'Saved to the history.', deleted: 'Entry deleted.' },
+  },
+  tasks: {
+    title: 'Tasks',
+    subtitle: 'Keep track of what needs doing, and by when.',
+    section: 'Tasks',
+    noTasks: 'No open tasks.',
+    add: 'Add task',
+    editTitle: 'Edit task',
+    tabs: { open: 'Open', overdue: 'Overdue', done: 'Done' },
+    searchPlaceholder: 'Search tasks',
+    allPeople: 'Everyone',
+    allPriorities: 'Any priority',
+    fields: { title: 'What needs to be done?', notes: 'Notes', due: 'Due date and time', priority: 'Priority', assignee: 'Assigned to', customer: 'Customer (optional)' },
+    notLinked: 'Not linked to a customer',
+    overdue: 'Overdue',
+    dueLabel: 'Due',
+    empty: { open: 'No open tasks. Nice work!', overdue: 'Nothing is overdue.', done: 'Finished tasks will show up here.' },
+    markDone: 'Mark as done',
+    markNotDone: 'Mark as not done',
+    delete: 'Delete',
+    deleteTitle: 'Delete this task?',
+    deleteBody: (title) => `"${title}" will be removed.`,
+    save: 'Save',
+    saving: 'Saving...',
+    cancel: 'Cancel',
+    toast: { added: 'Task added.', saved: 'Changes saved.', done: 'Task done.', reopened: 'Task reopened.', deleted: 'Task deleted.' },
+    loading: 'Loading...',
+  },
+  notifications: {
+    title: 'Notifications',
+    empty: 'You are all caught up.',
+    markAll: 'Mark all as read',
+    kinds: {
+      task_assigned: (actor, subject) => `${actor} gave you a task: ${subject}`,
+      task_overdue: (_actor, subject) => `Task is overdue: ${subject}`,
+      deal_assigned: (actor, subject) => `${actor} gave you a deal: ${subject}`,
+      lead_assigned: (actor, subject) => `${actor} gave you a prospect: ${subject}`,
+      customer_assigned: (actor, subject) => `${actor} gave you a customer: ${subject}`,
+      followup_overdue: (_actor, subject) => `Follow-up is overdue: ${subject}`,
+    },
+  },
+
   deals: {
     title: 'Deals',
     subtitle: 'Follow every sale from first contact to the final yes.',
@@ -334,6 +457,65 @@ export const en: Copy = {
 }
 
 export const am: Copy = {
+  activity: {
+    logTitle: 'እንቅስቃሴ መዝግብ',
+    typeLabel: 'ዓይነት',
+    textLabel: 'ምን ተከሰተ?',
+    logButton: 'መዝግብ',
+    logging: 'በማስቀመጥ ላይ...',
+    types: { call: 'ስልክ ጥሪ', meeting: 'ስብሰባ', email: 'ኢሜይል', note: 'ማስታወሻ' },
+    deleteEntry: 'ይህን መዝገብ ሰርዝ',
+    events: {
+      deal_created: (title) => `“${title}” ስምምነት ተፈጠረ`,
+      deal_stage_changed: (title, from, to) => `“${title}” ስምምነት ከ“${from}” ወደ “${to}” ተዛወረ`,
+      deal_won: (title) => `“${title}” ስምምነት ተሳክቷል`,
+      deal_lost: (title, reason) => `“${title}” ስምምነት ጠፍቷል${reason ? `፦ ${reason}` : ''}`,
+      deal_reopened: (title) => `“${title}” ስምምነት እንደገና ተከፍቷል`,
+      task_completed: (title) => `ተግባር ተጠናቋል፦ ${title}`,
+    },
+    toast: { logged: 'ወደ ታሪኩ ተመዝግቧል።', deleted: 'መዝገቡ ተሰርዟል።' },
+  },
+  tasks: {
+    title: 'ተግባራት',
+    subtitle: 'ምን መደረግ እንዳለበት እና መቼ እንደሆነ ይከታተሉ።',
+    section: 'ተግባራት',
+    noTasks: 'ክፍት ተግባር የለም።',
+    add: 'ተግባር ጨምር',
+    editTitle: 'ተግባር አርትዕ',
+    tabs: { open: 'ክፍት', overdue: 'ያለፈባቸው', done: 'የተጠናቀቁ' },
+    searchPlaceholder: 'ተግባራትን ፈልግ',
+    allPeople: 'ሁሉም ሰው',
+    allPriorities: 'ማንኛውም ቅድሚያ',
+    fields: { title: 'ምን መደረግ አለበት?', notes: 'ማስታወሻ', due: 'የሚጠናቀቅበት ቀን እና ሰዓት', priority: 'ቅድሚያ', assignee: 'የተመደበለት', customer: 'ደንበኛ (አማራጭ)' },
+    notLinked: 'ከደንበኛ ጋር አልተያያዘም',
+    overdue: 'ጊዜው አልፏል',
+    dueLabel: 'ቀነ ገደብ',
+    empty: { open: 'ክፍት ተግባር የለም። ጥሩ ሥራ!', overdue: 'ጊዜው ያለፈበት ምንም ነገር የለም።', done: 'የተጠናቀቁ ተግባራት እዚህ ይታያሉ።' },
+    markDone: 'እንደተጠናቀቀ ምልክት አድርግ',
+    markNotDone: 'የተጠናቀቀ ምልክቱን አንሳ',
+    delete: 'ሰርዝ',
+    deleteTitle: 'ይህን ተግባር መሰረዝ ይፈልጋሉ?',
+    deleteBody: (title) => `“${title}” ይወገዳል።`,
+    save: 'አስቀምጥ',
+    saving: 'በማስቀመጥ ላይ...',
+    cancel: 'ተወው',
+    toast: { added: 'ተግባር ተጨምሯል።', saved: 'ለውጦች ተቀምጠዋል።', done: 'ተግባሩ ተጠናቋል።', reopened: 'ተግባሩ እንደገና ተከፍቷል።', deleted: 'ተግባር ተሰርዟል።' },
+    loading: 'በመጫን ላይ...',
+  },
+  notifications: {
+    title: 'ማሳወቂያዎች',
+    empty: 'ሁሉንም ጨርሰዋል።',
+    markAll: 'ሁሉንም እንደተነበበ ምልክት አድርግ',
+    kinds: {
+      task_assigned: (actor, subject) => `${actor} ተግባር መድቦልዎታል፦ ${subject}`,
+      task_overdue: (_actor, subject) => `የተግባሩ ጊዜ አልፏል፦ ${subject}`,
+      deal_assigned: (actor, subject) => `${actor} ስምምነት መድቦልዎታል፦ ${subject}`,
+      lead_assigned: (actor, subject) => `${actor} ተስፋ ያለው ደንበኛ መድቦልዎታል፦ ${subject}`,
+      customer_assigned: (actor, subject) => `${actor} ደንበኛ መድቦልዎታል፦ ${subject}`,
+      followup_overdue: (_actor, subject) => `የክትትሉ ጊዜ አልፏል፦ ${subject}`,
+    },
+  },
+
   deals: {
     title: 'ስምምነቶች',
     subtitle: 'እያንዳንዱን ሽያጭ ከመጀመሪያ ግንኙነት እስከ መጨረሻው “አዎ” ድረስ ይከታተሉ።',
