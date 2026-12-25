@@ -59,3 +59,49 @@ export interface Customer {
 }
 
 export type CustomerInput = Pick<Customer, 'name' | 'company' | 'email' | 'phone' | 'tags' | 'notes' | 'contacts'>
+
+export type Currency = 'ETB' | 'USD' | 'EUR'
+export type DealStatus = 'open' | 'won' | 'lost'
+
+export interface PipelineStage {
+  key: string
+  name: string
+  probability: number
+}
+
+export interface Deal {
+  id: string
+  customerId: string
+  customerName: string
+  ownerId: string
+  title: string
+  value: number
+  currency: Currency
+  stageKey: string
+  status: DealStatus
+  probability: number
+  position: number
+  expectedCloseDate: string | null
+  closedAt: string | null
+  closeReason: string
+  notes: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface BoardColumn extends PipelineStage {
+  count: number
+  totals: { currency: Currency; value: number }[]
+  deals: Deal[]
+}
+
+export interface DealInput {
+  customerId: string
+  title: string
+  value: number
+  currency: Currency
+  stageKey?: string
+  expectedCloseDate: string | null
+  probability?: number
+  notes: string
+}

@@ -75,7 +75,58 @@ export interface CustomersCopy {
   loading: string
 }
 
+export interface DealsCopy {
+  title: string
+  subtitle: string
+  add: string
+  editTitle: string
+  tabs: { board: string; won: string; lost: string }
+  stagesButton: string
+  stagesTitle: string
+  stagesHelp: string
+  addStage: string
+  stageName: string
+  stageChance: string
+  moveUp: string
+  moveDown: string
+  removeStage: string
+  saveStages: string
+  columnEmpty: string
+  showMore: string
+  dealsCount: (n: number) => string
+  searchPlaceholder: string
+  allOwners: string
+  fields: { customer: string; title: string; value: string; currency: string; stage: string; closeDate: string; chance: string; notes: string }
+  searchCustomer: string
+  noCustomerFound: string
+  changeCustomer: string
+  moveTo: string
+  markWon: string
+  markLost: string
+  reopen: string
+  whyLost: string
+  whyWon: string
+  reasonSuggestions: string[]
+  confirm: string
+  assignedTo: string
+  delete: string
+  deleteTitle: string
+  deleteBody: (title: string) => string
+  edit: string
+  save: string
+  saving: string
+  cancel: string
+  closedOn: string
+  noClosed: string
+  profileTitle: string
+  noDeals: string
+  status: { open: string; won: string; lost: string }
+  toast: { added: string; saved: string; won: string; lost: string; reopened: string; deleted: string; stagesSaved: string }
+  loading: string
+}
+
 export interface Copy {
+  deals: DealsCopy
   customers: CustomersCopy,
   team: TeamCopy
   brand: { name: string; tagline: string }
@@ -109,6 +160,55 @@ export interface Copy {
 }
 
 export const en: Copy = {
+  deals: {
+    title: 'Deals',
+    subtitle: 'Follow every sale from first contact to the final yes.',
+    add: 'Add deal',
+    editTitle: 'Edit deal',
+    tabs: { board: 'Board', won: 'Won', lost: 'Lost' },
+    stagesButton: 'Edit stages',
+    stagesTitle: 'Sales stages',
+    stagesHelp: 'Deals move through these stages. Change the names, the order, and the chance of winning.',
+    addStage: 'Add stage',
+    stageName: 'Stage name',
+    stageChance: 'Chance of winning (%)',
+    moveUp: 'Move up',
+    moveDown: 'Move down',
+    removeStage: 'Remove stage',
+    saveStages: 'Save stages',
+    columnEmpty: 'No deals here',
+    showMore: 'Show more',
+    dealsCount: (n) => (n === 1 ? '1 deal' : `${n} deals`),
+    searchPlaceholder: 'Search deals',
+    allOwners: 'Everyone',
+    fields: { customer: 'Customer', title: 'Deal name', value: 'Value', currency: 'Currency', stage: 'Stage', closeDate: 'Expected close date', chance: 'Chance of winning (%)', notes: 'Notes' },
+    searchCustomer: 'Search for a customer',
+    noCustomerFound: 'No customer found',
+    changeCustomer: 'Change',
+    moveTo: 'Move to...',
+    markWon: 'Mark as won',
+    markLost: 'Mark as lost',
+    reopen: 'Reopen',
+    whyLost: 'Why was it lost?',
+    whyWon: 'Anything to remember? (optional)',
+    reasonSuggestions: ['Price was too high', 'Bad timing', 'Chose a competitor', 'No budget', 'No reply'],
+    confirm: 'Confirm',
+    assignedTo: 'Assigned to',
+    delete: 'Delete',
+    deleteTitle: 'Delete this deal?',
+    deleteBody: (title) => `"${title}" will be removed.`,
+    edit: 'Edit',
+    save: 'Save',
+    saving: 'Saving...',
+    cancel: 'Cancel',
+    closedOn: 'Closed on',
+    noClosed: 'Nothing here yet.',
+    profileTitle: 'Deals',
+    noDeals: 'No deals yet.',
+    status: { open: 'Open', won: 'Won', lost: 'Lost' },
+    toast: { added: 'Deal added.', saved: 'Changes saved.', won: 'Deal won. Congratulations!', lost: 'Deal marked as lost.', reopened: 'Deal reopened.', deleted: 'Deal deleted.', stagesSaved: 'Stages saved.' },
+    loading: 'Loading...',
+  },
   customers: {
     title: 'Customers',
     subtitle: 'People and businesses you work with.',
@@ -234,6 +334,55 @@ export const en: Copy = {
 }
 
 export const am: Copy = {
+  deals: {
+    title: 'ስምምነቶች',
+    subtitle: 'እያንዳንዱን ሽያጭ ከመጀመሪያ ግንኙነት እስከ መጨረሻው “አዎ” ድረስ ይከታተሉ።',
+    add: 'ስምምነት ጨምር',
+    editTitle: 'ስምምነት አርትዕ',
+    tabs: { board: 'ሰሌዳ', won: 'የተሳኩ', lost: 'የጠፉ' },
+    stagesButton: 'ደረጃዎችን አስተካክል',
+    stagesTitle: 'የሽያጭ ደረጃዎች',
+    stagesHelp: 'ስምምነቶች በእነዚህ ደረጃዎች ያልፋሉ። ስሞቹን፣ ቅደም ተከተሉን እና የማሸነፍ እድሉን ይቀይሩ።',
+    addStage: 'ደረጃ ጨምር',
+    stageName: 'የደረጃ ስም',
+    stageChance: 'የማሸነፍ እድል (%)',
+    moveUp: 'ወደ ላይ',
+    moveDown: 'ወደ ታች',
+    removeStage: 'ደረጃ አስወግድ',
+    saveStages: 'ደረጃዎችን አስቀምጥ',
+    columnEmpty: 'እዚህ ምንም ስምምነት የለም',
+    showMore: 'ተጨማሪ አሳይ',
+    dealsCount: (n) => `${n} ስምምነቶች`,
+    searchPlaceholder: 'ስምምነቶችን ፈልግ',
+    allOwners: 'ሁሉም',
+    fields: { customer: 'ደንበኛ', title: 'የስምምነቱ ስም', value: 'ዋጋ', currency: 'ምንዛሬ', stage: 'ደረጃ', closeDate: 'የሚጠበቀው የመዝጊያ ቀን', chance: 'የማሸነፍ እድል (%)', notes: 'ማስታወሻ' },
+    searchCustomer: 'ደንበኛ ይፈልጉ',
+    noCustomerFound: 'ደንበኛ አልተገኘም',
+    changeCustomer: 'ቀይር',
+    moveTo: 'ወደ ይውሰዱ...',
+    markWon: 'እንደተሳካ ምልክት አድርግ',
+    markLost: 'እንደጠፋ ምልክት አድርግ',
+    reopen: 'እንደገና ክፈት',
+    whyLost: 'ለምን ጠፋ?',
+    whyWon: 'ማስታወስ የሚፈልጉት ነገር አለ? (አማራጭ)',
+    reasonSuggestions: ['ዋጋው ከፍተኛ ነበር', 'ጊዜው አልደረሰም', 'ወደ ተወዳዳሪ ሄደ', 'በጀት የለም', 'ምላሽ አልሰጡም'],
+    confirm: 'አረጋግጥ',
+    assignedTo: 'የተመደበለት',
+    delete: 'ሰርዝ',
+    deleteTitle: 'ይህን ስምምነት መሰረዝ ይፈልጋሉ?',
+    deleteBody: (title) => `“${title}” ይወገዳል።`,
+    edit: 'አርትዕ',
+    save: 'አስቀምጥ',
+    saving: 'በማስቀመጥ ላይ...',
+    cancel: 'ተወው',
+    closedOn: 'የተዘጋበት ቀን',
+    noClosed: 'እስካሁን ምንም የለም።',
+    profileTitle: 'ስምምነቶች',
+    noDeals: 'እስካሁን ስምምነት የለም።',
+    status: { open: 'ክፍት', won: 'ተሳክቷል', lost: 'ጠፍቷል' },
+    toast: { added: 'ስምምነት ተጨምሯል።', saved: 'ለውጦች ተቀምጠዋል።', won: 'ስምምነቱ ተሳክቷል። እንኳን ደስ አለዎት!', lost: 'ስምምነቱ እንደጠፋ ተመዝግቧል።', reopened: 'ስምምነቱ እንደገና ተከፍቷል።', deleted: 'ስምምነት ተሰርዟል።', stagesSaved: 'ደረጃዎች ተቀምጠዋል።' },
+    loading: 'በመጫን ላይ...',
+  },
   customers: {
     title: 'ደንበኞች',
     subtitle: 'አብረው የሚሰሩዋቸው ሰዎች እና ንግዶች።',
